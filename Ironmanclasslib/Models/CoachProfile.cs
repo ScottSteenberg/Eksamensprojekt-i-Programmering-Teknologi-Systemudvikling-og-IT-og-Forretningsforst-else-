@@ -4,14 +4,14 @@ public class CoachProfile
 {
 private int _id;
 private Coach coach;
- private List<Offer> _offers;
+ private List<Offers> _offers;
 
  private string _imagePath;
  private string _logoPath;
 
  private string _infoText;
 
- public CoachProfile(int id, Coach coach, List<Offer> offers, string imagePath, string logoPath, string infoText)
+ public CoachProfile(int id, Coach coach, List<Offers> offers, string imagePath, string logoPath, string infoText)
  {
      _id = id;
      this.coach = coach;
