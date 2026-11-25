@@ -1,6 +1,6 @@
 namespace Ironmanclasslib.Models;
 
-public enum Offers
+public enum Offer
 {
     price,
     description,
