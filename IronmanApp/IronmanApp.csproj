@@ -20,4 +20,8 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="../Ironmanclasslib/Ironmanclasslib.csproj" />
+  </ItemGroup>
+
 </Project>
