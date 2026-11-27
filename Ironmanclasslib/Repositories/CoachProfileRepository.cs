@@ -13,5 +13,8 @@ public class CoachProfileRepository
         _db = db;
     }
 
-    
+    public CoachProfile? GetByCoachProfileId(int coachProfileId)
+    {
+        return _db.CoachProfiles.FirstOrDefault(profile => profile.CoachProfileId == coachProfileId);
+    }
 }
