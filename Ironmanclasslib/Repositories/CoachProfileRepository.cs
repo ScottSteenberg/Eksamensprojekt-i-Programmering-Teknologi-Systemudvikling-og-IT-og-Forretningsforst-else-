@@ -4,17 +4,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ironmanclasslib.Repositories;
 
-public class CoachProfileRepository
+public class CoachProfileRepository(IronmanDbContext context)
 {
-    private IronmanDbContext _db;
-
-    public CoachProfileRepository(IronmanDbContext db)
-    {
-        _db = db;
-    }
-
     public CoachProfile? GetByCoachProfileId(int coachProfileId)
     {
-        return _db.CoachProfiles.FirstOrDefault(profile => profile.CoachProfileId == coachProfileId);
+        return context.CoachProfiles.FirstOrDefault(profile => profile.CoachProfileId == coachProfileId);
     }
 }
