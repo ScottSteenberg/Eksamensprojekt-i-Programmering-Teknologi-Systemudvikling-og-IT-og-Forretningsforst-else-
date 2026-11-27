@@ -1,6 +1,6 @@
 ﻿namespace Ironmanclasslib.Repositories;
 
-public class ProfileRepository
+public class CoachProfileRepository
 {
 
 }
