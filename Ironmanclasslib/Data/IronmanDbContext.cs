@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Ironmanclasslib.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace IronmanApp.Data;
+namespace Ironmanclasslib.Data;
 
 public partial class IronmanDbContext : DbContext
 {
@@ -21,7 +21,7 @@ public partial class IronmanDbContext : DbContext
         modelBuilder.Entity<Coach>(entity =>
         {
             entity.Property(e => e.LocationArea).HasMaxLength(50);
-            entity.Property(e => e.Name).HasMaxLength(50);2
+            entity.Property(e => e.Name).HasMaxLength(50);
             entity.Property(e => e.UserId).HasMaxLength(450);
         });
 

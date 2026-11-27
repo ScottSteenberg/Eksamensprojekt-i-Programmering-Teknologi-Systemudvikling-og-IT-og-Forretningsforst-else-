@@ -1,4 +1,4 @@
-﻿namespace Ironmanclasslib;
+﻿namespace Ironmanclasslib.Repositories;
 
 public class ProfileRepository
 {
