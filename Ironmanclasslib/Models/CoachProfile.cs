@@ -1,60 +1,19 @@
-﻿namespace Ironmanclasslib.Models;
+using System;
+using System.Collections.Generic;
 
-public class CoachProfile
+namespace Ironmanclasslib.Models;
+
+public partial class CoachProfile
 {
-    private int _id;
-    private Coach coach;
-    private List<Offer> _offers;
+    public int CoachProfileId { get; set; }
 
-    private string _imagePath;
-    private string _logoPath;
+    public int CoachId { get; set; }
 
-    private string _infoText;
+    public string? Image { get; set; }
 
-    public CoachProfile(int id, Coach coach, List<Offer> offers, string imagePath, string logoPath, string infoText)
-    {
-        _id = id;
-        this.coach = coach;
-        _offers = offers;
-        _imagePath = imagePath;
-        _logoPath = logoPath;
-        _infoText = infoText;
-    }
+    public string? Logo { get; set; }
 
-    public int Id
-    {
-        get { return _id; }
-        set { _id = value; }
-    }
+    public string? InfoText { get; set; }
 
-    public Coach Coach
-    {
-        get { return coach; }
-        set { coach = value; }
-    }
-
-    public List<Offer> Offers
-    {
-        get { return _offers; }
-        set { _offers = value; }
-    }
-
-    public string ImagePath
-    {
-        get { return _imagePath; }
-        set { _imagePath = value; }
-    }
-
-    public string LogoPath
-    {
-        get { return _logoPath; }
-        set { _logoPath = value; }
-    }
-
-    public string InfoText
-    {
-        get { return _infoText; }
-        set { _infoText = value; }
-    }
-
+    public virtual Coach Coach { get; set; } = null!;
 }

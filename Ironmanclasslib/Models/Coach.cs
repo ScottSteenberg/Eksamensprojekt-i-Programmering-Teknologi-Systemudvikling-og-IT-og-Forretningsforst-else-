@@ -1,38 +1,19 @@
+using System;
+using System.Collections.Generic;
+
 namespace Ironmanclasslib.Models;
 
-public class Coach
+public partial class Coach
 {
-    private int _id;
-    private string _name;
-    private int _age;
-    private string _locationArea;
+    public int Id { get; set; }
 
-    public Coach(int id, string name, int age, string locationArea)
-    {
-        _id = id;
-        _name = name;
-        _age = age;
-        _locationArea = locationArea;
-    }
+    public string Name { get; set; } = null!;
 
-    public int Id { 
-        get { return _id; } 
-        set { _id = value; } 
-    }
+    public int? Age { get; set; }
 
-    public string Name { 
-        get { return _name; } 
-        set { _name = value; } 
-    }
+    public string? LocationArea { get; set; }
 
-    public int Age { 
-        get { return _age; } 
-        set { _age = value; } 
-    }
+    public string? UserId { get; set; }
 
-    public string LocationArea { 
-        get { return _locationArea; } 
-        set { _locationArea = value; } 
-    }
-    
+    public virtual ICollection<CoachProfile> CoachProfiles { get; set; } = new List<CoachProfile>();
 }
