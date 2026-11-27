@@ -8,7 +8,9 @@ public class CoachProfileRepository(IronmanDbContext context)
 {
     public CoachProfile? GetByCoachProfileId(int coachProfileId)
     {
-        return context.CoachProfiles.FirstOrDefault(profile => profile.CoachProfileId == coachProfileId);
+        return context.CoachProfiles
+            .Include(profile => profile.Coach)
+            .FirstOrDefault(profile => profile.CoachProfileId == coachProfileId);
     }
 
     public List<CoachProfile> GetAll()
