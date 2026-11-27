@@ -10,4 +10,33 @@ public class CoachProfileRepository(IronmanDbContext context)
     {
         return context.CoachProfiles.FirstOrDefault(profile => profile.CoachProfileId == coachProfileId);
     }
+
+    public List<CoachProfile> GetAll()
+    {
+        return context.CoachProfiles.ToList();
+    }
+
+    public void Create(CoachProfile coachProfile)
+    {
+        context.CoachProfiles.Add(coachProfile);
+        context.SaveChanges();
+    }
+
+    public void Update(CoachProfile coachProfile)
+    {
+        context.CoachProfiles.Update(coachProfile);
+        context.SaveChanges();
+    }
+
+    public void Delete(int coachProfileId)
+    {
+        var coachProfile = context.CoachProfiles.FirstOrDefault(profile => profile.CoachProfileId == coachProfileId);
+        if (coachProfile != null)
+        {
+            context.CoachProfiles.Remove(coachProfile);
+            context.SaveChanges();
+        }
+    }
+
+
 }
