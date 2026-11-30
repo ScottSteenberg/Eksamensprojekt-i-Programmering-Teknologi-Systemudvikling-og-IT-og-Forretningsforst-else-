@@ -9,6 +9,7 @@
     <div class="alert alert-info text-center mt-4">
         <h4>@Localizer["Coach_NotFoundTitle"]</h4>
         <p class="mb-0">@Localizer["Coach_NotFoundMessage"]</p>
+        <a class="btn btn-primary mt-3" asp-page="/CreateCoachProfile">@Localizer["Coach_CreateProfileButton"]</a>
     </div>
 }
 else
@@ -35,7 +36,8 @@ else
                     <ul class="list-unstyled">
                         @if (Model.Profile.Coach.Age != null)
                         {
-                            <li><strong>@Localizer["Coach_Age"]:</strong> @Model.Profile.Coach.Age @Localizer["Coach_Years"]</li>
+                            <li><strong>@Localizer["Coach_Age"]:</strong> @Model.Profile.Coach.Age @Localizer["Coach_Years"]
+                            </li>
                         }
 
                         @if (!string.IsNullOrEmpty(Model.Profile.Coach.LocationArea))
