@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace IronmanApp.Pages
 {
-    public class CreateCoachModel : PageModel
+    public class CreateCoachProfileModel : PageModel
     {
         public void OnGet()
         {

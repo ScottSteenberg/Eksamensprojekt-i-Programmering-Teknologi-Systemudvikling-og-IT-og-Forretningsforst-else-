@@ -1,9 +1,9 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = Localizer["Index_Title"].Value;
 }
 
 <div class="text-center">
-    <h1 class="display-4">Home Page</h1>
+    <h1 class="display-4">@Localizer["Index_Heading"]</h1>
 </div>
