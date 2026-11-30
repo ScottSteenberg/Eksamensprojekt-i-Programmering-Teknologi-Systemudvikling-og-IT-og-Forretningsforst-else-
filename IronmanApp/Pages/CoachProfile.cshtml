@@ -1,0 +1,56 @@
+@page
+@model CoachProfileModel
+@{
+    ViewData["Title"] = Localizer["Coach_Title"].Value;
+}
+
+@if (Model.Profile == null)
+{
+    <div class="alert alert-info text-center mt-4">
+        <h4>@Localizer["Coach_NotFoundTitle"]</h4>
+        <p class="mb-0">@Localizer["Coach_NotFoundMessage"]</p>
+    </div>
+}
+else
+{
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    @if (!string.IsNullOrEmpty(Model.Profile.Image))
+                    {
+                        <img src="@Model.Profile.Image" alt="@Localizer["Coach_ImageAlt", Model.Profile.Coach.Name]"
+                             class="img-fluid rounded mb-3" />
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.Profile.Logo))
+                    {
+                        <img src="@Model.Profile.Logo" alt="@Localizer["Coach_LogoAlt"]" class="img-fluid w-50 mb-3" />
+                    }
+                </div>
+
+                <div class="col-md-8">
+                    <h1>@Model.Profile.Coach.Name</h1>
+
+                    <ul class="list-unstyled">
+                        @if (Model.Profile.Coach.Age != null)
+                        {
+                            <li><strong>@Localizer["Coach_Age"]:</strong> @Model.Profile.Coach.Age @Localizer["Coach_Years"]</li>
+                        }
+
+                        @if (!string.IsNullOrEmpty(Model.Profile.Coach.LocationArea))
+                        {
+                            <li><strong>@Localizer["Coach_Area"]:</strong> @Model.Profile.Coach.LocationArea</li>
+                        }
+                    </ul>
+
+                    @if (!string.IsNullOrEmpty(Model.Profile.InfoText))
+                    {
+                        <h4 class="mt-4">@Localizer["Coach_About"]</h4>
+                        <p>@Model.Profile.InfoText</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}

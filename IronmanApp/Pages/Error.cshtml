@@ -1,0 +1,23 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = Localizer["Error_Title"].Value;
+}
+
+<h1 class="text-danger">@Localizer["Error_Heading"]</h1>
+<h2 class="text-danger">@Localizer["Error_Message"]</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>@Localizer["Error_RequestId"]:</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<h3>@Localizer["Error_DevelopmentTitle"]</h3>
+<p>
+    @Localizer["Error_DevelopmentDescription"]
+</p>
+<p>
+    @Localizer["Error_DevelopmentWarning"]
+</p>
