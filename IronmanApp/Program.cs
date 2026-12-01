@@ -9,7 +9,7 @@ using Ironmanclasslib.Repositories;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-var connectionName = builder.Environment.IsDevelopment() ? "DevConnection" : "DefaultConnection";
+var connectionName = builder.Environment.IsDevelopment() ? "DevConnection" : "ProdConnection";
 var connectionString = builder.Configuration.GetConnectionString(connectionName);
 if (string.IsNullOrWhiteSpace(connectionString))
 {
