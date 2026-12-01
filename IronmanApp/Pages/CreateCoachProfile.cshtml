@@ -1,31 +1,51 @@
 ﻿@page
 @model CreateCoachProfileModel
 @{
- 
     ViewData["Title"] = Localizer["CreateCoachProfile_Title"].Value;
+}
 
-    <!-- Fields for creating a coach profile -->
-    <form method="post">
-        <div class="form-group">
-            <label asp-for="@Model.CoachProfile.Coach.Name" class="control-label"></label>
-            <input asp-for="CoachProfile.Coach.Name" class="form-control" />
-            <span asp-validation-for="CoachProfile.Coach.Name" class="text-danger"></span>
-        </div>
-        <div class="form-group">
-            <label asp-for="CoachProfile.Coach.Age" class="control-label"></label>
-            <input asp-for="CoachProfile.Coach.Age" class="form-control" />
-            <span asp-validation-for="CoachProfile.Coach.Age" class="text-danger"></span>
-        </div>
-        <div class="form-group">
-            <label asp-for="CoachProfile.Coach.LocationArea" class="control-label"></label>
-            <input asp-for="CoachProfile.Coach.LocationArea" class="form-control" />
-            <span asp-validation-for="CoachProfile.Coach.LocationArea" class="text-danger"></span>
-        </div>
-        <div class="form-group">
-            <label asp-for="CoachProfile.InfoText" class="control-label"></label>
-            <textarea asp-for="CoachProfile.InfoText" class="form-control"></textarea>
-            <span asp-validation-for="CoachProfile.InfoText" class="text-danger"></span>
-        </div>
-        <button type="submit" class="btn btn-primary">@Localizer["CreateCoachProfile_SubmitButton"]</button>
-    </form>
+<h1>@ViewData["Title"]</h1>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group mb-3">
+        <label asp-for="CoachProfile.Coach.Name" class="control-label"></label>
+        <input asp-for="CoachProfile.Coach.Name" class="form-control" />
+        <span asp-validation-for="CoachProfile.Coach.Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="CoachProfile.Coach.Age" class="control-label"></label>
+        <input asp-for="CoachProfile.Coach.Age" class="form-control" />
+        <span asp-validation-for="CoachProfile.Coach.Age" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="CoachProfile.Coach.LocationArea" class="control-label"></label>
+        <input asp-for="CoachProfile.Coach.LocationArea" class="form-control" />
+        <span asp-validation-for="CoachProfile.Coach.LocationArea" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="CoachProfile.InfoText" class="control-label"></label>
+        <textarea asp-for="CoachProfile.InfoText" class="form-control" rows="5"></textarea>
+        <span asp-validation-for="CoachProfile.InfoText" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="CoachProfile.Image" class="control-label"></label>
+        <input asp-for="CoachProfile.Image" class="form-control" placeholder="https://..." />
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="CoachProfile.Logo" class="control-label"></label>
+        <input asp-for="CoachProfile.Logo" class="form-control" placeholder="https://..." />
+    </div>
+
+    <button type="submit" class="btn btn-primary">@Localizer["CreateCoachProfile_SubmitButton"]</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
 }

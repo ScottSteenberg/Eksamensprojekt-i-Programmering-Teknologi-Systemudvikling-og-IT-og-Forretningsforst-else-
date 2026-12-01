@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using IronmanApp.Data;
 using Ironmanclasslib.Data;
 using Ironmanclasslib.Repositories;
+using Ironmanclasslib.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +24,7 @@ options.UseSqlServer(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddScoped<CoachProfileRepository>();
+builder.Services.AddScoped<CoachProfileService>();
 
 builder.Services.AddDefaultIdentity<IdentityUser>(options =>
         options.SignIn.RequireConfirmedAccount = !builder.Environment.IsDevelopment())

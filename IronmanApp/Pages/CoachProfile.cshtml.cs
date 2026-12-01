@@ -9,6 +9,7 @@ public class CoachProfileModel(CoachProfileRepository repository) : PageModel
     public CoachProfile? Profile { get; set; }
 
     public void OnGet(int? coachProfileId)
+    public void OnGet(int? coachProfileId)
     {
         if (coachProfileId is int id && id > 0)
         {
@@ -16,6 +17,9 @@ public class CoachProfileModel(CoachProfileRepository repository) : PageModel
         }
     }
 }
+
+
+
 
 
 
