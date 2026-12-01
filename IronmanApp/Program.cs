@@ -9,7 +9,13 @@ using Ironmanclasslib.Repositories;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-var connectionString = builder.Configuration.GetConnectionString("DevConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+var connectionName = builder.Environment.IsDevelopment() ? "DevConnection" : "DefaultConnection";
+var connectionString = builder.Configuration.GetConnectionString(connectionName);
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException($"Connection string '{connectionName}' is missing or empty.");
+}
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 builder.Services.AddDbContext<IronmanDbContext>(options =>

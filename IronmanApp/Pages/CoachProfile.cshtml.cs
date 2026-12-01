@@ -13,16 +13,18 @@ public class CoachProfileModel(CoachProfileRepository repository) : PageModel
 
     public void OnGet(int coachProfileId)
     {
-        try
-        {
-            Profile = repository.GetByCoachProfileId(coachProfileId);
-        }
-        catch (Exception ex)
-        {
-            // Handle the exception (e.g., log it, display an error message, etc.)
-            Console.WriteLine($"An error occurred while retrieving the coach profile: {ex.Message}");
-            Profile = null; // Set Profile to null in case of an error
-        }
+        // try
+        // {
+        //     Profile = repository.GetByCoachProfileId(coachProfileId);
+        // }
+        // catch (Exception ex)
+        // {
+        //     // Handle the exception (e.g., log it, display an error message, etc.)
+        //     Console.WriteLine($"An error occurred while retrieving the coach profile: {ex.Message}");
+        //     Profile = null; // Set Profile to null in case of an error
+        // }
+
+        Profile = repository.GetByCoachProfileId(coachProfileId);
     }
 
 
