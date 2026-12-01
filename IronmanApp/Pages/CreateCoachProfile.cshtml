@@ -1,0 +1,11 @@
+﻿@page
+@model IronmanApp.Pages.CreateCoachProfileModel
+@{
+ 
+    ViewData["Title"] = Localizer["CreateCoachProfile_Title"].Value;
+
+    <form method="post">
+        @* Felter kommer her *@
+        <button type="submit" class="btn btn-primary">@Localizer["CreateCoachProfile_SubmitButton"]</button>
+    </form>
+}
