@@ -9,8 +9,6 @@ public partial class CoachProfile
 
     public int CoachId { get; set; }
 
-    public string? Name { get; set; }
-
     public string? Image { get; set; }
 
     public string? Logo { get; set; }
