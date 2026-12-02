@@ -54,6 +54,7 @@ else
 
                         <form method="post" asp-page-handler="Delete"
                             onsubmit="return confirm('@Localizer["Coach_DeleteConfirm"]');">
+                            <input type="hidden" name="coachProfileId" value="@Model.Profile.Id" />
                             <button type="submit" class="btn btn-danger mt-3">@Localizer["Coach_DeleteButton"]</button>
                         </form>
                 </div>

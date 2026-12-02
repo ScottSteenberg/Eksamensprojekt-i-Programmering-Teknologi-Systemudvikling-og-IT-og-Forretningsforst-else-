@@ -1,12 +1,14 @@
 using System.Security.Claims;
 using Ironmanclasslib.Models;
 using Ironmanclasslib.Repositories;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 
 namespace IronmanApp.Pages
 {
+    [Authorize]
     public class CreateCoachProfileModel(CoachProfileRepository repository) : PageModel
     {
         [BindProperty]
@@ -22,6 +24,15 @@ namespace IronmanApp.Pages
 
         public IActionResult OnPost()
         {
+            var aspNetUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(aspNetUserId))
+            {
+                return Forbid();
+            }
+
+            CoachProfile.Coach.AspNetUserId = aspNetUserId;
+            ModelState.Remove("CoachProfile.Coach.AspNetUserId");
+
             if (!ModelState.IsValid)
             {
                 return Page();
@@ -31,24 +42,6 @@ namespace IronmanApp.Pages
 
             return RedirectToPage("CoachProfile", new { coachProfileId = CoachProfile.Id });
         }
-
-        //     public IActionResult OnPostDelete()
-        // {
-        //     var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        //     if (userId == null)
-        //     {
-        //         return Challenge(); // ikke logget ind → send til login
-        //     }
-
-        //     var profile = repository.GetByUserId(userId);
-        //     if (profile != null)
-        //     {
-        //         repository.Delete(profile.CoachProfileId);
-        //     }
-
-        //     return RedirectToPage("/Index");
-        // }   
-
     }
 }
 
