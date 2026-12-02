@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ironmanclasslib.Repositories;
 
-public class CoachProfileRepository(IronmanDbContext context)
+public class CoachProfileRepository(IronmanDbContext context) : ICoachProfileRepository
 {
     public CoachProfile? GetByCoachProfileId(int coachProfileId)
     {
@@ -41,11 +41,11 @@ public class CoachProfileRepository(IronmanDbContext context)
     }
 
     public CoachProfile? GetByUserId(string userId)
-{
-    return context.CoachProfiles
-        .Include(profile => profile.Coach)
-        .FirstOrDefault(profile => profile.Coach.UserId == userId);
-}
+    {
+        return context.CoachProfiles
+            .Include(profile => profile.Coach)
+            .FirstOrDefault(profile => profile.Coach.UserId == userId);
+    }
 
 
 }
