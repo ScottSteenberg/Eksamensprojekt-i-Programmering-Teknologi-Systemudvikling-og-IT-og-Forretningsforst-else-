@@ -32,23 +32,23 @@ namespace IronmanApp.Pages
             return RedirectToPage("CoachProfile", new { coachProfileId = CoachProfile.Id });
         }
 
-        public IActionResult OnPostDelete()
-    {
-        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (userId == null)
-        {
-            return Challenge(); // ikke logget ind → send til login
-        }
+        //     public IActionResult OnPostDelete()
+        // {
+        //     var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        //     if (userId == null)
+        //     {
+        //         return Challenge(); // ikke logget ind → send til login
+        //     }
 
-        var profile = repository.GetByUserId(userId);
-        if (profile != null)
-        {
-            repository.Delete(profile.CoachProfileId);
-        }
+        //     var profile = repository.GetByUserId(userId);
+        //     if (profile != null)
+        //     {
+        //         repository.Delete(profile.CoachProfileId);
+        //     }
 
-        return RedirectToPage("/Index");
-    }   
-    
-}
+        //     return RedirectToPage("/Index");
+        // }   
+
+    }
 }
 
