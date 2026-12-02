@@ -37,4 +37,6 @@
   <data name="Error_DevelopmentTitle" xml:space="preserve"><value>Development mode</value></data>
   <data name="Error_DevelopmentDescription" xml:space="preserve"><value>Switching to the Development environment displays detailed information about the error.</value></data>
   <data name="Error_DevelopmentWarning" xml:space="preserve"><value>The Development environment should not be enabled for deployed applications because it can expose sensitive exception details. For local debugging, set the ASPNETCORE_ENVIRONMENT environment variable to Development and restart the app.</value></data>
+  <data name="Coach_DeleteButton" xml:space="preserve"><value>Delete profile</value></data>
+  <data name="Coach_DeleteConfirm" xml:space="preserve"><value>Are you sure you want to delete your profile?</value></data>
 </root>

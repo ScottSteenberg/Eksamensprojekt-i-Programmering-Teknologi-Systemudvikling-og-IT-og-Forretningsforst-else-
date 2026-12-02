@@ -46,11 +46,16 @@ else
                         }
                     </ul>
 
-                    @if (!string.IsNullOrEmpty(Model.Profile.InfoText))
-                    {
-                        <h4 class="mt-4">@Localizer["Coach_About"]</h4>
-                        <p>@Model.Profile.InfoText</p>
-                    }
+                        @if (!string.IsNullOrEmpty(Model.Profile.InfoText))
+                        {
+                            <h4 class="mt-4">@Localizer["Coach_About"]</h4>
+                            <p>@Model.Profile.InfoText</p>
+                        }
+
+                        <form method="post" asp-page-handler="Delete"
+                            onsubmit="return confirm('@Localizer["Coach_DeleteConfirm"]');">
+                            <button type="submit" class="btn btn-danger mt-3">@Localizer["Coach_DeleteButton"]</button>
+                        </form>
                 </div>
             </div>
         </div>

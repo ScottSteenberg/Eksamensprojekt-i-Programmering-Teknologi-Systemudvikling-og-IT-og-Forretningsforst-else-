@@ -37,4 +37,6 @@
   <data name="Error_DevelopmentTitle" xml:space="preserve"><value>Udviklingstilstand</value></data>
   <data name="Error_DevelopmentDescription" xml:space="preserve"><value>Hvis du skifter til Development-miljøet, vises detaljerede oplysninger om fejlen.</value></data>
   <data name="Error_DevelopmentWarning" xml:space="preserve"><value>Development-miljøet bør ikke være aktiveret i udrullede applikationer, da det kan vise følsomme undtagelsesoplysninger. Til lokal fejlsøgning skal du indstille miljøvariablen ASPNETCORE_ENVIRONMENT til Development og genstarte appen.</value></data>
+  <data name="Coach_DeleteButton" xml:space="preserve"><value>Slet profil</value></data>
+  <data name="Coach_DeleteConfirm" xml:space="preserve"><value>Er du sikker på, at du vil slette din profil?</value></data>
 </root>
