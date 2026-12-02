@@ -23,10 +23,9 @@ public partial class IronmanDBContext : DbContext
     {
         modelBuilder.Entity<Coach>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK_Coaches");
-
             entity.ToTable("Coach");
 
+            entity.Property(e => e.AspNetUserId).HasMaxLength(450);
             entity.Property(e => e.LocationArea).HasMaxLength(50);
             entity.Property(e => e.Name).HasMaxLength(50);
         });
@@ -38,7 +37,7 @@ public partial class IronmanDBContext : DbContext
             entity.HasOne(d => d.Coach).WithMany(p => p.CoachProfiles)
                 .HasForeignKey(d => d.CoachId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CoachId_To_Coaches");
+                .HasConstraintName("FK_CoachId_To_Coach");
         });
 
         modelBuilder.Entity<Offer>(entity =>

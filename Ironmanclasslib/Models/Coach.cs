@@ -9,6 +9,8 @@ public partial class Coach
 {
     public int Id { get; set; }
 
+    public string AspNetUserId { get; set; } = null!;
+
     public string Name { get; set; } = null!;
 
     public int? Age { get; set; }

@@ -8,6 +8,7 @@ USE IronmanDB;
 GO
 CREATE TABLE [dbo].[Coach] (
 	[Id]			INT				IDENTITY (1, 1) NOT NULL,
+	[AspNetUserId]	NVARCHAR (450)	NOT NULL,
 	[Name]			NVARCHAR (50)	NOT NULL,
 	[Age]			INT				NULL,
 	[LocationArea]	NVARCHAR (50)	NULL,
