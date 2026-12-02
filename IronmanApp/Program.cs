@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using IronmanApp.Data;
-using Ironmanclasslib.Data;
+using Ironmanclasslib.Models;
 using Ironmanclasslib.Repositories;
 using Ironmanclasslib.Services;
 
@@ -19,7 +19,7 @@ if (string.IsNullOrWhiteSpace(connectionString))
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
-builder.Services.AddDbContext<IronmanDbContext>(options =>
+builder.Services.AddDbContext<IronmanDBContext>(options =>
 options.UseSqlServer(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 

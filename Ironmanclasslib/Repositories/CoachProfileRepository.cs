@@ -1,16 +1,15 @@
-﻿using Ironmanclasslib.Data;
-using Ironmanclasslib.Models;
+﻿using Ironmanclasslib.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Ironmanclasslib.Repositories;
 
-public class CoachProfileRepository(IronmanDbContext context) : ICoachProfileRepository
+public class CoachProfileRepository(IronmanDBContext context) : ICoachProfileRepository
 {
     public CoachProfile? GetByCoachProfileId(int coachProfileId)
     {
         return context.CoachProfiles
             .Include(profile => profile.Coach)
-            .FirstOrDefault(profile => profile.CoachProfileId == coachProfileId);
+            .FirstOrDefault(profile => profile.Id == coachProfileId);
     }
 
     public List<CoachProfile> GetAll()
@@ -32,20 +31,12 @@ public class CoachProfileRepository(IronmanDbContext context) : ICoachProfileRep
 
     public void Delete(int coachProfileId)
     {
-        var coachProfile = context.CoachProfiles.FirstOrDefault(profile => profile.CoachProfileId == coachProfileId);
+        var coachProfile = context.CoachProfiles.FirstOrDefault(profile => profile.Id == coachProfileId);
         if (coachProfile != null)
         {
             context.CoachProfiles.Remove(coachProfile);
             context.SaveChanges();
         }
     }
-
-    public CoachProfile? GetByUserId(string userId)
-    {
-        return context.CoachProfiles
-            .Include(profile => profile.Coach)
-            .FirstOrDefault(profile => profile.Coach.UserId == userId);
-    }
-
 
 }

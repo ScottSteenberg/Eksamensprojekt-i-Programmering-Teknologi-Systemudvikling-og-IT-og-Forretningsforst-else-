@@ -26,7 +26,7 @@ namespace IronmanApp.Pages
 
             repository.Create(CoachProfile);
 
-            return RedirectToPage("CoachProfile", new { coachProfileId = CoachProfile.CoachProfileId });
+            return RedirectToPage("CoachProfile", new { coachProfileId = CoachProfile.Id });
         }
     }
 }
