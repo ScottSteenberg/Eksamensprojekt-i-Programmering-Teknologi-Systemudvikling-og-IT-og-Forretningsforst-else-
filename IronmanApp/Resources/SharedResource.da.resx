@@ -28,8 +28,11 @@
   <data name="Coach_Area" xml:space="preserve"><value>Område</value></data>
   <data name="Coach_About" xml:space="preserve"><value>Om mig</value></data>
   <data name="Coach_CreateProfileButton" xml:space="preserve"><value>Opret trænerprofil</value></data>
+  <data name="Coach_EditProfileButton" xml:space="preserve"><value>Rediger profil</value></data>
   <data name="CreateCoachProfile_Title" xml:space="preserve"><value>Opret trænerprofil</value></data>
   <data name="CreateCoachProfile_SubmitButton" xml:space="preserve"><value>Opret</value></data>
+  <data name="UpdateCoachProfile_Title" xml:space="preserve"><value>Rediger trænerprofil</value></data>
+  <data name="UpdateCoachProfile_SubmitButton" xml:space="preserve"><value>Gem ændringer</value></data>
   <data name="Error_Title" xml:space="preserve"><value>Fejl</value></data>
   <data name="Error_Heading" xml:space="preserve"><value>Fejl.</value></data>
   <data name="Error_Message" xml:space="preserve"><value>Der opstod en fejl under behandlingen af din anmodning.</value></data>

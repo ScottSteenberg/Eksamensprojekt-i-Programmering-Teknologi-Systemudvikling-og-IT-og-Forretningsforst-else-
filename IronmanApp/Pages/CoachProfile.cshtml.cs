@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Ironmanclasslib.Models;
 using Ironmanclasslib.Repositories;
 using Microsoft.AspNetCore.Mvc;
@@ -8,12 +9,15 @@ namespace IronmanApp.Pages;
 public class CoachProfileModel(CoachProfileRepository repository) : PageModel
 {
     public CoachProfile? Profile { get; set; }
+    public bool CanEditProfile { get; private set; }
 
     public void OnGet(int? coachProfileId)
     {
         if (coachProfileId is int id && id > 0)
         {
             Profile = repository.GetByCoachProfileId(id);
+            CanEditProfile = Profile is not null &&
+                Profile.Coach.AspNetUserId == User.FindFirstValue(ClaimTypes.NameIdentifier);
         }
     }
 

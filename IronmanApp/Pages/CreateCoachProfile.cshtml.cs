@@ -17,15 +17,6 @@ namespace IronmanApp.Pages
             Coach = new Coach()
         };
 
-        public void OnGet(int? coachProfileId)
-        {
-            if (coachProfileId is int id && id > 0)
-    
-        CoachProfile = repository.GetByCoachProfileId(id)!;
-
-        }
-
-
         public IActionResult OnPost()
         {
             var aspNetUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -43,17 +34,6 @@ namespace IronmanApp.Pages
             }
 
             repository.Create(CoachProfile);
-
-              if (CoachProfile.Id > 0)
-            {
-                    var existing = repository.GetByCoachProfileId(CoachProfile.Id)!;
-                    existing.Coach.Name = CoachProfile.Coach.Name;
-                    existing.Coach.Age = CoachProfile.Coach.Age;
-                    existing.Coach.LocationArea = CoachProfile.Coach.LocationArea;
-                    existing.InfoText = CoachProfile.InfoText;
-                    repository.Update(existing);
-                    return RedirectToPage("CoachProfile", new { coachProfileId = existing.Id });
-            }           
             return RedirectToPage("CoachProfile", new { coachProfileId = CoachProfile.Id });
 
         }
