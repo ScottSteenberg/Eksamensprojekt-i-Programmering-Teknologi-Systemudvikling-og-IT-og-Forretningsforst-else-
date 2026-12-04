@@ -1,0 +1,44 @@
+﻿@page
+@model DisplayCoachesModel
+@{
+    ViewData["Title"] = "Trænere";
+}
+
+<h1 class="mb-4">Find en træner</h1>
+
+@if (Model.Profiles.Count == 0)
+{
+    <p>Ingen trænere fundet.</p>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var profile in Model.Profiles)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(profile.Image))
+                    {
+                        <img src="@profile.Image" class="card-img-top" style="height:200px;object-fit:cover" alt="@profile.Coach?.Name" />
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@profile.Coach?.Name</h5>
+                        @if (!string.IsNullOrEmpty(profile.Coach?.LocationArea))
+                        {
+                            <p class="text-muted mb-2">@profile.Coach.LocationArea</p>
+                        }
+                        @if (!string.IsNullOrEmpty(profile.InfoText))
+                        {
+                            <p class="card-text">
+                                @(profile.InfoText.Length > 120 ? profile.InfoText[..120] + "…" : profile.InfoText)
+                            </p>
+                        }
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a class="btn btn-primary" asp-page="/CoachProfile" asp-route-coachProfileId="@profile.Id">Læs mere</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
