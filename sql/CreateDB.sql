@@ -17,6 +17,15 @@ CREATE TABLE [dbo].[Coach] (
 
 
 GO
+ALTER TABLE [dbo].[Coach] WITH CHECK
+	ADD CONSTRAINT [FK_AspNetUserId_To_AspNetUsers] FOREIGN KEY ([AspNetUserId]) REFERENCES [dbo].[AspNetUsers] ([Id]);
+
+
+GO
+ALTER TABLE [dbo].[Coach] CHECK CONSTRAINT [FK_AspNetUserId_To_AspNetUsers];
+
+
+GO
 CREATE TABLE [dbo].[Offer] (
 	[Id]	INT				IDENTITY (1, 1) NOT NULL,
 	[Type]	NVARCHAR (50)	NOT NULL,
