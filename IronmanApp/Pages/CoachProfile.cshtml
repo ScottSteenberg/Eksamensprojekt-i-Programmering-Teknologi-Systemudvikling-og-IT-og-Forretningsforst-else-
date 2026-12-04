@@ -52,6 +52,18 @@ else
                             <p>@Model.Profile.InfoText</p>
                         }
 
+                         @if (!string.IsNullOrEmpty(Model.Profile.ContactInfo))
+                        {
+                            <h4 class="mt-4">@Localizer["Coach_Contact"]</h4>
+                            <p>@Model.Profile.ContactInfo</p>
+                        }
+
+                        @if (!string.IsNullOrEmpty(Model.Profile.Testimonials))
+                        {
+                            <h4 class="mt-4">@Localizer["Coach_Testimonials"]</h4>
+                            <p style="white-space:pre-line">@Model.Profile.Testimonials</p>
+                        }
+
                     @if (Model.CanEditProfile)
                     {
                         <a class="btn btn-primary mt-3" asp-page="/UpdateCoachProfile"

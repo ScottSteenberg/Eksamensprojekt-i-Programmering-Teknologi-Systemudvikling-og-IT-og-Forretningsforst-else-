@@ -19,5 +19,9 @@ public partial class CoachProfile
 
     public string? InfoText { get; set; }
 
+    public string? ContactInfo { get; set; }
+
+    public string? Testimonials { get; set; }
+
     public virtual Coach Coach { get; set; } = null!;
 }

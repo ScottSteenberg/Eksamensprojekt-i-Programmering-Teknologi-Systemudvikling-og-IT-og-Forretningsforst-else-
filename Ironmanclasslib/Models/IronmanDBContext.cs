@@ -34,6 +34,8 @@ public partial class IronmanDBContext : DbContext
         {
             entity.ToTable("CoachProfile");
 
+            entity.Property(e => e.ContactInfo).HasMaxLength(500);
+
             entity.HasOne(d => d.Coach).WithMany(p => p.CoachProfiles)
                 .HasForeignKey(d => d.CoachId)
                 .OnDelete(DeleteBehavior.ClientSetNull)

@@ -31,6 +31,9 @@
   <data name="Coach_EditProfileButton" xml:space="preserve"><value>Edit profile</value></data>
   <data name="CreateCoachProfile_Title" xml:space="preserve"><value>Create coach profile</value></data>
   <data name="CreateCoachProfile_SubmitButton" xml:space="preserve"><value>Create</value></data>
+  <data name="CreateCoachProfile_ContactInfo" xml:space="preserve"><value>Contact information</value></data>
+  <data name="CreateCoachProfile_ContactInfoPlaceholder" xml:space="preserve"><value>Email or phone</value></data>
+  <data name="CreateCoachProfile_Testimonials" xml:space="preserve"><value>Athlete testimonials</value></data>
   <data name="UpdateCoachProfile_Title" xml:space="preserve"><value>Update coach profile</value></data>
   <data name="UpdateCoachProfile_SubmitButton" xml:space="preserve"><value>Save changes</value></data>
   <data name="Error_Title" xml:space="preserve"><value>Error</value></data>

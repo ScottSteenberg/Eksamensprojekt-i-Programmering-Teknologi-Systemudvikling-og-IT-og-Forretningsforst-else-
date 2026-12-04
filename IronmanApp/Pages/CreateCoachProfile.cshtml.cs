@@ -4,7 +4,7 @@ using Ironmanclasslib.Repositories;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-
+using System.Text.RegularExpressions;
 
 namespace IronmanApp.Pages
 {
@@ -27,6 +27,14 @@ namespace IronmanApp.Pages
 
             CoachProfile.Coach.AspNetUserId = aspNetUserId;
             ModelState.Remove("CoachProfile.Coach.AspNetUserId");
+
+            //Det her er regex til kontaktinfo
+
+            if (!string.IsNullOrEmpty(CoachProfile.ContactInfo) &&
+                !Regex.IsMatch(CoachProfile.ContactInfo, @"^(\S+@\S+|\d{8})$"))
+            {
+                ModelState.AddModelError("CoachProfile.ContactInfo", "Skriv en gyldig e-mail eller et 8-cifret telefonnummer.");
+            }
 
             if (!ModelState.IsValid)
             {
