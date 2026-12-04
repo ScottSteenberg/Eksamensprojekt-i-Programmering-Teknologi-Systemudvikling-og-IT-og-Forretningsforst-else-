@@ -7,5 +7,6 @@ namespace Ironmanclasslib.Services;
 public class CoachProfileService(CoachProfileRepository repository) : ICoachProfileService
 {
     //todo - make work!
+    //filtering profiles
 
 }
