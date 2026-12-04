@@ -52,6 +52,10 @@ else
                             <p>@Model.Profile.InfoText</p>
                         }
 
+                     <a class="btn btn-primary mt-3" asp-page="/CreateCoachProfile" asp-route-coachProfileId="@Model.Profile.Id">
+                    Rediger profil
+                    </a>
+
                         <form method="post" asp-page-handler="Delete"
                             onsubmit="return confirm('@Localizer["Coach_DeleteConfirm"]');">
                             <input type="hidden" name="coachProfileId" value="@Model.Profile.Id" />
