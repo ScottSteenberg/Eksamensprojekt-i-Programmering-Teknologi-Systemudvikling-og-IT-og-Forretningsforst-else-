@@ -54,6 +54,7 @@ else
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 
 app.UseRequestLocalization();
 app.Use(async (context, next) =>
