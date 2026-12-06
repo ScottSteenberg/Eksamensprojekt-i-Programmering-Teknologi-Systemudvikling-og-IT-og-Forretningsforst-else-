@@ -10,3 +10,5 @@ dotnet ef database update \
   --context ApplicationDbContext \
   -- \
   --environment Development
+
+  # now go run CreateTables.sql
