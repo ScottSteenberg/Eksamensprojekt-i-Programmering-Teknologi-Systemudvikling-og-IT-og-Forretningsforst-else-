@@ -1,0 +1,176 @@
+/* Scoped styles: only apply to Index.cshtml.
+   Colors come from the tokens in wwwroot/css/site.css. */
+
+/* ---------- Hero: bike photo with centered text on top ---------- */
+.home-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 560px;
+    margin: 16px 0 64px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--ink);
+}
+
+/* Images use ~/ paths (a tag helper), so they are reached with ::deep */
+.home-hero ::deep .home-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+/* Darkens the sky/mountains at the top so white text stays readable,
+   and fades out before it reaches the rider. */
+.home-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.7) 0%, rgba(15, 23, 42, 0.45) 45%, rgba(15, 23, 42, 0.05) 80%);
+}
+
+.home-hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 960px;
+    padding: 64px 24px;
+    text-align: center;
+    color: #fff;
+}
+
+.home-hero-title {
+    margin: 0;
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-shadow: 0 2px 12px rgba(15, 23, 42, 0.35);
+}
+
+.home-hero-subtitle {
+    margin: 0 0 8px;
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* ---------- Swim / Bike / Run ---------- */
+.home-disciplines {
+    margin-bottom: 32px;
+}
+
+.home-section-title {
+    margin: 0 0 32px;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: var(--ink);
+}
+
+/* Red accent line under the section title, same as the page headers */
+.home-section-title::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin: 12px auto 0;
+    border-radius: 2px;
+    background: var(--brand);
+}
+
+.discipline {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--ink);
+}
+
+.discipline ::deep .discipline-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Crop each photo around the athlete */
+.discipline ::deep .discipline-img-swim {
+    object-position: 65% center;
+}
+
+.discipline ::deep .discipline-img-bike {
+    object-position: 45% center;
+}
+
+.discipline ::deep .discipline-img-run {
+    object-position: 40% 60%;
+}
+
+.discipline:hover ::deep .discipline-img {
+    transform: scale(1.04);
+}
+
+/* Label on a dark fade at the bottom of each photo */
+.discipline-label {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 48px 24px 24px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #fff;
+    background: linear-gradient(0deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0) 100%);
+}
+
+.discipline-label::before {
+    content: "";
+    display: block;
+    width: 32px;
+    height: 4px;
+    margin-bottom: 8px;
+    border-radius: 2px;
+    background: var(--brand);
+}
+
+@media (max-width: 767.98px) {
+    .home-hero {
+        min-height: 480px;
+        margin-bottom: 48px;
+    }
+
+    .home-hero::after {
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0.55) 55%, rgba(15, 23, 42, 0.15) 100%);
+    }
+
+    .home-hero-content {
+        padding: 48px 16px;
+    }
+
+    .home-hero-title {
+        font-size: 2rem;
+    }
+
+    .home-hero-subtitle {
+        font-size: 1rem;
+        text-shadow: 0 1px 8px rgba(15, 23, 42, 0.6);
+    }
+
+    .discipline {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .discipline:hover ::deep .discipline-img {
+        transform: none;
+    }
+}

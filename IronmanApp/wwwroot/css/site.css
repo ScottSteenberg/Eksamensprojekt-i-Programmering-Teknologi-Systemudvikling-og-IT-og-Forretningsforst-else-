@@ -1,3 +1,25 @@
+/* =========================================================
+   Design tokens
+   Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64
+   ========================================================= */
+:root {
+  --ink: #0f172a;           /* near-black: headings and text */
+  --brand: #c8102e;         /* race red: primary actions and links (5.9:1 on white) */
+  --brand-dark: #a50d26;    /* hover/active for --brand */
+  --brand-soft: #fdecee;    /* light red: chips, placeholders */
+  --sky: #e8f3fc;           /* light sky blue: header bands */
+  --sky-border: #d3e6f7;    /* border for sky surfaces */
+  --surface: #f7f8fa;       /* page background */
+
+  /* Feed the brand into Bootstrap's own variables (links, focus) */
+  --bs-primary: #c8102e;
+  --bs-primary-rgb: 200, 16, 46;
+  --bs-link-color: #c8102e;
+  --bs-link-color-rgb: 200, 16, 46;
+  --bs-link-hover-color: #a50d26;
+  --bs-link-hover-color-rgb: 165, 13, 38;
+}
+
 html {
   font-size: 14px;
 }
@@ -9,14 +31,16 @@ html {
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem rgba(200, 16, 46, 0.35);
 }
 
-.navbar-light .navbar-brand:focus-visible, .navbar-light .navbar-nav .nav-link:focus-visible {
-  outline: 2px solid #212529;
-  outline-offset: 2px;
-  border-radius: 2px;
-  box-shadow: none;
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+  border-color: var(--brand);
+}
+
+.form-check-input:checked {
+  background-color: var(--brand);
+  border-color: var(--brand);
 }
 
 html {
@@ -26,6 +50,7 @@ html {
 
 body {
   margin-bottom: 60px;
+  background-color: var(--surface);
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
@@ -35,4 +60,409 @@ body {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--brand-dark);
+  --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-active-border-color: var(--brand-dark);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--brand);
+  --bs-btn-disabled-border-color: var(--brand);
+}
+
+main .btn {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   Navigation (light bar, red accents)
+   ========================================================= */
+.site-nav {
+  background-color: #fff;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.site-nav .navbar-brand {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.site-nav .navbar-brand:hover {
+  color: var(--brand);
+}
+
+.site-nav .nav-link {
+  color: #475569;
+  font-weight: 500;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus,
+.site-nav .nav-link.show {
+  color: var(--ink);
+}
+
+.site-nav .nav-link.active {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--brand);
+}
+
+.site-nav .navbar-brand:focus-visible,
+.site-nav .nav-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.site-nav {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.site-nav .brand-accent {
+  color: var(--brand);
+}
+
+/* Right side: account group | divider | language.
+   The gap + divider keep the two groups visually apart (proximity). */
+.site-nav .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.site-nav .nav-account {
+  align-items: center;
+  gap: 8px;
+}
+
+.site-nav .nav-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--bs-border-color);
+}
+
+.site-nav .nav-icon {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.site-nav .nav-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Register: secondary pill button (the page keeps its own primary button) */
+.site-nav .nav-cta {
+  padding: 6px 16px;
+  border: 1px solid var(--brand);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--brand);
+  background: transparent;
+}
+
+.site-nav .nav-cta:hover,
+.site-nav .nav-cta:focus-visible {
+  color: #fff;
+  background: var(--brand);
+}
+
+/* Language: globe pill */
+.site-nav .lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+  background: #fff;
+}
+
+.site-nav .lang-toggle:hover,
+.site-nav .lang-toggle[aria-expanded="true"] {
+  color: var(--ink);
+  border-color: #cbd5e1;
+  background: var(--surface);
+}
+
+.site-nav .lang-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.site-nav .lang-toggle.dropdown-toggle::after {
+  margin-left: 0;
+}
+
+.site-nav .lang-menu {
+  --bs-dropdown-min-width: 160px;
+  --bs-dropdown-link-active-color: var(--brand-dark);
+  --bs-dropdown-link-active-bg: var(--brand-soft);
+  margin-top: 8px;
+  padding: 4px;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10);
+}
+
+.site-nav .lang-menu .dropdown-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* Collapsed (mobile) menu: stack the groups, divider becomes a line */
+@media (max-width: 575.98px) {
+  .site-nav .nav-right {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0 8px;
+  }
+
+  .site-nav .nav-account {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .site-nav .nav-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  /* Full-width underline looks like a divider here: use a short side bar instead */
+  .site-nav .navbar-nav .nav-link.active {
+    padding-left: 12px;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--brand);
+  }
+}
+
+/* =========================================================
+   Footer (matches the navbar)
+   ========================================================= */
+.site-footer {
+  background-color: #fff;
+  border-top: 1px solid var(--bs-border-color);
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+}
+
+/* =========================================================
+   Page header: centered light sky band with a soft red glow
+   ========================================================= */
+.page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 32px;
+  padding: 48px 24px;
+  border: 1px solid var(--sky-border);
+  border-radius: 16px;
+  text-align: center;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(200, 16, 46, 0.08), transparent 40%),
+    linear-gradient(135deg, var(--sky) 0%, #fff 100%);
+}
+
+/* Short red accent line above the title */
+.page-header::before {
+  content: "";
+  width: 48px;
+  height: 4px;
+  margin-bottom: 8px;
+  border-radius: 2px;
+  background: var(--brand);
+}
+
+.page-title {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.page-subtitle {
+  margin: 0;
+  max-width: 640px;
+  color: var(--bs-secondary-color);
+}
+
+.page-header .form-actions {
+  justify-content: center;
+  margin-top: 16px;
+}
+
+/* Light red version for the error page */
+.page-header.page-header-danger {
+  border-color: var(--bs-danger-border-subtle);
+  background: linear-gradient(135deg, var(--brand-soft) 0%, #fff 100%);
+}
+
+.page-header.page-header-danger .page-title {
+  color: var(--brand-dark);
+}
+
+@media (max-width: 575.98px) {
+  .page-header {
+    padding: 32px 16px;
+  }
+
+  .page-title {
+    font-size: 1.75rem;
+  }
+}
+
+/* =========================================================
+   Regions
+   ========================================================= */
+.panel {
+  padding: 32px;
+  border: 1px solid var(--bs-border-color);
+  border-top: 4px solid var(--brand);
+  border-radius: 16px;
+  background: var(--bs-body-bg);
+}
+
+.panel-muted {
+  padding: 32px;
+  border-radius: 16px;
+  background: var(--brand-soft);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Small orange bar in front of section titles */
+.section-title::before {
+  content: "";
+  flex: 0 0 4px;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--brand);
+}
+
+@media (max-width: 575.98px) {
+  .panel,
+  .panel-muted {
+    padding: 24px;
+  }
+}
+
+/* =========================================================
+   Forms
+   ========================================================= */
+.form-panel {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.form-panel .form-field {
+  margin-bottom: 24px;
+}
+
+.form-panel .control-label {
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form-panel .form-control {
+  border-radius: 8px;
+}
+
+.form-panel .field-validation-error {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+}
+
+.form-panel .input-validation-error {
+  border-color: var(--bs-danger);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+/* Validation summary: hidden when empty, a red box when it has errors */
+.validation-summary-valid {
+  display: none;
+}
+
+.validation-summary-errors {
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid var(--bs-danger-border-subtle);
+  border-radius: 8px;
+  background: var(--bs-danger-bg-subtle);
+  color: var(--bs-danger-text-emphasis);
+}
+
+.validation-summary-errors ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+/* =========================================================
+   Chips (non-clickable labels, e.g. location)
+   ========================================================= */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+
+.chip-icon {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }

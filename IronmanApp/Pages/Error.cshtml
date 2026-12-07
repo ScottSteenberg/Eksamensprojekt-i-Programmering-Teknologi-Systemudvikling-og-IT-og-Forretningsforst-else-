@@ -4,20 +4,24 @@
     ViewData["Title"] = Localizer["Error_Title"].Value;
 }
 
-<h1 class="text-danger">@Localizer["Error_Heading"]</h1>
-<h2 class="text-danger">@Localizer["Error_Message"]</h2>
+<header class="page-header page-header-danger">
+    <h1 class="page-title">@Localizer["Error_Heading"]</h1>
+    <p class="page-subtitle">@Localizer["Error_Message"]</p>
+</header>
 
 @if (Model.ShowRequestId)
 {
-    <p>
+    <p class="mb-4">
         <strong>@Localizer["Error_RequestId"]:</strong> <code>@Model.RequestId</code>
     </p>
 }
 
-<h3>@Localizer["Error_DevelopmentTitle"]</h3>
-<p>
-    @Localizer["Error_DevelopmentDescription"]
-</p>
-<p>
-    @Localizer["Error_DevelopmentWarning"]
-</p>
+<section class="panel-muted">
+    <h2 class="section-title">@Localizer["Error_DevelopmentTitle"]</h2>
+    <p>
+        @Localizer["Error_DevelopmentDescription"]
+    </p>
+    <p class="mb-0">
+        @Localizer["Error_DevelopmentWarning"]
+    </p>
+</section>
