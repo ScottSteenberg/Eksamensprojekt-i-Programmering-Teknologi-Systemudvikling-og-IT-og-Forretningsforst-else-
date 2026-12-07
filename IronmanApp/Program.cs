@@ -3,20 +3,28 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using IronmanApp.Data;
-using Ironmanclasslib.Data;
+using Ironmanclasslib.Models;
 using Ironmanclasslib.Repositories;
+using Ironmanclasslib.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-var connectionString = builder.Configuration.GetConnectionString("DevConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+var connectionName = builder.Environment.IsDevelopment() ? "DevConnection" : "ProdConnection";
+var connectionString = builder.Configuration.GetConnectionString(connectionName);
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException($"Connection string '{connectionName}' is missing or empty.");
+}
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
-builder.Services.AddDbContext<IronmanDbContext>(options =>
+builder.Services.AddDbContext<IronmanDBContext>(options =>
 options.UseSqlServer(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddScoped<CoachProfileRepository>();
+builder.Services.AddScoped<CoachProfileService>();
 
 builder.Services.AddDefaultIdentity<IdentityUser>(options =>
         options.SignIn.RequireConfirmedAccount = !builder.Environment.IsDevelopment())
@@ -46,6 +54,7 @@ else
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 
 app.UseRequestLocalization();
 app.Use(async (context, next) =>

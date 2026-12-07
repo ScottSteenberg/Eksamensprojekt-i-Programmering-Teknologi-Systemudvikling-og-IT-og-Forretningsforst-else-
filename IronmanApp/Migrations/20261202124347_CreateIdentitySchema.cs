@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace IronmanApp.Migrations;
 
 /// <inheritdoc />
-public partial class _20261124125509_CreateProfiles : Migration
+public partial class _20261202124347_CreateIdentitySchema : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

@@ -1,0 +1,86 @@
+﻿{
+  "$schema": "https://raw.githubusercontent.com/ErikEJ/EFCorePowerTools/master/samples/efcpt-config.schema.json",
+  "code-generation": {
+    "enable-on-configuring": false,
+    "generate-mermaid-diagram": false,
+    "file-charset": "utf-8-bom",
+    "file-line-endings": "native",
+    "merge-dacpacs": false,
+    "refresh-object-lists": true,
+    "remove-defaultsql-from-bool-properties": false,
+    "soft-delete-obsolete-files": true,
+    "t4-template-path": null,
+    "type": "all",
+    "use-alternate-stored-procedure-resultset-discovery": false,
+    "use-stored-procedure-resultset-fallback": true,
+    "use-data-annotations": false,
+    "use-database-names": false,
+    "use-database-names-for-routines": true,
+    "use-decimal-data-annotation-for-sproc-results": true,
+    "use-inflector": true,
+    "use-internal-access-modifiers-for-sprocs-and-functions": false,
+    "use-legacy-inflector": false,
+    "use-many-to-many-entity": false,
+    "use-max-size-for-string-input-parameters": false,
+    "use-nullable-reference-types": true,
+    "use-prefix-navigation-naming": false,
+    "use-typed-tvp-parameters": true,
+    "use-t4": false,
+    "use-t4-split": false
+  },
+  "file-layout": {
+    "output-dbcontext-path": null,
+    "output-path": "Models"
+  },
+  "names": {
+    "dbcontext-name": "IronmanDBContext",
+    "dbcontext-namespace": null,
+    "model-namespace": null,
+    "root-namespace": "Ironmanclasslib"
+  },
+  "tables": [
+    {
+      "exclude": true,
+      "name": "[dbo].[AspNetRoleClaims]"
+    },
+    {
+      "exclude": true,
+      "name": "[dbo].[AspNetRoles]"
+    },
+    {
+      "exclude": true,
+      "name": "[dbo].[AspNetUserClaims]"
+    },
+    {
+      "exclude": true,
+      "name": "[dbo].[AspNetUserLogins]"
+    },
+    {
+      "exclude": true,
+      "name": "[dbo].[AspNetUserRoles]"
+    },
+    {
+      "exclude": true,
+      "name": "[dbo].[AspNetUsers]"
+    },
+    {
+      "exclude": true,
+      "name": "[dbo].[AspNetUserTokens]"
+    },
+    {
+      "name": "[dbo].[Coach]"
+    },
+    {
+      "name": "[dbo].[CoachProfile]"
+    },
+    {
+      "name": "[dbo].[Offer]"
+    }
+  ],
+  "type-mappings": {
+    "use-DateOnly-TimeOnly": true,
+    "use-HierarchyId": false,
+    "use-NodaTime": false,
+    "use-spatial": false
+  }
+}

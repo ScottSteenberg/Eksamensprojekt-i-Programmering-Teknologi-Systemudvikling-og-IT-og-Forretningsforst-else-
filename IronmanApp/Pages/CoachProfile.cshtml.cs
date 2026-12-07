@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Ironmanclasslib.Models;
 using Ironmanclasslib.Repositories;
 using Microsoft.AspNetCore.Mvc;
@@ -8,25 +9,32 @@ namespace IronmanApp.Pages;
 public class CoachProfileModel(CoachProfileRepository repository) : PageModel
 {
     public CoachProfile? Profile { get; set; }
+    public bool CanEditProfile { get; private set; }
 
-
-
-    public void OnGet(int coachProfileId)
+    public void OnGet(int? coachProfileId)
     {
-        try
+        if (coachProfileId is int id && id > 0)
         {
-            Profile = repository.GetByCoachProfileId(coachProfileId);
-        }
-        catch (Exception ex)
-        {
-            // Handle the exception (e.g., log it, display an error message, etc.)
-            Console.WriteLine($"An error occurred while retrieving the coach profile: {ex.Message}");
-            Profile = null; // Set Profile to null in case of an error
+            Profile = repository.GetByCoachProfileId(id);
+            CanEditProfile = Profile is not null &&
+                Profile.Coach.AspNetUserId == User.FindFirstValue(ClaimTypes.NameIdentifier);
         }
     }
 
+    public IActionResult OnPostDelete(int coachProfileId)
+    {
+        if (coachProfileId <= 0)
+        {
+            return BadRequest();
+        }
 
+        repository.Delete(coachProfileId);
+        return RedirectToPage("/Index");
+    }
 }
+
+
+
 
 
 

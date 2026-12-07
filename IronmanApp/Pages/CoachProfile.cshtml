@@ -6,51 +6,99 @@
 
 @if (Model.Profile == null)
 {
-    <div class="alert alert-info text-center mt-4">
-        <h4>@Localizer["Coach_NotFoundTitle"]</h4>
-        <p class="mb-0">@Localizer["Coach_NotFoundMessage"]</p>
-    </div>
+    <header class="page-header">
+        <h1 class="page-title">@Localizer["Coach_NotFoundTitle"]</h1>
+        <p class="page-subtitle">@Localizer["Coach_NotFoundMessage"]</p>
+        <div class="form-actions">
+            <a class="btn btn-primary" asp-page="/CreateCoachProfile">@Localizer["Coach_CreateProfileButton"]</a>
+        </div>
+    </header>
 }
 else
 {
-    <div class="card shadow-sm mt-4">
-        <div class="card-body">
-            <div class="row">
-                <div class="col-md-4 text-center">
-                    @if (!string.IsNullOrEmpty(Model.Profile.Image))
-                    {
-                        <img src="@Model.Profile.Image" alt="@Localizer["Coach_ImageAlt", Model.Profile.Coach.Name]"
-                             class="img-fluid rounded mb-3" />
-                    }
+    var hasMedia = !string.IsNullOrEmpty(Model.Profile.Image) || !string.IsNullOrEmpty(Model.Profile.Logo);
+    var hasMeta = Model.Profile.Coach.Age != null || !string.IsNullOrEmpty(Model.Profile.Coach.LocationArea);
 
-                    @if (!string.IsNullOrEmpty(Model.Profile.Logo))
-                    {
-                        <img src="@Model.Profile.Logo" alt="@Localizer["Coach_LogoAlt"]" class="img-fluid w-50 mb-3" />
-                    }
+    <header class="page-header">
+        <h1 class="page-title">@Model.Profile.Coach.Name</h1>
+
+        @if (hasMeta)
+        {
+            <ul class="profile-meta">
+                @if (Model.Profile.Coach.Age != null)
+                {
+                    <li class="chip">@Localizer["Coach_Age"]: @Model.Profile.Coach.Age @Localizer["Coach_Years"]</li>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.Profile.Coach.LocationArea))
+                {
+                    <li class="chip">@Localizer["Coach_Area"]: @Model.Profile.Coach.LocationArea</li>
+                }
+            </ul>
+        }
+    </header>
+
+    <article class="panel">
+        <div class="row g-4">
+            @if (hasMedia)
+            {
+                <div class="col-md-4">
+                    <div class="profile-media">
+                        @if (!string.IsNullOrEmpty(Model.Profile.Image))
+                        {
+                            <img src="@Model.Profile.Image" alt="@Localizer["Coach_ImageAlt", Model.Profile.Coach.Name]"
+                                 class="profile-img" />
+                        }
+
+                        @if (!string.IsNullOrEmpty(Model.Profile.Logo))
+                        {
+                            <img src="@Model.Profile.Logo" alt="@Localizer["Coach_LogoAlt"]" class="profile-logo" />
+                        }
+                    </div>
                 </div>
+            }
 
-                <div class="col-md-8">
-                    <h1>@Model.Profile.Coach.Name</h1>
-
-                    <ul class="list-unstyled">
-                        @if (Model.Profile.Coach.Age != null)
-                        {
-                            <li><strong>@Localizer["Coach_Age"]:</strong> @Model.Profile.Coach.Age @Localizer["Coach_Years"]</li>
-                        }
-
-                        @if (!string.IsNullOrEmpty(Model.Profile.Coach.LocationArea))
-                        {
-                            <li><strong>@Localizer["Coach_Area"]:</strong> @Model.Profile.Coach.LocationArea</li>
-                        }
-                    </ul>
-
-                    @if (!string.IsNullOrEmpty(Model.Profile.InfoText))
-                    {
-                        <h4 class="mt-4">@Localizer["Coach_About"]</h4>
+            <div class="@(hasMedia ? "col-md-8" : "col-12")">
+                @if (!string.IsNullOrEmpty(Model.Profile.InfoText))
+                {
+                    <section class="profile-section">
+                        <h2 class="section-title">@Localizer["Coach_About"]</h2>
                         <p>@Model.Profile.InfoText</p>
+                    </section>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.Profile.ContactInfo))
+                {
+                    <section class="profile-section">
+                        <h2 class="section-title">@Localizer["Coach_Contact"]</h2>
+                        <p>@Model.Profile.ContactInfo</p>
+                    </section>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.Profile.Testimonials))
+                {
+                    <section class="profile-section">
+                        <h2 class="section-title">@Localizer["Coach_Testimonials"]</h2>
+                        <p style="white-space:pre-line">@Model.Profile.Testimonials</p>
+                    </section>
+                }
+
+                <div class="form-actions profile-actions">
+                    @if (Model.CanEditProfile)
+                    {
+                        <a class="btn btn-primary" asp-page="/UpdateCoachProfile"
+                           asp-route-coachProfileId="@Model.Profile.Id">
+                            @Localizer["Coach_EditProfileButton"]
+                        </a>
                     }
+
+                    <form method="post" asp-page-handler="Delete"
+                          onsubmit="return confirm('@Localizer["Coach_DeleteConfirm"]');">
+                        <input type="hidden" name="coachProfileId" value="@Model.Profile.Id" />
+                        <button type="submit" class="btn btn-outline-danger">@Localizer["Coach_DeleteButton"]</button>
+                    </form>
                 </div>
             </div>
         </div>
-    </div>
+    </article>
 }

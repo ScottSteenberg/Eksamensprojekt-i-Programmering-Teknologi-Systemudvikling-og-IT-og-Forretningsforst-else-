@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace IronmanApp.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
-[Migration("20261124125509_CreateProfiles")]
-partial class _20261124125509_CreateProfiles
+[Migration("20261202124347_CreateIdentitySchema")]
+partial class _20261202124347_CreateIdentitySchema
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
