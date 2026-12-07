@@ -4,8 +4,14 @@
     ViewData["Title"] = Localizer["UpdateCoachProfile_Title"].Value;
 }
 
-<header class="page-header">
-    <h1 class="page-title">@ViewData["Title"]</h1>
+<header class="split-hero">
+    <div class="split-hero-text">
+        <h1 class="split-hero-title">@ViewData["Title"]</h1>
+        <p class="split-hero-subtitle">@Localizer["UpdateCoachProfile_HeroSubtitle"]</p>
+    </div>
+    <div class="split-hero-media">
+        <img class="split-hero-img update-hero-img" src="~/img/coach/update-coach.jpg" alt="" />
+    </div>
 </header>
 
 <div class="panel form-panel">

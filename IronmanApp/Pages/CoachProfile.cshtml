@@ -6,11 +6,16 @@
 
 @if (Model.Profile == null)
 {
-    <header class="page-header">
-        <h1 class="page-title">@Localizer["Coach_NotFoundTitle"]</h1>
-        <p class="page-subtitle">@Localizer["Coach_NotFoundMessage"]</p>
-        <div class="form-actions">
-            <a class="btn btn-primary" asp-page="/CreateCoachProfile">@Localizer["Coach_CreateProfileButton"]</a>
+    <header class="split-hero">
+        <div class="split-hero-text">
+            <h1 class="split-hero-title">@Localizer["Coach_NotFoundTitle"]</h1>
+            <p class="split-hero-subtitle">@Localizer["Coach_NotFoundMessage"]</p>
+            <div class="form-actions">
+                <a class="btn btn-primary" asp-page="/CreateCoachProfile">@Localizer["Coach_CreateProfileButton"]</a>
+            </div>
+        </div>
+        <div class="split-hero-media">
+            <img class="split-hero-img no-profile-img" src="~/img/coach/no-profile.jpg" alt="" />
         </div>
     </header>
 }

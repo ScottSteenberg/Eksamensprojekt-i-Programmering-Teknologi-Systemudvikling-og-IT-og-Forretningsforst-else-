@@ -45,3 +45,9 @@
 .profile-actions ::deep form {
     margin: 0;
 }
+
+/* "No profile" hero: crop the run photo around the runner,
+   away from the grey frame on the left */
+.split-hero-media ::deep .no-profile-img {
+    object-position: 65% 40%;
+}

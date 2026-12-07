@@ -36,6 +36,7 @@
   <data name="CreateCoachProfile_Testimonials" xml:space="preserve"><value>Athlete testimonials</value></data>
   <data name="UpdateCoachProfile_Title" xml:space="preserve"><value>Update coach profile</value></data>
   <data name="UpdateCoachProfile_SubmitButton" xml:space="preserve"><value>Save changes</value></data>
+  <data name="UpdateCoachProfile_HeroSubtitle" xml:space="preserve"><value>Keep your profile up to date so athletes can find the right coach.</value></data>
   <data name="Error_Title" xml:space="preserve"><value>Error</value></data>
   <data name="Error_Heading" xml:space="preserve"><value>Error.</value></data>
   <data name="Error_Message" xml:space="preserve"><value>An error occurred while processing your request.</value></data>

@@ -1,0 +1,7 @@
+/* Scoped styles: only apply to UpdateCoachProfile.cshtml.
+   The hero (.split-hero) comes from wwwroot/css/site.css. */
+
+/* Crop the swim photo around the swimmer's head and arm */
+.split-hero-media ::deep .update-hero-img {
+    object-position: 60% 40%;
+}
