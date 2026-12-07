@@ -13,12 +13,20 @@ public class CoachProfileModel(CoachProfileRepository repository) : PageModel
 
     public void OnGet(int? coachProfileId)
     {
-        if (coachProfileId is int id && id > 0)
+        if (coachProfileId is int id)
         {
-            Profile = repository.GetByCoachProfileId(id);
-            CanEditProfile = Profile is not null &&
-                Profile.Coach.AspNetUserId == User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (id > 0)
+            {
+                Profile = repository.GetByCoachProfileId(id);
+            }
         }
+        else if (User.FindFirstValue(ClaimTypes.NameIdentifier) is string userId)
+        {
+            Profile = repository.GetByAspNetUserId(userId);
+        }
+
+        CanEditProfile = Profile is not null &&
+            Profile.Coach.AspNetUserId == User.FindFirstValue(ClaimTypes.NameIdentifier);
     }
 
     public IActionResult OnPostDelete(int coachProfileId)

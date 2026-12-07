@@ -12,6 +12,13 @@ public class CoachProfileRepository(IronmanDBContext context) : ICoachProfileRep
             .FirstOrDefault(profile => profile.Id == coachProfileId);
     }
 
+    public CoachProfile? GetByAspNetUserId(string aspNetUserId)
+    {
+        return context.CoachProfiles
+            .Include(profile => profile.Coach)
+            .FirstOrDefault(profile => profile.Coach.AspNetUserId == aspNetUserId);
+    }
+
     public List<CoachProfile> GetAll()
     {
         return context.CoachProfiles.Include(profile => profile.Coach)
