@@ -59,4 +59,13 @@
   <data name="Index_Bike" xml:space="preserve"><value>Cykel</value></data>
   <data name="Index_Run" xml:space="preserve"><value>Løb</value></data>
   <data name="Layout_Language" xml:space="preserve"><value>Sprog</value></data>
+  <data name="CreateCoachProfile_HeroSubtitle" xml:space="preserve"><value>Del din erfaring og hjælp atleter hele vejen til næste målstreg.</value></data>
+  <data name="CreateCoachProfile_SectionAbout" xml:space="preserve"><value>Om dig</value></data>
+  <data name="CreateCoachProfile_SectionProfile" xml:space="preserve"><value>Din profil</value></data>
+  <data name="CreateCoachProfile_SectionImages" xml:space="preserve"><value>Billeder</value></data>
+  <data name="CreateCoachProfile_ProfileImage" xml:space="preserve"><value>Profilbillede</value></data>
+  <data name="CreateCoachProfile_Logo" xml:space="preserve"><value>Logo</value></data>
+  <data name="CreateCoachProfile_ImageHint" xml:space="preserve"><value>JPG, PNG, GIF eller WEBP. Maks. 5 MB.</value></data>
+  <data name="DisplayCoaches_HeroSubtitle" xml:space="preserve"><value>Erfarne trænere, der er klar til at tage dig fra svømmestart til målstreg.</value></data>
+  <data name="DisplayCoaches_BecomeCoach" xml:space="preserve"><value>Bliv træner</value></data>
 </root>

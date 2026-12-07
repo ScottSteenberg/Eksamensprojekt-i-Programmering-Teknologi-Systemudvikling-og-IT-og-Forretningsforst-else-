@@ -1,5 +1,10 @@
 /* Scoped styles: only apply to DisplayCoaches.cshtml.
-   Header, chip and colors come from wwwroot/css/site.css. */
+   Hero (.split-hero), chip and colors come from wwwroot/css/site.css. */
+
+/* Crop the photo around the face (cap + smile) */
+.split-hero-media ::deep .find-hero-img {
+    object-position: center 20%;
+}
 
 /* Card: one region per coach, turns orange on hover */
 .coach-card {
@@ -22,6 +27,7 @@
 
 .coach-media {
     aspect-ratio: 4 / 3;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -32,6 +38,11 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.coach-card:hover .coach-img {
+    transform: scale(1.04);
 }
 
 .coach-initial {
@@ -92,6 +103,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .coach-card:hover,
+    .coach-card:hover .coach-img,
     .coach-card:hover .coach-arrow {
         transform: none;
     }

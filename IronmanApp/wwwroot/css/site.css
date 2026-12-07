@@ -337,6 +337,117 @@ main .btn {
 }
 
 /* =========================================================
+   Split hero: dark text block + photo side by side
+   (Create coach + Find coach). Add .split-hero-reverse to
+   put the photo on the left.
+   ========================================================= */
+.split-hero {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  min-height: 400px;
+  margin: 16px 0 48px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ink);
+  color: #fff;
+}
+
+.split-hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 48px;
+  /* Soft red glow in the corner, like the page headers */
+  background: radial-gradient(circle at 0% 100%, rgba(200, 16, 46, 0.25), transparent 55%);
+}
+
+/* Short red accent line above the title */
+.split-hero-text::before {
+  content: "";
+  width: 48px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--brand);
+}
+
+.split-hero-title {
+  margin: 0;
+  font-size: 2.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.split-hero-subtitle {
+  margin: 0;
+  max-width: 440px;
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.split-hero-meta {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.split-hero-text .btn {
+  margin-top: 8px;
+}
+
+.split-hero-media {
+  position: relative;
+  min-height: 260px;
+}
+
+.split-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.split-hero-reverse .split-hero-media {
+  order: -1;
+}
+
+.split-hero-reverse {
+  grid-template-columns: 6fr 5fr;
+}
+
+@media (max-width: 767.98px) {
+  .split-hero,
+  .split-hero-reverse {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    margin-bottom: 32px;
+  }
+
+  /* Photo always on top on small screens */
+  .split-hero .split-hero-media {
+    order: -1;
+  }
+
+  .split-hero-text {
+    padding: 32px 24px;
+  }
+
+  .split-hero-title {
+    font-size: 2rem;
+  }
+
+  .split-hero-subtitle {
+    font-size: 1rem;
+  }
+}
+
+/* =========================================================
    Regions
    ========================================================= */
 .panel {

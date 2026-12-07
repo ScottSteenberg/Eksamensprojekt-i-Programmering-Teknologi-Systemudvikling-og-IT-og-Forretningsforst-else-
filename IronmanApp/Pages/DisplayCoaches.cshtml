@@ -4,16 +4,23 @@
     ViewData["Title"] = Localizer["DisplayCoaches_Title"].Value;
 }
 
-<header class="page-header">
-    <h1 class="page-title">@Localizer["DisplayCoaches_Heading"]</h1>
-    @if (Model.Profiles.Count > 0)
-    {
-        <p class="page-subtitle">
-            @(Model.Profiles.Count == 1
-                ? Localizer["DisplayCoaches_CountOne", Model.Profiles.Count]
-                : Localizer["DisplayCoaches_CountMany", Model.Profiles.Count])
-        </p>
-    }
+<header class="split-hero">
+    <div class="split-hero-text">
+        @if (Model.Profiles.Count > 0)
+        {
+            <p class="split-hero-meta">
+                @(Model.Profiles.Count == 1
+                    ? Localizer["DisplayCoaches_CountOne", Model.Profiles.Count]
+                    : Localizer["DisplayCoaches_CountMany", Model.Profiles.Count])
+            </p>
+        }
+        <h1 class="split-hero-title">@Localizer["DisplayCoaches_Heading"]</h1>
+        <p class="split-hero-subtitle">@Localizer["DisplayCoaches_HeroSubtitle"]</p>
+        <a class="btn btn-primary btn-lg" asp-page="/CreateCoachProfile">@Localizer["DisplayCoaches_BecomeCoach"]</a>
+    </div>
+    <div class="split-hero-media">
+        <img class="split-hero-img find-hero-img" src="~/img/coach/find-coach.jpg" alt="" />
+    </div>
 </header>
 
 @if (Model.Profiles.Count == 0)
