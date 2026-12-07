@@ -1,9 +1,39 @@
-﻿@page
+@page
 @model IndexModel
 @{
     ViewData["Title"] = Localizer["Index_Title"].Value;
 }
 
-<div class="text-center">
-    <h1 class="display-4">@Localizer["Index_Heading"]</h1>
-</div>
+<header class="home-hero">
+    <img class="home-hero-img" src="~/img/home/bike.jpg" alt="" />
+    <div class="home-hero-content">
+        <h1 class="home-hero-title">@Localizer["Index_HeroTitle"]</h1>
+        <p class="home-hero-subtitle">@Localizer["Index_HeroSubtitle"]</p>
+        <a class="btn btn-primary btn-lg" asp-page="/DisplayCoaches">@Localizer["DisplayCoaches_Heading"]</a>
+    </div>
+</header>
+
+<section class="home-disciplines" aria-labelledby="disciplines-title">
+    <h2 id="disciplines-title" class="home-section-title">@Localizer["Index_DisciplinesTitle"]</h2>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+            <figure class="discipline">
+                <img class="discipline-img discipline-img-swim" src="~/img/home/swim.jpg" alt="" />
+                <figcaption class="discipline-label">@Localizer["Index_Swim"]</figcaption>
+            </figure>
+        </div>
+        <div class="col">
+            <figure class="discipline">
+                <img class="discipline-img discipline-img-bike" src="~/img/home/bike.jpg" alt="" />
+                <figcaption class="discipline-label">@Localizer["Index_Bike"]</figcaption>
+            </figure>
+        </div>
+        <div class="col">
+            <figure class="discipline">
+                <img class="discipline-img discipline-img-run" src="~/img/home/run.jpg" alt="" />
+                <figcaption class="discipline-label">@Localizer["Index_Run"]</figcaption>
+            </figure>
+        </div>
+    </div>
+</section>

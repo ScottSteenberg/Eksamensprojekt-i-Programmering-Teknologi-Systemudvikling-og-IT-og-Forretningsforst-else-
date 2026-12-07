@@ -12,48 +12,74 @@
 </head>
 
 <body>
+    @{
+        // Highlights the current page in the menu (server-side, no JavaScript)
+        var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
+        var inRootArea = string.IsNullOrEmpty(ViewContext.RouteData.Values["area"]?.ToString());
+        bool IsCurrent(string page) => inRootArea && string.Equals(currentPage, page, StringComparison.OrdinalIgnoreCase);
+    }
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light site-nav mb-3">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">IronmanApp</a>
+                <a class="navbar-brand" asp-area="" asp-page="/Index">Ironman<span class="brand-accent">App</span></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
                         aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between align-items-sm-center">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">@Localizer["Layout_Home"]</a>
+                            <a class="nav-link @(IsCurrent("/Index") ? "active" : "")" aria-current="@(IsCurrent("/Index") ? "page" : null)"
+                               asp-area="" asp-page="/Index">@Localizer["Layout_Home"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area=""
-                               asp-page="/CoachProfile">@Localizer["Layout_CoachProfile"]</a>
+                            <a class="nav-link @(IsCurrent("/CoachProfile") ? "active" : "")" aria-current="@(IsCurrent("/CoachProfile") ? "page" : null)"
+                               asp-area="" asp-page="/CoachProfile">@Localizer["Layout_CoachProfile"]</a>
                         </li>
-
                         <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" 
-                        asp-page="/DisplayCoaches">@Localizer[name:"Layout_Coaches"]</a>
+                            <a class="nav-link @(IsCurrent("/DisplayCoaches") ? "active" : "")" aria-current="@(IsCurrent("/DisplayCoaches") ? "page" : null)"
+                               asp-area="" asp-page="/DisplayCoaches">@Localizer[name:"Layout_Coaches"]</a>
                         </li>
+                    </ul>
+                    <div class="nav-right">
+                        <partial name="_LoginPartial" />
 
-                    </ul>
-                </ul>
-                <partial name="_LoginPartial" />
-                <!-- EN/DK language switcher -->
-                <div class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button"
-                       data-bs-toggle="dropdown" aria-expanded="false">
-                        @System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName.ToUpper()
-                    </a>
-                    <ul class="dropdown-menu" aria-labelledby="languageDropdown">
-                        <li>
-                            <a class="dropdown-item" asp-page="/Index"
-                               asp-route-culture="en">@Localizer["Language_English"]</a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" asp-page="/Index"
-                               asp-route-culture="da">@Localizer["Language_Danish"]</a>
-                        </li>
-                    </ul>
+                        <span class="nav-divider" aria-hidden="true"></span>
+
+                        <!-- EN/DK language switcher (globe) -->
+                        @{
+                            var currentLanguage = System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
+                        }
+                        <div class="dropdown lang-switch">
+                            <button class="lang-toggle dropdown-toggle" type="button" id="languageDropdown"
+                                    data-bs-toggle="dropdown" aria-expanded="false" title="@Localizer["Layout_Language"]">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M3 12h18" />
+                                    <path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+                                </svg>
+                                <span class="visually-hidden">@Localizer["Layout_Language"]:</span>
+                                <span class="lang-code">@currentLanguage.ToUpper()</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end lang-menu" aria-labelledby="languageDropdown">
+                                <li>
+                                    <a class="dropdown-item @(currentLanguage == "en" ? "active" : "")" aria-current="@(currentLanguage == "en" ? "true" : null)"
+                                       asp-page="/Index" asp-route-culture="en">
+                                        <span>@Localizer["Language_English"]</span>
+                                        <span class="lang-check" aria-hidden="true">@(currentLanguage == "en" ? "✓" : "")</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item @(currentLanguage == "da" ? "active" : "")" aria-current="@(currentLanguage == "da" ? "true" : null)"
+                                       asp-page="/Index" asp-route-culture="da">
+                                        <span>@Localizer["Language_Danish"]</span>
+                                        <span class="lang-check" aria-hidden="true">@(currentLanguage == "da" ? "✓" : "")</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -64,7 +90,7 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="footer site-footer">
         <div class="container">
             2026 - IronmanApp - <a asp-area="" asp-page="/Privacy">@Localizer["Layout_Privacy"]</a>
         </div>

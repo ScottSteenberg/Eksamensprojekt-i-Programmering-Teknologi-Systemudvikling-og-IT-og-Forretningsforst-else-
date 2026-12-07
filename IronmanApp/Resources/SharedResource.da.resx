@@ -45,4 +45,18 @@
   <data name="Error_DevelopmentWarning" xml:space="preserve"><value>Development-miljøet bør ikke være aktiveret i udrullede applikationer, da det kan vise følsomme undtagelsesoplysninger. Til lokal fejlsøgning skal du indstille miljøvariablen ASPNETCORE_ENVIRONMENT til Development og genstarte appen.</value></data>
   <data name="Coach_DeleteButton" xml:space="preserve"><value>Slet profil</value></data>
   <data name="Coach_DeleteConfirm" xml:space="preserve"><value>Er du sikker på, at du vil slette din profil?</value></data>
+  <data name="Layout_Coaches" xml:space="preserve"><value>Trænere</value></data>
+  <data name="DisplayCoaches_Title" xml:space="preserve"><value>Trænere</value></data>
+  <data name="DisplayCoaches_Heading" xml:space="preserve"><value>Find en træner</value></data>
+  <data name="DisplayCoaches_CountOne" xml:space="preserve"><value>{0} træner</value></data>
+  <data name="DisplayCoaches_CountMany" xml:space="preserve"><value>{0} trænere</value></data>
+  <data name="DisplayCoaches_Empty" xml:space="preserve"><value>Ingen trænere fundet.</value></data>
+  <data name="DisplayCoaches_ReadMore" xml:space="preserve"><value>Læs mere</value></data>
+  <data name="Index_HeroTitle" xml:space="preserve"><value>Træn smartere. Kæmp stærkere.</value></data>
+  <data name="Index_HeroSubtitle" xml:space="preserve"><value>Find en træner, der tager dig hele vejen til næste målstreg.</value></data>
+  <data name="Index_DisciplinesTitle" xml:space="preserve"><value>Tre discipliner. Ét mål.</value></data>
+  <data name="Index_Swim" xml:space="preserve"><value>Svøm</value></data>
+  <data name="Index_Bike" xml:space="preserve"><value>Cykel</value></data>
+  <data name="Index_Run" xml:space="preserve"><value>Løb</value></data>
+  <data name="Layout_Language" xml:space="preserve"><value>Sprog</value></data>
 </root>

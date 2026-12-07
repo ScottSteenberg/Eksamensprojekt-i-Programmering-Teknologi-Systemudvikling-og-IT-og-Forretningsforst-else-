@@ -1,43 +1,75 @@
 ﻿@page
 @model DisplayCoachesModel
 @{
-    ViewData["Title"] = "Trænere";
+    ViewData["Title"] = Localizer["DisplayCoaches_Title"].Value;
 }
 
-<h1 class="mb-4">Find en træner</h1>
+<header class="page-header">
+    <h1 class="page-title">@Localizer["DisplayCoaches_Heading"]</h1>
+    @if (Model.Profiles.Count > 0)
+    {
+        <p class="page-subtitle">
+            @(Model.Profiles.Count == 1
+                ? Localizer["DisplayCoaches_CountOne", Model.Profiles.Count]
+                : Localizer["DisplayCoaches_CountMany", Model.Profiles.Count])
+        </p>
+    }
+</header>
 
 @if (Model.Profiles.Count == 0)
 {
-    <p>Ingen trænere fundet.</p>
+    <div class="panel-muted text-center">
+        <p class="mb-0">@Localizer["DisplayCoaches_Empty"]</p>
+    </div>
 }
 else
 {
-    <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
         @foreach (var profile in Model.Profiles)
         {
+            var name = profile.Coach?.Name ?? "";
+            var initial = string.IsNullOrWhiteSpace(name) ? "?" : name.Trim()[..1].ToUpper();
+
             <div class="col">
-                <div class="card h-100 shadow-sm">
-                    @if (!string.IsNullOrEmpty(profile.Image))
-                    {
-                        <img src="@profile.Image" class="card-img-top" style="height:200px;object-fit:cover" alt="@profile.Coach?.Name" />
-                    }
-                    <div class="card-body">
-                        <h5 class="card-title">@profile.Coach?.Name</h5>
+                <article class="card coach-card h-100">
+                    <div class="coach-media">
+                        @if (!string.IsNullOrEmpty(profile.Image))
+                        {
+                            <img src="@profile.Image" class="coach-img" alt="@name" />
+                        }
+                        else
+                        {
+                            <span class="coach-initial" aria-hidden="true">@initial</span>
+                        }
+                    </div>
+
+                    <div class="card-body coach-body">
+                        <h2 class="coach-name">@name</h2>
+
                         @if (!string.IsNullOrEmpty(profile.Coach?.LocationArea))
                         {
-                            <p class="text-muted mb-2">@profile.Coach.LocationArea</p>
+                            <p class="coach-location">
+                                <span class="chip">
+                                    <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                        <path fill="currentColor" d="M8 0a5.5 5.5 0 0 0-5.5 5.5C2.5 9.6 8 16 8 16s5.5-6.4 5.5-10.5A5.5 5.5 0 0 0 8 0Zm0 8a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                                    </svg>
+                                    <span>@profile.Coach.LocationArea</span>
+                                </span>
+                            </p>
                         }
+
                         @if (!string.IsNullOrEmpty(profile.InfoText))
                         {
-                            <p class="card-text">
+                            <p class="coach-text">
                                 @(profile.InfoText.Length > 120 ? profile.InfoText[..120] + "…" : profile.InfoText)
                             </p>
                         }
+
+                        <a class="coach-link stretched-link" asp-page="/CoachProfile" asp-route-coachProfileId="@profile.Id">
+                            @Localizer["DisplayCoaches_ReadMore"] <span class="coach-arrow" aria-hidden="true">→</span>
+                        </a>
                     </div>
-                    <div class="card-footer bg-transparent border-0">
-                        <a class="btn btn-primary" asp-page="/CoachProfile" asp-route-coachProfileId="@profile.Id">Læs mere</a>
-                    </div>
-                </div>
+                </article>
             </div>
         }
     </div>
