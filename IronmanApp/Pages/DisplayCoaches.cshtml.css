@@ -6,6 +6,25 @@
     object-position: center 20%;
 }
 
+.profile-media {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.profile-img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 12px;
+    background: var(--brand-soft);
+}
+
+.profile-logo {
+    max-width: 50%;
+    height: auto;
+}
+
 /* Card: one region per coach, turns orange on hover */
 .coach-card {
     border: 1px solid var(--bs-border-color);
