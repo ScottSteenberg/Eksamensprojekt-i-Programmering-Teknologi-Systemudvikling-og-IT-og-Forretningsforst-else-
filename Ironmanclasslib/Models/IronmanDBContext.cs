@@ -13,14 +13,26 @@ public partial class IronmanDBContext : DbContext
     {
     }
 
+    public virtual DbSet<Athlete> Athletes { get; set; }
+
     public virtual DbSet<Coach> Coaches { get; set; }
 
     public virtual DbSet<CoachProfile> CoachProfiles { get; set; }
 
     public virtual DbSet<Offer> Offers { get; set; }
 
+    public virtual DbSet<Review> Reviews { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Athlete>(entity =>
+        {
+            entity.ToTable("Athlete");
+
+            entity.Property(e => e.AspNetUserId).HasMaxLength(450);
+            entity.Property(e => e.Name).HasMaxLength(50);
+        });
+
         modelBuilder.Entity<Coach>(entity =>
         {
             entity.ToTable("Coach");
@@ -47,6 +59,31 @@ public partial class IronmanDBContext : DbContext
             entity.ToTable("Offer");
 
             entity.Property(e => e.Type).HasMaxLength(50);
+
+            entity.HasOne(d => d.Coach).WithMany(p => p.Offers)
+                .HasForeignKey(d => d.CoachId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Offer_Coach");
+        });
+
+        modelBuilder.Entity<Review>(entity =>
+        {
+            entity.ToTable("Review");
+
+            entity.HasIndex(e => new { e.AthleteId, e.CoachId }, "UQ_Review_Athlete_Coach").IsUnique();
+
+            entity.Property(e => e.CreatedAt).HasDefaultValueSql("(sysutcdatetime())", "DF_Review_CreatedAt");
+            entity.Property(e => e.ReviewTitle).HasMaxLength(50);
+
+            entity.HasOne(d => d.Athlete).WithMany(p => p.Reviews)
+                .HasForeignKey(d => d.AthleteId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Review_Athlete");
+
+            entity.HasOne(d => d.Coach).WithMany(p => p.Reviews)
+                .HasForeignKey(d => d.CoachId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Review_Coach");
         });
 
         OnModelCreatingPartial(modelBuilder);

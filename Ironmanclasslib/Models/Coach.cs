@@ -18,4 +18,8 @@ public partial class Coach
     public string? LocationArea { get; set; }
 
     public virtual ICollection<CoachProfile> CoachProfiles { get; set; } = new List<CoachProfile>();
+
+    public virtual ICollection<Offer> Offers { get; set; } = new List<Offer>();
+
+    public virtual ICollection<Review> Reviews { get; set; } = new List<Review>();
 }
