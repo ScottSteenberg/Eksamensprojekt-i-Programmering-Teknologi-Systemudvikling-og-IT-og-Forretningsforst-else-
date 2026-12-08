@@ -15,6 +15,13 @@
     </div>
 }
 
+        <form method="get" class="d-flex gap-2 mb-4">
+            <input asp-for="Search" class="form-control" placeholder="Søg på navn..." />
+            <input asp-for="Location" class="form-control" placeholder="Område..." />
+            <button type="submit" class="btn btn-primary">Filtrer</button>
+            <a asp-page="/DisplayCoaches" class="btn btn-outline-secondary">Nulstil</a>
+        </form>
+
 @if (Model.Profiles.Count == 0)
 {
     <div class="panel-muted text-center">

@@ -11,16 +11,21 @@ public class CoachProfileService(ICoachProfileRepository repository) : ICoachPro
         var profiles = repository.GetAll();
 
         if(!string.IsNullOrWhiteSpace(search))
+        {
+            profiles = profiles
+            .Where(p=> p.Coach.Name.Contains(search,StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        }
         
-        profiles = profiles
-        .Where(p=> p.Coach.Name.Contains(search,StringComparison.OrdinalIgnoreCase))
-        .ToList();
 
          if(!string.IsNullOrWhiteSpace(location))
-         profiles = profiles
-         .Where(p=>p.Coach.LocationArea==location)
+        {
+            profiles = profiles
+         .Where(p=> p.Coach.LocationArea.Contains(location, StringComparison.OrdinalIgnoreCase))
          .ToList();
 
+        }
+         
          return profiles;
 
     }
