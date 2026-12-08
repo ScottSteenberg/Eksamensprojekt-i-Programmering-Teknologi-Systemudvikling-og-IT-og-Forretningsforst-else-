@@ -19,7 +19,7 @@ namespace IronmanApp.Pages
         {
             Profiles = coachProfileService.FilterProfiles(Search, Location);
 
-            if (coachProfileId is > 0)
+            if (coachProfileId.HasValue && coachProfileId.Value > 0)
             {
                 SelectedProfile = coachProfileRepository.GetByCoachProfileId(coachProfileId.Value);
             }

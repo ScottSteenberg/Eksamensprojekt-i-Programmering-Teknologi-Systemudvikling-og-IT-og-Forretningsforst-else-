@@ -23,7 +23,7 @@
 - Prefer simple, explicit, readable C# over compressed or clever syntax.
 - Use descriptive names and explicit types where they improve clarity. Prefer clear block-bodied control flow over overly compact forms.
 - Lambda expressions are allowed when they make the code clear.
-- Do not add JavaScript. Use the existing Razor, C#, and CSS approaches instead.
+- Do not add application-authored JavaScript. Existing framework- or package-provided JavaScript assets (such as Bootstrap behavior and client-side validation) may be referenced as needed; implement app-specific behavior with Razor, C#, and CSS instead.
 - Keep changes focused on the user's request. Do not fix unrelated issues.
 - Use the existing dependency and configuration patterns. Do not put credentials or connection strings in source code.
 

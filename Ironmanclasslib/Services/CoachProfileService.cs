@@ -14,13 +14,13 @@ public class CoachProfileService(ICoachProfileRepository repository) : ICoachPro
         {
 
             profiles = profiles
-            .Where(p => p.Coach.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
+            .Where(profile => profile.Coach.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
             .ToList();
         }
         if (!string.IsNullOrWhiteSpace(location))
         {
             profiles = profiles
-            .Where(p => p.Coach.LocationArea == location)
+            .Where(profile => profile.Coach.LocationArea == location)
             .ToList();
         }
         return profiles;

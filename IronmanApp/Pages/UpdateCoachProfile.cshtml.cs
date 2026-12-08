@@ -61,14 +61,14 @@ public class UpdateCoachProfileModel(ICoachProfileRepository coachProfileReposit
 
     private CoachProfile? GetOwnedProfile(int? coachProfileId)
     {
-        if (coachProfileId is not > 0)
+        if (!coachProfileId.HasValue || coachProfileId.Value <= 0)
         {
             return null;
         }
 
         var profile = coachProfileRepository.GetByCoachProfileId(coachProfileId.Value);
-        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (profile is null || string.IsNullOrEmpty(userId) || profile.Coach.AspNetUserId != userId)
+        var aspNetUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (profile is null || string.IsNullOrEmpty(aspNetUserId) || profile.Coach.AspNetUserId != aspNetUserId)
         {
             return null;
         }
