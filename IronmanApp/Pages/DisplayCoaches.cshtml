@@ -4,95 +4,15 @@
     ViewData["Title"] = Localizer["DisplayCoaches_Title"].Value;
 }
 
-<header class="split-hero">
-    <div class="split-hero-text">
-        @if (Model.Profiles.Count > 0)
-        {
-            <p class="split-hero-meta">
-                @(Model.Profiles.Count == 1
-                    ? Localizer["DisplayCoaches_CountOne", Model.Profiles.Count]
-                    : Localizer["DisplayCoaches_CountMany", Model.Profiles.Count])
-            </p>
-        }
-        <h1 class="split-hero-title">@Localizer["DisplayCoaches_Heading"]</h1>
-        <p class="split-hero-subtitle">@Localizer["DisplayCoaches_HeroSubtitle"]</p>
-        <a class="btn btn-primary btn-lg" asp-page="/CreateCoachProfile">@Localizer["DisplayCoaches_BecomeCoach"]</a>
-    </div>
-    <div class="split-hero-media">
-        <img class="split-hero-img find-hero-img" src="~/img/coach/find-coach.jpg" alt="" />
-    </div>
-</header>
-
 @if (Model.SelectedProfile is { } selectedProfile)
 {
-    var hasMedia = !string.IsNullOrEmpty(selectedProfile.Image) || !string.IsNullOrEmpty(selectedProfile.Logo);
-    var hasMeta = selectedProfile.Coach.Age != null || !string.IsNullOrEmpty(selectedProfile.Coach.LocationArea);
-
-    <article class="panel mb-4">
-        <header class="page-header">
-            <h2 class="page-title">@selectedProfile.Coach.Name</h2>
-            @if (hasMeta)
-            {
-                <ul class="profile-meta">
-                    @if (selectedProfile.Coach.Age != null)
-                    {
-                        <li class="chip">@Localizer["Coach_Age"]: @selectedProfile.Coach.Age @Localizer["Coach_Years"]</li>
-                    }
-
-                    @if (!string.IsNullOrEmpty(selectedProfile.Coach.LocationArea))
-                    {
-                        <li class="chip">@Localizer["Coach_Area"]: @selectedProfile.Coach.LocationArea</li>
-                    }
-                </ul>
-            }
-        </header>
-
-        <div class="row g-4">
-            @if (hasMedia)
-            {
-                <div class="col-md-4">
-                    <div class="profile-media">
-                        @if (!string.IsNullOrEmpty(selectedProfile.Image))
-                        {
-                            <img src="@selectedProfile.Image" alt="@Localizer["Coach_ImageAlt", selectedProfile.Coach.Name]"
-                                 class="profile-img" />
-                        }
-
-                        @if (!string.IsNullOrEmpty(selectedProfile.Logo))
-                        {
-                            <img src="@selectedProfile.Logo" alt="@Localizer["Coach_LogoAlt"]" class="profile-logo" />
-                        }
-                    </div>
-                </div>
-            }
-
-            <div class="@(hasMedia ? "col-md-8" : "col-12")">
-                @if (!string.IsNullOrEmpty(selectedProfile.InfoText))
-                {
-                    <section class="profile-section">
-                        <h3 class="section-title">@Localizer["Coach_About"]</h3>
-                        <p>@selectedProfile.InfoText</p>
-                    </section>
-                }
-
-                @if (!string.IsNullOrEmpty(selectedProfile.ContactInfo))
-                {
-                    <section class="profile-section">
-                        <h3 class="section-title">@Localizer["Coach_Contact"]</h3>
-                        <p>@selectedProfile.ContactInfo</p>
-                    </section>
-                }
-
-                @if (!string.IsNullOrEmpty(selectedProfile.Testimonials))
-                {
-                    <section class="profile-section">
-                        <h3 class="section-title">@Localizer["Coach_Testimonials"]</h3>
-                        <p style="white-space:pre-line">@selectedProfile.Testimonials</p>
-                    </section>
-                }
-            </div>
-        </div>
-    </article>
+    <div class="mb-4">
+        <partial name="_CoachProfileDetails" model="@(new CoachProfileDetailsViewModel
+        {
+            Profile = selectedProfile,
+            ShowProfileActions = false
+        })" />
+    </div>
 }
 
 @if (Model.Profiles.Count == 0)

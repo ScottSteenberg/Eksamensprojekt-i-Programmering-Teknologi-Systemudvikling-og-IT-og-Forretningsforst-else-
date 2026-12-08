@@ -60,6 +60,7 @@
   <data name="Index_Bike" xml:space="preserve"><value>Bike</value></data>
   <data name="Index_Run" xml:space="preserve"><value>Run</value></data>
   <data name="Layout_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Layout_ThemeToggle" xml:space="preserve"><value>Switch between light and dark mode</value></data>
   <data name="CreateCoachProfile_HeroSubtitle" xml:space="preserve"><value>Share your experience and help athletes all the way to their next finish line.</value></data>
   <data name="CreateCoachProfile_SectionAbout" xml:space="preserve"><value>About you</value></data>
   <data name="CreateCoachProfile_SectionProfile" xml:space="preserve"><value>Your profile</value></data>

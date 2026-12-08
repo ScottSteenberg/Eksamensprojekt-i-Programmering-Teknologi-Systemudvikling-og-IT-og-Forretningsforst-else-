@@ -7,9 +7,18 @@
   --brand: #c8102e;         /* race red: primary actions and links (5.9:1 on white) */
   --brand-dark: #a50d26;    /* hover/active for --brand */
   --brand-soft: #fdecee;    /* light red: chips, placeholders */
-  --sky: #e8f3fc;           /* light sky blue: header bands */
-  --sky-border: #d3e6f7;    /* border for sky surfaces */
-  --surface: #f7f8fa;       /* page background */
+  --sky: #eaf6f6;           /* very light pool water: header bands */
+  --sky-border: #c7e2e4;    /* border for sky surfaces */
+  --surface: #dfeff0;       /* page background: light pool water (swim) */
+  --band: #c9e3e5;          /* slightly deeper pool water: full-width bands on the home page */
+  --chrome: var(--surface); /* navbar and footer: same color as the page */
+  --chrome-border: rgba(15, 23, 42, 0.08); /* thin line under the navbar / above the footer */
+  --raised: #fff;           /* nav, footer, buttons and panels that sit on the page */
+  --navy: #0f172a;          /* dark blocks behind photos (stays dark in both themes) */
+  --muted-text: #475569;    /* nav links and small controls */
+  --strong-border: #a9cfd2; /* border on pill buttons in the navbar (pool water) */
+  --chip-text: #a50d26;     /* text on --brand-soft */
+  --brand-soft-strong: #fbd5da; /* second stop in the light red gradients */
 
   /* Feed the brand into Bootstrap's own variables (links, focus) */
   --bs-primary: #c8102e;
@@ -18,6 +27,40 @@
   --bs-link-color-rgb: 200, 16, 46;
   --bs-link-hover-color: #a50d26;
   --bs-link-hover-color-rgb: 165, 13, 38;
+}
+
+/* =========================================================
+   Dark theme. Turned on by data-bs-theme="dark" on <html>,
+   which the sun/moon button in the navbar sets (see site.js).
+   Bootstrap 5.3 switches its own colors; here we switch ours.
+   ========================================================= */
+[data-bs-theme="dark"] {
+  --ink: #e2e8f0;
+  --brand-soft: rgba(200, 16, 46, 0.18);
+  --brand-soft-strong: rgba(200, 16, 46, 0.32);
+  --sky: #16233a;
+  --sky-border: #22324d;
+  --surface: #0b1120;
+  --band: #101a2e;
+  --chrome-border: #1b2638;
+  --raised: #131c2e;
+  --navy: #172036;
+  --muted-text: #94a3b8;
+  --strong-border: #3b4a63;
+  --chip-text: #fda4af;
+
+  --bs-body-bg: #131c2e;
+  --bs-body-color: #cbd5e1;
+  --bs-border-color: #24324a;
+  --bs-link-color: #fb7185;
+  --bs-link-color-rgb: 251, 113, 133;
+  --bs-link-hover-color: #fda4af;
+  --bs-link-hover-color-rgb: 253, 164, 175;
+}
+
+/* .navbar-light forces a dark hamburger icon: make it light in the dark theme */
+[data-bs-theme="dark"] .site-nav .navbar-toggler-icon {
+  filter: invert(1);
 }
 
 html {
@@ -51,6 +94,8 @@ html {
 body {
   margin-bottom: 60px;
   background-color: var(--surface);
+  /* Full-width bands (100vw) must not cause a sideways scrollbar */
+  overflow-x: clip;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
@@ -89,8 +134,8 @@ main .btn {
    Navigation (light bar, red accents)
    ========================================================= */
 .site-nav {
-  background-color: #fff;
-  border-bottom: 1px solid var(--bs-border-color);
+  background-color: var(--chrome);
+  border-bottom: 1px solid var(--chrome-border);
 }
 
 .site-nav .navbar-brand {
@@ -104,7 +149,7 @@ main .btn {
 }
 
 .site-nav .nav-link {
-  color: #475569;
+  color: var(--muted-text);
   font-weight: 500;
 }
 
@@ -152,7 +197,7 @@ main .btn {
 .site-nav .nav-divider {
   width: 1px;
   height: 24px;
-  background: var(--bs-border-color);
+  background: var(--strong-border);
 }
 
 .site-nav .nav-icon {
@@ -173,7 +218,7 @@ main .btn {
   border: 1px solid var(--brand);
   border-radius: 999px;
   font-weight: 600;
-  color: var(--brand);
+  color: var(--bs-link-color);
   background: transparent;
 }
 
@@ -189,19 +234,19 @@ main .btn {
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
-  border: 1px solid var(--bs-border-color);
+  border: 1px solid var(--strong-border);
   border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #475569;
-  background: #fff;
+  color: var(--muted-text);
+  background: transparent;
 }
 
 .site-nav .lang-toggle:hover,
 .site-nav .lang-toggle[aria-expanded="true"] {
   color: var(--ink);
-  border-color: #cbd5e1;
-  background: var(--surface);
+  border-color: var(--strong-border);
+  background: var(--raised);
 }
 
 .site-nav .lang-toggle:focus-visible {
@@ -215,7 +260,7 @@ main .btn {
 
 .site-nav .lang-menu {
   --bs-dropdown-min-width: 160px;
-  --bs-dropdown-link-active-color: var(--brand-dark);
+  --bs-dropdown-link-active-color: var(--chip-text);
   --bs-dropdown-link-active-bg: var(--brand-soft);
   margin-top: 8px;
   padding: 4px;
@@ -229,6 +274,51 @@ main .btn {
   gap: 16px;
   border-radius: 8px;
   font-weight: 500;
+}
+
+/* Settings group: theme button + language, close together (proximity) */
+.site-nav .nav-settings {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Theme: round sun/moon button, same look as the language pill */
+.site-nav .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--strong-border);
+  border-radius: 999px;
+  color: var(--muted-text);
+  background: transparent;
+}
+
+.site-nav .theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--strong-border);
+  background: var(--raised);
+}
+
+.site-nav .theme-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Light theme shows the moon (go dark), dark theme shows the sun (go light) */
+.site-nav .theme-icon-sun {
+  display: none;
+}
+
+[data-bs-theme="dark"] .site-nav .theme-icon-sun {
+  display: block;
+}
+
+[data-bs-theme="dark"] .site-nav .theme-icon-moon {
+  display: none;
 }
 
 /* Collapsed (mobile) menu: stack the groups, divider becomes a line */
@@ -262,8 +352,8 @@ main .btn {
    Footer (matches the navbar)
    ========================================================= */
 .site-footer {
-  background-color: #fff;
-  border-top: 1px solid var(--bs-border-color);
+  background-color: var(--chrome);
+  border-top: 1px solid var(--chrome-border);
   color: var(--bs-secondary-color);
   font-size: 0.875rem;
 }
@@ -284,7 +374,7 @@ main .btn {
   color: var(--ink);
   background:
     radial-gradient(circle at 90% 10%, rgba(200, 16, 46, 0.08), transparent 40%),
-    linear-gradient(135deg, var(--sky) 0%, #fff 100%);
+    linear-gradient(135deg, var(--sky) 0%, var(--raised) 100%);
 }
 
 /* Short red accent line above the title */
@@ -319,11 +409,11 @@ main .btn {
 /* Light red version for the error page */
 .page-header.page-header-danger {
   border-color: var(--bs-danger-border-subtle);
-  background: linear-gradient(135deg, var(--brand-soft) 0%, #fff 100%);
+  background: linear-gradient(135deg, var(--brand-soft) 0%, var(--raised) 100%);
 }
 
 .page-header.page-header-danger .page-title {
-  color: var(--brand-dark);
+  color: var(--chip-text);
 }
 
 @media (max-width: 575.98px) {
@@ -348,7 +438,7 @@ main .btn {
   margin: 16px 0 48px;
   border-radius: 16px;
   overflow: hidden;
-  background: var(--ink);
+  background: var(--navy);
   color: #fff;
 }
 
@@ -561,7 +651,7 @@ main .btn {
   font-size: 0.8125rem;
   font-weight: 600;
   background: var(--brand-soft);
-  color: var(--brand-dark);
+  color: var(--chip-text);
 }
 
 .chip-icon {

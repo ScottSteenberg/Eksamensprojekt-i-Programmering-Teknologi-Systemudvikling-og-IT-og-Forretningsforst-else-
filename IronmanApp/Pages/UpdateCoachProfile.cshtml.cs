@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using Ironmanclasslib.Models;
-using Ironmanclasslib.Repositories;
+using Ironmanclasslib.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace IronmanApp.Pages;
 
 [Authorize]
-public class UpdateCoachProfileModel(CoachProfileRepository repository) : PageModel
+public class UpdateCoachProfileModel(ICoachProfileRepository coachProfileRepository) : PageModel
 {
     [BindProperty]
     public UpdateCoachProfileInput Input { get; set; } = new();
@@ -55,7 +55,7 @@ public class UpdateCoachProfileModel(CoachProfileRepository repository) : PageMo
         profile.Coach.LocationArea = Input.LocationArea;
         profile.InfoText = Input.InfoText;
 
-        repository.Update(profile);
+        coachProfileRepository.Update(profile);
         return RedirectToPage("/CoachProfile", new { coachProfileId = profile.Id });
     }
 
@@ -66,7 +66,7 @@ public class UpdateCoachProfileModel(CoachProfileRepository repository) : PageMo
             return null;
         }
 
-        var profile = repository.GetByCoachProfileId(coachProfileId.Value);
+        var profile = coachProfileRepository.GetByCoachProfileId(coachProfileId.Value);
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (profile is null || string.IsNullOrEmpty(userId) || profile.Coach.AspNetUserId != userId)
         {

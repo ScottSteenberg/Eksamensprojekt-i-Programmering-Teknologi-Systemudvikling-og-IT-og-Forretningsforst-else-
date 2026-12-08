@@ -11,7 +11,7 @@
     margin: 16px 0 64px;
     border-radius: 16px;
     overflow: hidden;
-    background: var(--ink);
+    background: var(--navy);
 }
 
 /* Images use ~/ paths (a tag helper), so they are reached with ::deep */
@@ -62,8 +62,19 @@
 }
 
 /* ---------- Swim / Bike / Run ---------- */
+/* Sits on a sand band that runs the full width of the window */
 .home-disciplines {
-    margin-bottom: 32px;
+    position: relative;
+    padding: 48px 0 56px;
+    margin-bottom: 48px;
+}
+
+.home-disciplines::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: -1;
+    background: var(--band);
 }
 
 .home-section-title {
@@ -92,7 +103,7 @@
     aspect-ratio: 4 / 5;
     border-radius: 16px;
     overflow: hidden;
-    background: var(--ink);
+    background: var(--navy);
 }
 
 .discipline ::deep .discipline-img {
@@ -173,4 +184,9 @@
     .discipline:hover ::deep .discipline-img {
         transform: none;
     }
+}
+
+/* "Find a coach" block: crop the photo around the face (cap + smile) */
+.split-hero-media ::deep .find-hero-img {
+    object-position: center 20%;
 }

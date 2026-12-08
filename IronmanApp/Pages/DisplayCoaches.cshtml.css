@@ -1,29 +1,5 @@
 /* Scoped styles: only apply to DisplayCoaches.cshtml.
-   Hero (.split-hero), chip and colors come from wwwroot/css/site.css. */
-
-/* Crop the photo around the face (cap + smile) */
-.split-hero-media ::deep .find-hero-img {
-    object-position: center 20%;
-}
-
-.profile-media {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.profile-img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: 12px;
-    background: var(--brand-soft);
-}
-
-.profile-logo {
-    max-width: 50%;
-    height: auto;
-}
+   Chip and colors come from wwwroot/css/site.css. */
 
 /* Card: one region per coach, turns orange on hover */
 .coach-card {
@@ -50,7 +26,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--brand-soft) 0%, #fbd5da 100%);
+    background: linear-gradient(135deg, var(--brand-soft) 0%, var(--brand-soft-strong) 100%);
 }
 
 .coach-img {
@@ -67,7 +43,7 @@
 .coach-initial {
     font-size: 3.5rem;
     font-weight: 700;
-    color: var(--brand-dark);
+    color: var(--chip-text);
 }
 
 /* Body: tight spacing between name/location/text, link pushed to bottom */
@@ -99,7 +75,7 @@
     margin-top: auto;
     padding-top: 16px;
     font-weight: 600;
-    color: var(--brand);
+    color: var(--bs-link-color);
     text-decoration: none;
 }
 
@@ -109,7 +85,7 @@
 }
 
 .coach-card:hover ::deep .coach-link {
-    color: var(--brand-dark);
+    color: var(--bs-link-hover-color);
 }
 
 .coach-card:hover .coach-arrow {

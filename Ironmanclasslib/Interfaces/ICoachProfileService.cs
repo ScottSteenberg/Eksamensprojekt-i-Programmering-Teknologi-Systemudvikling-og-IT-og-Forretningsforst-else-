@@ -1,4 +1,4 @@
-﻿namespace Ironmanclasslib;
+﻿namespace Ironmanclasslib.Interfaces;
 
 public interface ICoachProfileService
 {

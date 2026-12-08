@@ -1,4 +1,5 @@
 ﻿using Ironmanclasslib.Models;
+using Ironmanclasslib.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Ironmanclasslib.Repositories;

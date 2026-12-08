@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="@ThemePreference.GetCurrentTheme(Context.Request)">
 
 <head>
     <meta charset="utf-8" />
@@ -50,6 +50,21 @@
                         @{
                             var currentLanguage = System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
                         }
+                        <div class="nav-settings">
+                        <!-- Light/dark theme (sun/moon): a link to the same page with ?theme=..., no JavaScript -->
+                        <a class="theme-toggle" href="@ThemePreference.BuildThemeToggleUrl(Context.Request)"
+                           aria-label="@Localizer["Layout_ThemeToggle"]" title="@Localizer["Layout_ThemeToggle"]">
+                            <svg class="nav-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+                            </svg>
+                            <svg class="nav-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <circle cx="12" cy="12" r="4" />
+                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                            </svg>
+                        </a>
+
                         <div class="dropdown lang-switch">
                             <button class="lang-toggle dropdown-toggle" type="button" id="languageDropdown"
                                     data-bs-toggle="dropdown" aria-expanded="false" title="@Localizer["Layout_Language"]">
@@ -78,6 +93,7 @@
                                     </a>
                                 </li>
                             </ul>
+                        </div>
                         </div>
                     </div>
                 </div>

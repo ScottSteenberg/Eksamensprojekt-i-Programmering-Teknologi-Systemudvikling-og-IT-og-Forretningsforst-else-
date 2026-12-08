@@ -37,3 +37,27 @@
         </div>
     </div>
 </section>
+
+<header class="split-hero">
+    <div class="split-hero-text">
+        @if (Model.CoachCount > 0)
+        {
+            <p class="split-hero-meta">
+                @if (Model.CoachCount == 1)
+                {
+                    @Localizer["DisplayCoaches_CountOne", Model.CoachCount]
+                }
+                else
+                {
+                    @Localizer["DisplayCoaches_CountMany", Model.CoachCount]
+                }
+            </p>
+        }
+        <h2 class="split-hero-title">@Localizer["DisplayCoaches_Heading"]</h2>
+        <p class="split-hero-subtitle">@Localizer["DisplayCoaches_HeroSubtitle"]</p>
+        <a class="btn btn-primary btn-lg" asp-page="/CreateCoachProfile">@Localizer["DisplayCoaches_BecomeCoach"]</a>
+    </div>
+    <div class="split-hero-media">
+        <img class="split-hero-img find-hero-img" src="~/img/coach/find-coach.jpg" alt="" />
+    </div>
+</header>

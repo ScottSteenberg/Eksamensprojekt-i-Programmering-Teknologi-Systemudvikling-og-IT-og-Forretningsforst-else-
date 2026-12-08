@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using IronmanApp.Data;
+using IronmanApp.Services;
+using Ironmanclasslib.Interfaces;
 using Ironmanclasslib.Models;
 using Ironmanclasslib.Repositories;
 using Ironmanclasslib.Services;
@@ -23,8 +25,9 @@ builder.Services.AddDbContext<IronmanDBContext>(options =>
 options.UseSqlServer(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-builder.Services.AddScoped<CoachProfileRepository>();
+builder.Services.AddScoped<ICoachProfileRepository, CoachProfileRepository>();
 builder.Services.AddScoped<CoachProfileService>();
+builder.Services.AddScoped<IImageUploadService, ImageUploadService>();
 
 builder.Services.AddDefaultIdentity<IdentityUser>(options =>
         options.SignIn.RequireConfirmedAccount = !builder.Environment.IsDevelopment())
@@ -68,6 +71,13 @@ app.Use(async (context, next) =>
             new CookieOptions { IsEssential = true, Expires = DateTimeOffset.UtcNow.AddYears(1) });
     }
 
+    await next();
+});
+
+// Gemmer lyst/mørkt tema i en cookie, når der klikkes på sol/måne-knappen (?theme=dark / ?theme=light)
+app.Use(async (context, next) =>
+{
+    ThemePreference.SaveRequestedThemeInCookie(context);
     await next();
 });
 

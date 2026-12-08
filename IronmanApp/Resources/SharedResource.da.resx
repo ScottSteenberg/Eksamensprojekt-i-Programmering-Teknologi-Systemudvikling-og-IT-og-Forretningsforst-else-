@@ -60,6 +60,7 @@
   <data name="Index_Bike" xml:space="preserve"><value>Cykel</value></data>
   <data name="Index_Run" xml:space="preserve"><value>Løb</value></data>
   <data name="Layout_Language" xml:space="preserve"><value>Sprog</value></data>
+  <data name="Layout_ThemeToggle" xml:space="preserve"><value>Skift mellem lyst og mørkt tema</value></data>
   <data name="CreateCoachProfile_HeroSubtitle" xml:space="preserve"><value>Del din erfaring og hjælp atleter hele vejen til næste målstreg.</value></data>
   <data name="CreateCoachProfile_SectionAbout" xml:space="preserve"><value>Om dig</value></data>
   <data name="CreateCoachProfile_SectionProfile" xml:space="preserve"><value>Din profil</value></data>

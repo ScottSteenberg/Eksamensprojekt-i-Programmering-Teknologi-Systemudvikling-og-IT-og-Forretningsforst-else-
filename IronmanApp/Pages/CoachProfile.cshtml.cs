@@ -1,12 +1,12 @@
 using System.Security.Claims;
 using Ironmanclasslib.Models;
-using Ironmanclasslib.Repositories;
+using Ironmanclasslib.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace IronmanApp.Pages;
 
-public class CoachProfileModel(CoachProfileRepository repository) : PageModel
+public class CoachProfileModel(ICoachProfileRepository coachProfileRepository) : PageModel
 {
     public CoachProfile? Profile { get; set; }
     public bool CanEditProfile { get; private set; }
@@ -17,12 +17,12 @@ public class CoachProfileModel(CoachProfileRepository repository) : PageModel
         {
             if (id > 0)
             {
-                Profile = repository.GetByCoachProfileId(id);
+                Profile = coachProfileRepository.GetByCoachProfileId(id);
             }
         }
         else if (User.FindFirstValue(ClaimTypes.NameIdentifier) is string userId)
         {
-            Profile = repository.GetByAspNetUserId(userId);
+            Profile = coachProfileRepository.GetByAspNetUserId(userId);
         }
 
         CanEditProfile = Profile is not null &&
@@ -36,7 +36,7 @@ public class CoachProfileModel(CoachProfileRepository repository) : PageModel
             return BadRequest();
         }
 
-        repository.Delete(coachProfileId);
+        coachProfileRepository.Delete(coachProfileId);
         return RedirectToPage("/Index");
     }
 }
