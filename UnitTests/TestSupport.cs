@@ -1,0 +1,181 @@
+using System.Security.Claims;
+using Ironmanclasslib.Interfaces;
+using Ironmanclasslib.Models;
+using IronmanApp.Services;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Routing;
+
+namespace UnitTests;
+
+// Simpel test-double for ICoachProfileRepository, der gemmer profilerne i hukommelsen
+internal sealed class FakeCoachProfileRepository : ICoachProfileRepository
+{
+    public List<CoachProfile> Profiles { get; } = new();
+    public int UpdateCallCount { get; private set; }
+    public int CreateCallCount { get; private set; }
+    public List<int> DeletedCoachProfileIds { get; } = new();
+
+    public CoachProfile? GetByCoachProfileId(int coachProfileId)
+    {
+        return Profiles.FirstOrDefault(profile => profile.Id == coachProfileId);
+    }
+
+    public CoachProfile? GetByAspNetUserId(string aspNetUserId)
+    {
+        return Profiles.FirstOrDefault(profile => profile.Coach.AspNetUserId == aspNetUserId);
+    }
+
+    public List<CoachProfile> GetAll()
+    {
+        return Profiles.ToList();
+    }
+
+    public void Create(CoachProfile coachProfile)
+    {
+        CreateCallCount++;
+        if (coachProfile.Id == 0)
+        {
+            coachProfile.Id = Profiles.Count + 1;
+        }
+        Profiles.Add(coachProfile);
+    }
+
+    public void Update(CoachProfile coachProfile)
+    {
+        UpdateCallCount++;
+        var existing = GetByCoachProfileId(coachProfile.Id);
+        if (existing is null)
+        {
+            Profiles.Add(coachProfile);
+        }
+    }
+
+    public void Delete(int coachProfileId)
+    {
+        var existing = GetByCoachProfileId(coachProfileId);
+        if (existing is not null)
+        {
+            Profiles.Remove(existing);
+            DeletedCoachProfileIds.Add(coachProfileId);
+        }
+    }
+}
+
+// Simpel test-double for ICoachRepository
+internal sealed class FakeCoachRepository : ICoachRepository
+{
+    public List<Coach> Coaches { get; } = new();
+    public int CreateCallCount { get; private set; }
+    public int UpdateCallCount { get; private set; }
+
+    public Coach? GetByAspNetUserId(string aspNetUserId)
+    {
+        return Coaches.FirstOrDefault(coach => coach.AspNetUserId == aspNetUserId);
+    }
+
+    public void Create(Coach coach)
+    {
+        CreateCallCount++;
+        if (coach.Id == 0)
+        {
+            coach.Id = Coaches.Count + 1;
+        }
+        Coaches.Add(coach);
+    }
+
+    public void Update(Coach coach)
+    {
+        UpdateCallCount++;
+        var existing = GetByAspNetUserId(coach.AspNetUserId);
+        if (existing is null)
+        {
+            Coaches.Add(coach);
+        }
+    }
+}
+
+// Simpel test-double for IAthleteRepository
+internal sealed class FakeAthleteRepository : IAthleteRepository
+{
+    public List<Athlete> Athletes { get; } = new();
+    public int CreateCallCount { get; private set; }
+    public int UpdateCallCount { get; private set; }
+
+    public Athlete? GetByAspNetUserId(string aspNetUserId)
+    {
+        return Athletes.FirstOrDefault(athlete => athlete.AspNetUserId == aspNetUserId);
+    }
+
+    public void Create(Athlete athlete)
+    {
+        CreateCallCount++;
+        if (athlete.Id == 0)
+        {
+            athlete.Id = Athletes.Count + 1;
+        }
+        Athletes.Add(athlete);
+    }
+
+    public void Update(Athlete athlete)
+    {
+        UpdateCallCount++;
+        var existing = GetByAspNetUserId(athlete.AspNetUserId);
+        if (existing is null)
+        {
+            Athletes.Add(athlete);
+        }
+    }
+}
+
+// Simpel test-double for IImageUploadService, der ikke rører filsystemet
+internal sealed class FakeImageUploadService : IImageUploadService
+{
+    public List<(IFormFile? File, string Folder)> SaveCalls { get; } = new();
+
+    public List<string> ValidateImageFile(IFormFile? uploadedFile, string fileDescription)
+    {
+        return new List<string>();
+    }
+
+    public Task<string?> SaveImageAsync(IFormFile? uploadedFile, string folderName)
+    {
+        SaveCalls.Add((uploadedFile, folderName));
+        if (uploadedFile is null || uploadedFile.Length == 0)
+        {
+            return Task.FromResult<string?>(null);
+        }
+
+        return Task.FromResult<string?>($"/{folderName}/fake-{SaveCalls.Count}.png");
+    }
+}
+
+// Hjælpere til at bygge en HttpContext og en logged-in bruger i tests
+internal static class TestSupport
+{
+    public static ClaimsPrincipal CreateUserPrincipal(string aspNetUserId)
+    {
+        var identity = new ClaimsIdentity(
+            new[] { new Claim(ClaimTypes.NameIdentifier, aspNetUserId) },
+            authenticationType: "Test");
+        return new ClaimsPrincipal(identity);
+    }
+
+    public static HttpContext CreateHttpContext(ClaimsPrincipal? user = null)
+    {
+        var httpContext = new DefaultHttpContext();
+        if (user is not null)
+        {
+            httpContext.User = user;
+        }
+        return httpContext;
+    }
+
+    // Giver en Razor Page model en PageContext, så OnGet/OnPost kan kaldes direkte i tests
+    public static void AttachPageContext(PageModel pageModel, HttpContext httpContext)
+    {
+        var actionContext = new ActionContext(httpContext, new RouteData(), new PageActionDescriptor());
+        pageModel.PageContext = new PageContext(actionContext);
+    }
+}
