@@ -15,6 +15,11 @@
   <data name="Login_Logout" xml:space="preserve"><value>Log ud</value></data>
   <data name="Login_Register" xml:space="preserve"><value>Opret konto</value></data>
   <data name="Login_Login" xml:space="preserve"><value>Log ind</value></data>
+  <data name="Register_ProfileType" xml:space="preserve"><value>Vælg en profil, du vil oprette</value></data>
+  <data name="Register_SelectProfile" xml:space="preserve"><value>Vælg profiltype</value></data>
+  <data name="Register_AthleteProfile" xml:space="preserve"><value>Opret atletprofil</value></data>
+  <data name="Register_CoachProfile" xml:space="preserve"><value>Opret trænerprofil</value></data>
+  <data name="ConfirmEmail_ContinueToProfile" xml:space="preserve"><value>Log ind for at fortsætte med at oprette din profil</value></data>
   <data name="Index_Title" xml:space="preserve"><value>Forside</value></data>
   <data name="Index_Heading" xml:space="preserve"><value>Forside</value></data>
   <data name="Privacy_Title" xml:space="preserve"><value>Privatlivspolitik</value></data>
