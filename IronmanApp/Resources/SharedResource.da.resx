@@ -6,6 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Layout_Home" xml:space="preserve"><value>Forside</value></data>
   <data name="Layout_CoachProfile" xml:space="preserve"><value>Trænerprofil</value></data>
+  <data name="Layout_AthleteProfile" xml:space="preserve"><value>Atletprofil</value></data>
   <data name="Layout_CreateCoachProfile" xml:space="preserve"><value>Opret trænerprofil</value></data>
   <data name="Language_English" xml:space="preserve"><value>Engelsk</value></data>
   <data name="Language_Danish" xml:space="preserve"><value>Dansk</value></data>

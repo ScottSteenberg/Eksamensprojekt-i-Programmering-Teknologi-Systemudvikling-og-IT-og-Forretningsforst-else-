@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@inject Microsoft.AspNetCore.Identity.UserManager<Microsoft.AspNetCore.Identity.IdentityUser> UserManager
+@inject Ironmanclasslib.Models.IronmanDBContext IronmanDb
+<!DOCTYPE html>
 <html lang="en" data-bs-theme="@ThemePreference.GetCurrentTheme(Context.Request)">
 
 <head>
@@ -17,6 +19,12 @@
         var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
         var inRootArea = string.IsNullOrEmpty(ViewContext.RouteData.Values["area"]?.ToString());
         bool IsCurrent(string page) => inRootArea && string.Equals(currentPage, page, StringComparison.OrdinalIgnoreCase);
+
+        // The profile menu depends on who is logged in (same pattern as _LoginPartial):
+        // coach -> Coach profile, athlete -> Athlete profile, otherwise no button.
+        var signedInUserId = User.Identity?.IsAuthenticated == true ? UserManager.GetUserId(User) : null;
+        var isCoach = !string.IsNullOrEmpty(signedInUserId) && IronmanDb.Coaches.Any(coach => coach.AspNetUserId == signedInUserId);
+        var isAthlete = !isCoach && !string.IsNullOrEmpty(signedInUserId) && IronmanDb.Athletes.Any(athlete => athlete.AspNetUserId == signedInUserId);
     }
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light site-nav mb-3">
@@ -32,10 +40,20 @@
                             <a class="nav-link @(IsCurrent("/Index") ? "active" : "")" aria-current="@(IsCurrent("/Index") ? "page" : null)"
                                asp-area="" asp-page="/Index">@Localizer["Layout_Home"]</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(IsCurrent("/CoachProfile") ? "active" : "")" aria-current="@(IsCurrent("/CoachProfile") ? "page" : null)"
-                               asp-area="" asp-page="/CoachProfile">@Localizer["Layout_CoachProfile"]</a>
-                        </li>
+                        @if (isCoach)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(IsCurrent("/CoachProfile") ? "active" : "")" aria-current="@(IsCurrent("/CoachProfile") ? "page" : null)"
+                                   asp-area="" asp-page="/CoachProfile">@Localizer["Layout_CoachProfile"]</a>
+                            </li>
+                        }
+                        else if (isAthlete)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(IsCurrent("/CreateAthleteProfile") ? "active" : "")" aria-current="@(IsCurrent("/CreateAthleteProfile") ? "page" : null)"
+                                   asp-area="" asp-page="/CreateAthleteProfile">@Localizer["Layout_AthleteProfile"]</a>
+                            </li>
+                        }
                         <li class="nav-item">
                             <a class="nav-link @(IsCurrent("/DisplayCoaches") ? "active" : "")" aria-current="@(IsCurrent("/DisplayCoaches") ? "page" : null)"
                                asp-area="" asp-page="/DisplayCoaches">@Localizer[name:"Layout_Coaches"]</a>
