@@ -7,4 +7,5 @@ public interface IAthleteRepository
 {
     public Athlete? GetByAspNetUserId(string aspNetUserId);
     public void Create(Athlete athlete);
+    public void Update(Athlete athlete);
 }

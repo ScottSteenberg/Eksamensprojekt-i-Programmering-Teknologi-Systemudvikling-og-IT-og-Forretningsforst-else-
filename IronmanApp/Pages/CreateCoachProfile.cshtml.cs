@@ -12,6 +12,7 @@ namespace IronmanApp.Pages
     [Authorize]
     public class CreateCoachProfileModel(
         ICoachProfileRepository coachProfileRepository,
+        ICoachRepository coachRepository,
         IImageUploadService imageUploadService) : PageModel
     {
         [BindProperty]
@@ -25,6 +26,19 @@ namespace IronmanApp.Pages
 
         [BindProperty]
         public IFormFile? LogoFile { get; set; }
+
+        public void OnGet()
+        {
+            var aspNetUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!string.IsNullOrEmpty(aspNetUserId))
+            {
+                Coach? existingCoach = coachRepository.GetByAspNetUserId(aspNetUserId);
+                if (existingCoach is not null)
+                {
+                    CoachProfile.Coach = existingCoach;
+                }
+            }
+        }
 
         public async Task<IActionResult> OnPostAsync()
         {
@@ -53,6 +67,30 @@ namespace IronmanApp.Pages
                 return Page();
             }
 
+            Coach submittedCoach = CoachProfile.Coach;
+            Coach? coach = coachRepository.GetByAspNetUserId(aspNetUserId);
+            if (coach is null)
+            {
+                coach = new Coach
+                {
+                    AspNetUserId = aspNetUserId,
+                    Name = submittedCoach.Name,
+                    Age = submittedCoach.Age,
+                    LocationArea = submittedCoach.LocationArea
+                };
+                coachRepository.Create(coach);
+            }
+            else
+            {
+                coach.Name = submittedCoach.Name;
+                coach.Age = submittedCoach.Age;
+                coach.LocationArea = submittedCoach.LocationArea;
+                coachRepository.Update(coach);
+            }
+
+            CoachProfile.Id = 0;
+            CoachProfile.CoachId = coach.Id;
+            CoachProfile.Coach = coach;
             CoachProfile.Image = await imageUploadService.SaveImageAsync(ProfileImageFile, "images");
             CoachProfile.Logo = await imageUploadService.SaveImageAsync(LogoFile, "logos");
 

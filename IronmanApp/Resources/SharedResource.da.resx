@@ -19,7 +19,9 @@
   <data name="Register_SelectProfile" xml:space="preserve"><value>Vælg profiltype</value></data>
   <data name="Register_AthleteProfile" xml:space="preserve"><value>Opret atletprofil</value></data>
   <data name="Register_CoachProfile" xml:space="preserve"><value>Opret trænerprofil</value></data>
-  <data name="ConfirmEmail_ContinueToProfile" xml:space="preserve"><value>Log ind for at fortsætte med at oprette din profil</value></data>
+  <data name="Register_ProfileTypeRequired" xml:space="preserve"><value>Vælg, om du opretter en atlet- eller trænerkonto.</value></data>
+  <data name="Register_ProfileCreationFailed" xml:space="preserve"><value>Din konto kunne ikke knyttes til en profil. Prøv at oprette kontoen igen.</value></data>
+  <data name="Register_ProfileCleanupFailed" xml:space="preserve"><value>Din konto blev oprettet, men profilen kunne ikke oprettes. Kontakt support.</value></data>
   <data name="Index_Title" xml:space="preserve"><value>Forside</value></data>
   <data name="Index_Heading" xml:space="preserve"><value>Forside</value></data>
   <data name="Privacy_Title" xml:space="preserve"><value>Privatlivspolitik</value></data>

@@ -32,7 +32,7 @@
                 <div class="profile-media">
                     @if (!string.IsNullOrEmpty(profile.Image))
                     {
-                        <img src="@profile.Image" alt="@Localizer["Coach_ImageAlt", profile.Coach.Name]"
+                        <img src="@profile.Image" alt="@Localizer["Coach_ImageAlt", profile.Coach.Name ?? string.Empty]"
                              class="profile-img" />
                     }
 

@@ -15,5 +15,11 @@ public class AthleteRepository(IronmanDBContext context) : IAthleteRepository
         context.Athletes.Add(athlete);
         context.SaveChanges();
     }
+
+    public void Update(Athlete athlete)
+    {
+        context.Athletes.Update(athlete);
+        context.SaveChanges();
+    }
 }
 

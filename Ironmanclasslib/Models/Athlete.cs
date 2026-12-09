@@ -11,7 +11,7 @@ public partial class Athlete
 
     public string AspNetUserId { get; set; } = null!;
 
-    public string Name { get; set; } = null!;
+    public string? Name { get; set; }
 
     public virtual ICollection<Review> Reviews { get; set; } = new List<Review>();
 }

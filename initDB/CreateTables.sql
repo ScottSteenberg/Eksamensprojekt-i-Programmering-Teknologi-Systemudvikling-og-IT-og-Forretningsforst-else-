@@ -5,7 +5,7 @@ GO
 CREATE TABLE [dbo].[Coach] (
     [Id]           INT            IDENTITY (1, 1) NOT NULL,
     [AspNetUserId] NVARCHAR (450) NOT NULL,
-    [Name]         NVARCHAR (50)  NOT NULL,
+    [Name]         NVARCHAR (50)  NULL,
     [Age]          INT            NULL,
     [LocationArea] NVARCHAR (50)  NULL,
     CONSTRAINT [PK_Coach] PRIMARY KEY CLUSTERED ([Id] ASC),
@@ -17,7 +17,7 @@ GO
 CREATE TABLE [dbo].[Athlete] (
     [Id]           INT            IDENTITY (1, 1) NOT NULL,
     [AspNetUserId] NVARCHAR (450) NOT NULL,
-    [Name]         NVARCHAR (50)  NOT NULL,
+    [Name]         NVARCHAR (50)  NULL,
     CONSTRAINT [PK_Athlete] PRIMARY KEY CLUSTERED ([Id] ASC),
     CONSTRAINT [FK_Athlete_AspNetUsers_AspNetUserId] FOREIGN KEY ([AspNetUserId]) REFERENCES [dbo].[AspNetUsers] ([Id])
 );

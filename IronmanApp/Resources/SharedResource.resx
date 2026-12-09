@@ -19,7 +19,9 @@
   <data name="Register_SelectProfile" xml:space="preserve"><value>Select a profile type</value></data>
   <data name="Register_AthleteProfile" xml:space="preserve"><value>Create athlete profile</value></data>
   <data name="Register_CoachProfile" xml:space="preserve"><value>Create coach profile</value></data>
-  <data name="ConfirmEmail_ContinueToProfile" xml:space="preserve"><value>Log in to continue creating your profile</value></data>
+  <data name="Register_ProfileTypeRequired" xml:space="preserve"><value>Select whether you are creating an athlete or coach account.</value></data>
+  <data name="Register_ProfileCreationFailed" xml:space="preserve"><value>Your account could not be linked to a profile. Please try registering again.</value></data>
+  <data name="Register_ProfileCleanupFailed" xml:space="preserve"><value>Your account was created, but its profile could not be set up. Please contact support.</value></data>
   <data name="Index_Title" xml:space="preserve"><value>Home page</value></data>
   <data name="Index_Heading" xml:space="preserve"><value>Home page</value></data>
   <data name="Privacy_Title" xml:space="preserve"><value>Privacy policy</value></data>

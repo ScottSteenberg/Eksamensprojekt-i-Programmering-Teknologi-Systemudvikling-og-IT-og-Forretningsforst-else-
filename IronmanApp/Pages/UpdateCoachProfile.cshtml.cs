@@ -27,7 +27,7 @@ public class UpdateCoachProfileModel(ICoachProfileRepository coachProfileReposit
         CoachProfileId = profile.Id;
         Input = new UpdateCoachProfileInput
         {
-            Name = profile.Coach.Name,
+            Name = profile.Coach.Name ?? string.Empty,
             Age = profile.Coach.Age,
             LocationArea = profile.Coach.LocationArea,
             InfoText = profile.InfoText

@@ -11,7 +11,7 @@ public partial class Coach
 
     public string AspNetUserId { get; set; } = null!;
 
-    public string Name { get; set; } = null!;
+    public string? Name { get; set; }
 
     public int? Age { get; set; }
 

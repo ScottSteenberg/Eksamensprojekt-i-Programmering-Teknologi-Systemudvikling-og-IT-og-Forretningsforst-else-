@@ -14,7 +14,8 @@ public class CoachProfileService(ICoachProfileRepository repository) : ICoachPro
         {
 
             profiles = profiles
-            .Where(profile => profile.Coach.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
+            .Where(profile => profile.Coach.Name is string coachName &&
+                coachName.Contains(search, StringComparison.OrdinalIgnoreCase))
             .ToList();
         }
         if (!string.IsNullOrWhiteSpace(location))

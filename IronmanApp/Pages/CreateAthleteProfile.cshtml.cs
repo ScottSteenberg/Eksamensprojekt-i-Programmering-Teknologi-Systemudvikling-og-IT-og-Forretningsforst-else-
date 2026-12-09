@@ -15,6 +15,11 @@ namespace IronmanApp.Pages
 
         public void OnGet()
         {
+            string? aspNetUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!string.IsNullOrEmpty(aspNetUserId))
+            {
+                Athlete = athleteRepository.GetByAspNetUserId(aspNetUserId) ?? new Athlete();
+            }
         }
 
         public IActionResult OnPost()
@@ -25,7 +30,6 @@ namespace IronmanApp.Pages
                 return Forbid();
             }
 
-            Athlete.AspNetUserId = aspNetUserId;
             ModelState.Remove("Athlete.AspNetUserId");
 
             if (!ModelState.IsValid)
@@ -33,7 +37,19 @@ namespace IronmanApp.Pages
                 return Page();
             }
 
-            athleteRepository.Create(Athlete);
+            Athlete? existingAthlete = athleteRepository.GetByAspNetUserId(aspNetUserId);
+            if (existingAthlete is null)
+            {
+                Athlete.Id = 0;
+                Athlete.AspNetUserId = aspNetUserId;
+                athleteRepository.Create(Athlete);
+            }
+            else
+            {
+                existingAthlete.Name = Athlete.Name;
+                athleteRepository.Update(existingAthlete);
+            }
+
             return RedirectToPage("/DisplayCoaches");
         }
     }
