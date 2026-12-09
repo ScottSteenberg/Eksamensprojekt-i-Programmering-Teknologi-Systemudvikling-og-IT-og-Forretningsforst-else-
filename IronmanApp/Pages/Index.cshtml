@@ -4,12 +4,34 @@
     ViewData["Title"] = Localizer["Index_Title"].Value;
 }
 
-<header class="home-hero">
-    <img class="home-hero-img" src="~/img/home/bike.jpg" alt="" />
-    <div class="home-hero-content">
-        <h1 class="home-hero-title">@Localizer["Index_HeroTitle"]</h1>
-        <p class="home-hero-subtitle">@Localizer["Index_HeroSubtitle"]</p>
-        <a class="btn btn-primary btn-lg" asp-page="/DisplayCoaches">@Localizer["DisplayCoaches_Heading"]</a>
+<header class="split-hero home-split">
+    <div class="split-hero-text">
+        <h1 class="split-hero-title home-split-title">@Localizer["Index_HeroTitle"]</h1>
+        <p class="split-hero-subtitle">@Localizer["Index_HeroSubtitle"]</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary btn-lg" asp-page="/DisplayCoaches">@Localizer["DisplayCoaches_Heading"]</a>
+            <a class="btn btn-outline-light btn-lg" asp-page="/CreateAthleteProfile">@Localizer["Index_JoinAsAthlete"]</a>
+        </div>
+        <a class="home-split-link" asp-page="/CreateCoachProfile">@Localizer["DisplayCoaches_BecomeCoach"] <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="split-hero-media">
+        <img class="split-hero-img home-split-img" src="~/img/home/swim-hero.jpg" alt="" />
+        <figure class="home-coach-card">
+            <img class="home-coach-card-img" src="~/img/coach/find-coach.jpg" alt="" />
+            @if (Model.CoachCount > 0)
+            {
+                <figcaption class="home-coach-card-count">
+                    @if (Model.CoachCount == 1)
+                    {
+                        @Localizer["DisplayCoaches_CountOne", Model.CoachCount]
+                    }
+                    else
+                    {
+                        @Localizer["DisplayCoaches_CountMany", Model.CoachCount]
+                    }
+                </figcaption>
+            }
+        </figure>
     </div>
 </header>
 
@@ -37,27 +59,3 @@
         </div>
     </div>
 </section>
-
-<header class="split-hero">
-    <div class="split-hero-text">
-        @if (Model.CoachCount > 0)
-        {
-            <p class="split-hero-meta">
-                @if (Model.CoachCount == 1)
-                {
-                    @Localizer["DisplayCoaches_CountOne", Model.CoachCount]
-                }
-                else
-                {
-                    @Localizer["DisplayCoaches_CountMany", Model.CoachCount]
-                }
-            </p>
-        }
-        <h2 class="split-hero-title">@Localizer["DisplayCoaches_Heading"]</h2>
-        <p class="split-hero-subtitle">@Localizer["DisplayCoaches_HeroSubtitle"]</p>
-        <a class="btn btn-primary btn-lg" asp-page="/CreateCoachProfile">@Localizer["DisplayCoaches_BecomeCoach"]</a>
-    </div>
-    <div class="split-hero-media">
-        <img class="split-hero-img find-hero-img" src="~/img/coach/find-coach.jpg" alt="" />
-    </div>
-</header>

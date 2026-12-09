@@ -70,4 +70,10 @@
   <data name="CreateCoachProfile_ImageHint" xml:space="preserve"><value>JPG, PNG, GIF or WEBP. Max 5 MB.</value></data>
   <data name="DisplayCoaches_HeroSubtitle" xml:space="preserve"><value>Experienced coaches ready to take you from the swim start to the finish line.</value></data>
   <data name="DisplayCoaches_BecomeCoach" xml:space="preserve"><value>Become a coach</value></data>
+  <data name="Index_JoinAsAthlete" xml:space="preserve"><value>Join as an athlete</value></data>
+  <data name="CreateAthleteProfile_Title" xml:space="preserve"><value>Create athlete profile</value></data>
+  <data name="CreateAthleteProfile_HeroSubtitle" xml:space="preserve"><value>Create your profile and find the coach who takes you all the way to your next finish line.</value></data>
+  <data name="CreateAthleteProfile_SectionAbout" xml:space="preserve"><value>About you</value></data>
+  <data name="CreateAthleteProfile_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="CreateAthleteProfile_SubmitButton" xml:space="preserve"><value>Create</value></data>
 </root>

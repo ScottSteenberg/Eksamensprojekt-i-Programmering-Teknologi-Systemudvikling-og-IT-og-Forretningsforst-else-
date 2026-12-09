@@ -26,6 +26,7 @@ options.UseSqlServer(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddScoped<ICoachProfileRepository, CoachProfileRepository>();
+builder.Services.AddScoped<IAthleteRepository, AthleteRepository>();
 builder.Services.AddScoped<CoachProfileService>();
 builder.Services.AddScoped<IImageUploadService, ImageUploadService>();
 
