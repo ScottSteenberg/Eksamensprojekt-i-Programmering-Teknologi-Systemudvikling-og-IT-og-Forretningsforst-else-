@@ -4,6 +4,7 @@ using IronmanApp.Pages;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Security.Claims;
 
 namespace UnitTests;
 
@@ -18,10 +19,17 @@ public class DisplayCoachesModelTests
         };
     }
 
-    private static DisplayCoachesModel CreateModel(FakeCoachProfileRepository repository)
+    private static DisplayCoachesModel CreateModel(
+        FakeCoachProfileRepository repository,
+        FakeAthleteService? athleteService = null,
+        string? aspNetUserId = null)
     {
-        var model = new DisplayCoachesModel(repository, new CoachProfileService(repository));
-        TestSupport.AttachPageContext(model, TestSupport.CreateHttpContext());
+        var model = new DisplayCoachesModel(
+            repository,
+            new CoachProfileService(repository),
+            athleteService ?? new FakeAthleteService());
+        ClaimsPrincipal? user = aspNetUserId is null ? null : TestSupport.CreateUserPrincipal(aspNetUserId);
+        TestSupport.AttachPageContext(model, TestSupport.CreateHttpContext(user));
         return model;
     }
 
@@ -104,5 +112,41 @@ public class DisplayCoachesModelTests
 
         Assert.Null(model.SelectedProfile);
         Assert.Empty(model.Profiles);
+    }
+
+    [Fact]
+    public void OnGet_ForAthlete_LoadsSavedCoachIds()
+    {
+        var athleteService = new FakeAthleteService { AthleteAccount = true };
+        athleteService.SavedCoachIds.Add(17);
+        var model = CreateModel(new FakeCoachProfileRepository(), athleteService, "athlete-user");
+
+        model.OnGet(coachProfileId: null);
+
+        Assert.True(model.IsAthlete);
+        Assert.Contains(17, model.SavedCoachIds);
+    }
+
+    [Fact]
+    public void OnPostSaveCoach_ForNonAthlete_ReturnsForbid()
+    {
+        var model = CreateModel(new FakeCoachProfileRepository(), aspNetUserId: "coach-user");
+
+        IActionResult result = model.OnPostSaveCoach(coachId: 17);
+
+        Assert.IsType<ForbidResult>(result);
+    }
+
+    [Fact]
+    public void OnPostSaveCoach_ForAthlete_SavesCoachAndRedirects()
+    {
+        var athleteService = new FakeAthleteService { AthleteAccount = true };
+        var model = CreateModel(new FakeCoachProfileRepository(), athleteService, "athlete-user");
+
+        IActionResult result = model.OnPostSaveCoach(coachId: 17);
+
+        Assert.Contains(17, athleteService.SavedCoachIds);
+        Assert.Equal(("athlete-user", 17, true), athleteService.LastSetCoachSavedCall);
+        Assert.IsType<RedirectToPageResult>(result);
     }
 }

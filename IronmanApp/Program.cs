@@ -29,6 +29,7 @@ builder.Services.AddScoped<ICoachProfileRepository, CoachProfileRepository>();
 builder.Services.AddScoped<ICoachRepository, CoachRepository>();
 builder.Services.AddScoped<IAthleteRepository, AthleteRepository>();
 builder.Services.AddScoped<ICoachProfileService, CoachProfileService>();
+builder.Services.AddScoped<IAthleteService, AthleteService>();
 builder.Services.AddScoped<IImageUploadService, ImageUploadService>();
 
 builder.Services.AddDefaultIdentity<IdentityUser>(options =>

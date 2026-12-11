@@ -1,0 +1,36 @@
+.saved-coaches-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.saved-coach {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+}
+
+.saved-coach-image {
+    width: 120px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.saved-coach-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.saved-coach-details p:last-of-type {
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 575.98px) {
+    .saved-coach {
+        flex-direction: column;
+    }
+
+    .saved-coach-image {
+        width: 100%;
+    }
+}

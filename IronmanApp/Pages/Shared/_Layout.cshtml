@@ -53,6 +53,10 @@
                                 <a class="nav-link @(IsCurrent("/CreateAthleteProfile") ? "active" : "")" aria-current="@(IsCurrent("/CreateAthleteProfile") ? "page" : null)"
                                    asp-area="" asp-page="/CreateAthleteProfile">@Localizer["Layout_AthleteProfile"]</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(IsCurrent("/SavedCoaches") ? "active" : "")" aria-current="@(IsCurrent("/SavedCoaches") ? "page" : null)"
+                                   asp-area="" asp-page="/SavedCoaches">@Localizer["Layout_SavedCoaches"]</a>
+                            </li>
                         }
                         <li class="nav-item">
                             <a class="nav-link @(IsCurrent("/DisplayCoaches") ? "active" : "")" aria-current="@(IsCurrent("/DisplayCoaches") ? "page" : null)"

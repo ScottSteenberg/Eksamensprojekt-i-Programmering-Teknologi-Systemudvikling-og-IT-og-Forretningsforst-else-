@@ -55,12 +55,19 @@
   <data name="Coach_DeleteButton" xml:space="preserve"><value>Delete profile</value></data>
   <data name="Coach_DeleteConfirm" xml:space="preserve"><value>Are you sure you want to delete your profile?</value></data>
   <data name="Layout_Coaches" xml:space="preserve"><value>Coaches</value></data>
+  <data name="Layout_SavedCoaches" xml:space="preserve"><value>Saved coaches</value></data>
   <data name="DisplayCoaches_Title" xml:space="preserve"><value>Coaches</value></data>
   <data name="DisplayCoaches_Heading" xml:space="preserve"><value>Find a coach</value></data>
   <data name="DisplayCoaches_CountOne" xml:space="preserve"><value>{0} coach</value></data>
   <data name="DisplayCoaches_CountMany" xml:space="preserve"><value>{0} coaches</value></data>
   <data name="DisplayCoaches_Empty" xml:space="preserve"><value>No coaches found.</value></data>
   <data name="DisplayCoaches_ReadMore" xml:space="preserve"><value>Read more</value></data>
+  <data name="DisplayCoaches_SaveCoach" xml:space="preserve"><value>Save coach</value></data>
+  <data name="DisplayCoaches_RemoveSavedCoach" xml:space="preserve"><value>Remove saved coach</value></data>
+  <data name="SavedCoaches_Title" xml:space="preserve"><value>Saved coaches</value></data>
+  <data name="SavedCoaches_Heading" xml:space="preserve"><value>Your saved coaches</value></data>
+  <data name="SavedCoaches_Empty" xml:space="preserve"><value>You haven't saved any coaches yet.</value></data>
+  <data name="SavedCoaches_Remove" xml:space="preserve"><value>Remove from saved</value></data>
   <data name="Index_HeroTitle" xml:space="preserve"><value>Train smarter. Race stronger.</value></data>
   <data name="Index_HeroSubtitle" xml:space="preserve"><value>Find a coach who takes you all the way to your next finish line.</value></data>
   <data name="Index_DisciplinesTitle" xml:space="preserve"><value>Three disciplines. One goal.</value></data>

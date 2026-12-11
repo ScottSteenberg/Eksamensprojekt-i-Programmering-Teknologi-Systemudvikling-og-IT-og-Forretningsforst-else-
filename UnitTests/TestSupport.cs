@@ -131,6 +131,49 @@ internal sealed class FakeAthleteRepository : IAthleteRepository
     }
 }
 
+internal sealed class FakeAthleteService : IAthleteService
+{
+    public bool AthleteAccount { get; set; }
+    public HashSet<int> SavedCoachIds { get; } = new();
+    public List<CoachProfile> SavedCoachProfiles { get; } = new();
+    public (string UserId, int CoachId, bool IsSaved)? LastSetCoachSavedCall { get; private set; }
+
+    public bool IsAthleteAccount(string aspNetUserId)
+    {
+        return AthleteAccount;
+    }
+
+    public HashSet<int> GetSavedCoachIds(string aspNetUserId)
+    {
+        return new HashSet<int>(SavedCoachIds);
+    }
+
+    public List<CoachProfile> GetSavedCoachProfiles(string aspNetUserId)
+    {
+        return SavedCoachProfiles.ToList();
+    }
+
+    public bool SetCoachSaved(string aspNetUserId, int coachId, bool isSaved)
+    {
+        LastSetCoachSavedCall = (aspNetUserId, coachId, isSaved);
+        if (!AthleteAccount)
+        {
+            return false;
+        }
+
+        if (isSaved)
+        {
+            SavedCoachIds.Add(coachId);
+        }
+        else
+        {
+            SavedCoachIds.Remove(coachId);
+        }
+
+        return true;
+    }
+}
+
 // Simpel test-double for IImageUploadService, der ikke rører filsystemet
 internal sealed class FakeImageUploadService : IImageUploadService
 {

@@ -47,6 +47,28 @@ else
                         {
                             <span class="coach-initial" aria-hidden="true">@initial</span>
                         }
+
+                        @if (Model.IsAthlete && profile.Coach is { } coach)
+                        {
+                            var isSaved = Model.SavedCoachIds.Contains(coach.Id);
+                            <form method="post"
+                                  asp-page-handler="@(isSaved ? "RemoveSavedCoach" : "SaveCoach")"
+                                  asp-route-coachId="@coach.Id"
+                                  asp-route-search="@Model.Search"
+                                  asp-route-location="@Model.Location"
+                                  class="coach-save-form">
+                                <button type="submit" class="coach-save-button"
+                                        aria-label="@Localizer[isSaved ? "DisplayCoaches_RemoveSavedCoach" : "DisplayCoaches_SaveCoach"]"
+                                        title="@Localizer[isSaved ? "DisplayCoaches_RemoveSavedCoach" : "DisplayCoaches_SaveCoach"]">
+                                    <svg class="coach-save-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                         aria-hidden="true" focusable="false">
+                                        <path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4V4.75Z"
+                                              fill="@(isSaved ? "currentColor" : "none")" />
+                                    </svg>
+                                </button>
+                            </form>
+                        }
                     </div>
 
                     <div class="card-body coach-body">

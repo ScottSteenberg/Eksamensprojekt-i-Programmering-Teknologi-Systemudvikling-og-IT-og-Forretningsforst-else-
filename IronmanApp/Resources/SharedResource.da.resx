@@ -55,12 +55,19 @@
   <data name="Coach_DeleteButton" xml:space="preserve"><value>Slet profil</value></data>
   <data name="Coach_DeleteConfirm" xml:space="preserve"><value>Er du sikker på, at du vil slette din profil?</value></data>
   <data name="Layout_Coaches" xml:space="preserve"><value>Trænere</value></data>
+  <data name="Layout_SavedCoaches" xml:space="preserve"><value>Gemte trænere</value></data>
   <data name="DisplayCoaches_Title" xml:space="preserve"><value>Trænere</value></data>
   <data name="DisplayCoaches_Heading" xml:space="preserve"><value>Find en træner</value></data>
   <data name="DisplayCoaches_CountOne" xml:space="preserve"><value>{0} træner</value></data>
   <data name="DisplayCoaches_CountMany" xml:space="preserve"><value>{0} trænere</value></data>
   <data name="DisplayCoaches_Empty" xml:space="preserve"><value>Ingen trænere fundet.</value></data>
   <data name="DisplayCoaches_ReadMore" xml:space="preserve"><value>Læs mere</value></data>
+  <data name="DisplayCoaches_SaveCoach" xml:space="preserve"><value>Gem træner</value></data>
+  <data name="DisplayCoaches_RemoveSavedCoach" xml:space="preserve"><value>Fjern gemt træner</value></data>
+  <data name="SavedCoaches_Title" xml:space="preserve"><value>Gemte trænere</value></data>
+  <data name="SavedCoaches_Heading" xml:space="preserve"><value>Dine gemte trænere</value></data>
+  <data name="SavedCoaches_Empty" xml:space="preserve"><value>Du har ikke gemt nogen trænere endnu.</value></data>
+  <data name="SavedCoaches_Remove" xml:space="preserve"><value>Fjern fra gemte</value></data>
   <data name="Index_HeroTitle" xml:space="preserve"><value>Træn smartere. Kæmp stærkere.</value></data>
   <data name="Index_HeroSubtitle" xml:space="preserve"><value>Find en træner, der tager dig hele vejen til næste målstreg.</value></data>
   <data name="Index_DisciplinesTitle" xml:space="preserve"><value>Tre discipliner. Ét mål.</value></data>

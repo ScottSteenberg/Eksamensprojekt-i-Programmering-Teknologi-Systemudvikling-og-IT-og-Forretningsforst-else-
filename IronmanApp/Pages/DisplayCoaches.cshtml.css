@@ -21,12 +21,48 @@
 }
 
 .coach-media {
+    position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     background: linear-gradient(135deg, var(--brand-soft) 0%, var(--brand-soft-strong) 100%);
+}
+
+.coach-save-form {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    margin: 0;
+}
+
+.coach-save-button {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 50%;
+    background: var(--bs-body-bg);
+    color: var(--brand);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+}
+
+.coach-save-button:hover {
+    color: var(--brand-dark);
+}
+
+.coach-save-button:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+.coach-save-icon {
+    width: 20px;
+    height: 20px;
 }
 
 .coach-img {
