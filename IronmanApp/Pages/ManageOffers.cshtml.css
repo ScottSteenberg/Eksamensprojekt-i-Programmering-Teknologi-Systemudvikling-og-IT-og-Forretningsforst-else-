@@ -1,0 +1,46 @@
+.offer-form-panel {
+    margin-bottom: 2rem;
+}
+
+.offer-management-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.offer-management-list > .section-title {
+    margin-bottom: 0;
+}
+
+.offer-management-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.offer-title {
+    margin: 0 0 0.35rem;
+    font-size: 1.15rem;
+}
+
+.offer-price {
+    margin-bottom: 0.5rem;
+    color: var(--brand);
+    font-weight: 700;
+}
+
+.offer-management-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.offer-management-actions form {
+    margin: 0;
+}
+
+@media (max-width: 575.98px) {
+    .offer-management-item {
+        flex-direction: column;
+    }
+}

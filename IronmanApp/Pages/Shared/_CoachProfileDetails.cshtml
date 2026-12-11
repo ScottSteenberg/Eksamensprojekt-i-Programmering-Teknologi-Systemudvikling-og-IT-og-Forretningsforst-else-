@@ -53,6 +53,23 @@
                 </section>
             }
 
+            @if (profile.Coach.Offers.Count > 0)
+            {
+                <section class="profile-section">
+                    <h2 class="section-title">@Localizer["Offers_Heading"]</h2>
+                    <div class="coach-offers">
+                        @foreach (var offer in profile.Coach.Offers.OrderBy(offer => offer.Id))
+                        {
+                            <article class="coach-offer">
+                                <h3 class="offer-title">@offer.Type</h3>
+                                <p class="offer-price">@offer.Price @Localizer["Offers_Currency"]</p>
+                                <p class="mb-0">@offer.Info</p>
+                            </article>
+                        }
+                    </div>
+                </section>
+            }
+
             @if (!string.IsNullOrEmpty(profile.ContactInfo))
             {
                 <section class="profile-section">
