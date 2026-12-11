@@ -61,8 +61,8 @@
                         @foreach (var offer in profile.Coach.Offers.OrderBy(offer => offer.Id))
                         {
                             <article class="coach-offer">
-                                <h3 class="offer-title">@offer.Type</h3>
-                                <p class="offer-price">@offer.Price @Localizer["Offers_Currency"]</p>
+                                <h3 class="offer-title">@Localizer[$"OfferCategory_{OfferCategories.NormalizeExisting(offer.Type)}"]</h3>
+                                <p class="offer-price">@offer.Price @Localizer["Offers_CurrencyPerHour"]</p>
                                 <p class="mb-0">@offer.Info</p>
                             </article>
                         }

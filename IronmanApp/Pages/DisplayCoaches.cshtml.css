@@ -12,6 +12,15 @@
     margin: 48px 0 16px;
 }
 
+.coach-offer-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
 /* Result count sits right above the cards it counts */
 .result-count {
     margin: 0 0 16px;

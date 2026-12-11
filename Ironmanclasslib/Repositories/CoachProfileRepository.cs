@@ -25,6 +25,7 @@ public class CoachProfileRepository(IronmanDBContext context) : ICoachProfileRep
     public List<CoachProfile> GetAll()
     {
         return context.CoachProfiles.Include(profile => profile.Coach)
+            .ThenInclude(coach => coach.Offers)
             .ToList();
     }
 

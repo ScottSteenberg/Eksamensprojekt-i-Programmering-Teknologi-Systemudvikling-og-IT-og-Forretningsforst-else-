@@ -117,10 +117,20 @@ BEGIN TRY
         [Price],
         [Info]
     )
-    VALUES                  (N'mock-coach-maja', N'Ironman coaching', 1800, N'Monthly swim, bike, and run training plan with weekly progress check-ins.'),
-                            (N'mock-coach-emil', N'Race preparation', 1400, N'A 12-week plan focused on pacing, endurance, and race-day preparation.'),
-                            (N'mock-coach-sofie', N'Swim technique', 600, N'Three individual swim sessions focused on form, efficiency, and confidence.'),
-                            (N'mock-coach-jonas', N'Cycling coaching', 900, N'Monthly cycling plan with structured indoor and outdoor sessions.');
+    VALUES                  (N'mock-coach-maja', N'Ironman', 600, N'One-hour swim, bike, and run coaching session with race-specific guidance.'),
+                            (N'mock-coach-emil', N'Triathlon', 500, N'One-hour triathlon coaching session focused on pacing and race preparation.'),
+                            (N'mock-coach-sofie', N'Swimming', 450, N'One-hour swim technique session focused on form and efficiency.'),
+                            (N'mock-coach-jonas', N'Cycling', 550, N'One-hour cycling coaching session with structured training guidance.');
+    UPDATE offer
+    SET    offer.[Type] = seed.[Type],
+           offer.[Price] = seed.[Price],
+           offer.[Info] = seed.[Info]
+    FROM   dbo.Offer AS offer
+           INNER JOIN dbo.Coach AS coach
+           ON coach.[Id] = offer.[CoachId]
+           INNER JOIN @OfferSeed AS seed
+           ON seed.[CoachUserId] = coach.[AspNetUserId]
+    WHERE  offer.[Type] IN (N'Ironman coaching', N'Race preparation', N'Swim technique', N'Cycling coaching');
     INSERT INTO dbo.Offer (
         [CoachId],
         [Type],
