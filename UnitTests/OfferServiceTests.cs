@@ -22,12 +22,12 @@ public class OfferServiceTests
         var offerRepository = new FakeOfferRepository();
         var service = CreateService(coachRepository, offerRepository);
 
-        bool created = service.Create(CoachUserId, "  Swim coaching  ", 750, "  Technique sessions  ");
+        bool created = service.Create(CoachUserId, "  Swimming  ", 750, "  Technique sessions  ");
 
         var offer = Assert.Single(offerRepository.Offers);
         Assert.True(created);
         Assert.Equal(12, offer.CoachId);
-        Assert.Equal("Swim coaching", offer.Type);
+        Assert.Equal("Swimming", offer.Type);
         Assert.Equal(750, offer.Price);
         Assert.Equal("Technique sessions", offer.Info);
     }
@@ -49,12 +49,26 @@ public class OfferServiceTests
         });
         var service = CreateService(coachRepository, offerRepository);
 
-        bool updated = service.Update(CoachUserId, 4, "Changed type", 1, "Changed description");
+        bool updated = service.Update(CoachUserId, 4, OfferCategories.Triathlon, 1, "Changed description");
 
         Assert.False(updated);
         Assert.Equal("Race plan", offerRepository.Offers[0].Type);
         Assert.Equal("Original description", offerRepository.Offers[0].Info);
         Assert.Equal(0, offerRepository.UpdateCallCount);
+    }
+
+    [Fact]
+    public void Create_RejectsCategoryNotInSupportedList()
+    {
+        var coachRepository = new FakeCoachRepository();
+        coachRepository.Coaches.Add(new Coach { Id = 12, AspNetUserId = CoachUserId });
+        var offerRepository = new FakeOfferRepository();
+        var service = CreateService(coachRepository, offerRepository);
+
+        bool created = service.Create(CoachUserId, "Personal coaching", 750, "Training sessions");
+
+        Assert.False(created);
+        Assert.Empty(offerRepository.Offers);
     }
 
     [Fact]

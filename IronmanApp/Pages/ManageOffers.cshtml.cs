@@ -5,11 +5,15 @@ using Ironmanclasslib.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace IronmanApp.Pages;
 
 [Authorize]
-public class ManageOffersModel(ICoachRepository coachRepository, IOfferService offerService) : PageModel
+public class ManageOffersModel(
+    ICoachRepository coachRepository,
+    IOfferService offerService,
+    IStringLocalizer<SharedResource> localizer) : PageModel
 {
     [BindProperty]
     public OfferInputModel Input { get; set; } = new();
@@ -38,7 +42,7 @@ public class ManageOffersModel(ICoachRepository coachRepository, IOfferService o
             EditingOfferId = offerId;
             Input = new OfferInputModel
             {
-                Type = offer.Type,
+                Type = OfferCategories.NormalizeExisting(offer.Type),
                 Price = offer.Price,
                 Info = offer.Info
             };
@@ -55,6 +59,7 @@ public class ManageOffersModel(ICoachRepository coachRepository, IOfferService o
             return Forbid();
         }
 
+        ValidateOfferCategory();
         if (!ModelState.IsValid)
         {
             Offers = offerService.GetByCoachId(currentCoach.Value.Coach.Id);
@@ -77,6 +82,7 @@ public class ManageOffersModel(ICoachRepository coachRepository, IOfferService o
             return Forbid();
         }
 
+        ValidateOfferCategory();
         Offer? offer = offerService.GetForCoach(currentCoach.Value.UserId, offerId);
         if (offer is null)
         {
@@ -124,6 +130,14 @@ public class ManageOffersModel(ICoachRepository coachRepository, IOfferService o
 
         Coach? coach = coachRepository.GetByAspNetUserId(userId);
         return coach is null ? null : (userId, coach);
+    }
+
+    private void ValidateOfferCategory()
+    {
+        if (!string.IsNullOrWhiteSpace(Input.Type) && !OfferCategories.IsValid(Input.Type))
+        {
+            ModelState.AddModelError("Input.Type", localizer["Offers_CategoryInvalid"]);
+        }
     }
 }
 

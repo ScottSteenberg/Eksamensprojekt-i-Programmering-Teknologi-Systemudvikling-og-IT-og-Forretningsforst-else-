@@ -64,9 +64,20 @@
   <data name="Offers_YourOffers" xml:space="preserve"><value>Your offers</value></data>
   <data name="Offers_Heading" xml:space="preserve"><value>Coaching offers</value></data>
   <data name="Offers_Empty" xml:space="preserve"><value>You haven't created any offers yet.</value></data>
-  <data name="Offers_Type" xml:space="preserve"><value>Offer name</value></data>
+  <data name="Offers_Category" xml:space="preserve"><value>Coaching category</value></data>
+  <data name="Offers_SelectCategory" xml:space="preserve"><value>Select a category</value></data>
+  <data name="Offers_CategoryInvalid" xml:space="preserve"><value>Select one of the listed coaching categories.</value></data>
   <data name="Offers_Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Offers_PricePerHour" xml:space="preserve"><value>Price per hour</value></data>
   <data name="Offers_Currency" xml:space="preserve"><value>DKK</value></data>
+  <data name="Offers_CurrencyPerHour" xml:space="preserve"><value>DKK/hour</value></data>
+  <data name="OfferCategory_Swimming" xml:space="preserve"><value>Swimming</value></data>
+  <data name="OfferCategory_Cycling" xml:space="preserve"><value>Cycling</value></data>
+  <data name="OfferCategory_Running" xml:space="preserve"><value>Running</value></data>
+  <data name="OfferCategory_Triathlon" xml:space="preserve"><value>Triathlon</value></data>
+  <data name="OfferCategory_Ironman" xml:space="preserve"><value>Ironman</value></data>
+  <data name="OfferCategory_StrengthTraining" xml:space="preserve"><value>Strength training</value></data>
+  <data name="OfferCategory_Other" xml:space="preserve"><value>Other</value></data>
   <data name="Offers_Info" xml:space="preserve"><value>Description</value></data>
   <data name="Offers_CreateButton" xml:space="preserve"><value>Create offer</value></data>
   <data name="Offers_SaveButton" xml:space="preserve"><value>Save changes</value></data>

@@ -15,12 +15,18 @@
           asp-route-offerId="@Model.EditingOfferId">
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
         <div class="mb-3">
-            <label asp-for="Input.Type" class="form-label">@Localizer["Offers_Type"]</label>
-            <input asp-for="Input.Type" class="form-control" maxlength="50" />
+            <label asp-for="Input.Type" class="form-label">@Localizer["Offers_Category"]</label>
+            <select asp-for="Input.Type" class="form-select">
+                <option value="">@Localizer["Offers_SelectCategory"]</option>
+                @foreach (var category in OfferCategories.All)
+                {
+                    <option value="@category">@Localizer[$"OfferCategory_{category}"]</option>
+                }
+            </select>
             <span asp-validation-for="Input.Type" class="text-danger"></span>
         </div>
         <div class="mb-3">
-            <label asp-for="Input.Price" class="form-label">@Localizer["Offers_Price"] (@Localizer["Offers_Currency"])</label>
+            <label asp-for="Input.Price" class="form-label">@Localizer["Offers_PricePerHour"] (@Localizer["Offers_Currency"])</label>
             <input asp-for="Input.Price" class="form-control" type="number" min="0" step="1" />
             <span asp-validation-for="Input.Price" class="text-danger"></span>
         </div>
@@ -55,8 +61,8 @@
         {
             <article class="panel offer-management-item">
                 <div>
-                    <h3 class="offer-title">@offer.Type</h3>
-                    <p class="offer-price">@offer.Price @Localizer["Offers_Currency"]</p>
+                    <h3 class="offer-title">@Localizer[$"OfferCategory_{OfferCategories.NormalizeExisting(offer.Type)}"]</h3>
+                    <p class="offer-price">@offer.Price @Localizer["Offers_CurrencyPerHour"]</p>
                     <p class="mb-0">@offer.Info</p>
                 </div>
                 <div class="offer-management-actions">

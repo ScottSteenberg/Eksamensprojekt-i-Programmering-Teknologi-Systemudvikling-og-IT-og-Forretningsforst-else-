@@ -20,6 +20,12 @@ public class OfferService(ICoachRepository coachRepository, IOfferRepository off
 
     public bool Create(string aspNetUserId, string type, int price, string info)
     {
+        if (string.IsNullOrWhiteSpace(type) || !OfferCategories.IsValid(type.Trim()) || price < 0 ||
+            string.IsNullOrWhiteSpace(info))
+        {
+            return false;
+        }
+
         Coach? coach = coachRepository.GetByAspNetUserId(aspNetUserId);
         if (coach is null)
         {
@@ -39,6 +45,12 @@ public class OfferService(ICoachRepository coachRepository, IOfferRepository off
 
     public bool Update(string aspNetUserId, int offerId, string type, int price, string info)
     {
+        if (string.IsNullOrWhiteSpace(type) || !OfferCategories.IsValid(type.Trim()) || price < 0 ||
+            string.IsNullOrWhiteSpace(info))
+        {
+            return false;
+        }
+
         Offer? offer = GetForCoach(aspNetUserId, offerId);
         if (offer is null)
         {

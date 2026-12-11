@@ -206,6 +206,23 @@ else
                         </p>
                     }
 
+                    @if (profile.Coach?.Offers.Count > 0)
+                    {
+                        var offerTypes = profile.Coach.Offers
+                            .OrderBy(offer => offer.Id)
+                            .Select(offer => OfferCategories.NormalizeExisting(offer.Type))
+                            .Distinct(StringComparer.Ordinal)
+                            .Take(3)
+                            .ToList();
+
+                        <ul class="coach-offer-types" aria-label="@Localizer["Offers_Heading"]">
+                            @foreach (var offerType in offerTypes)
+                            {
+                                <li class="chip">@Localizer[$"OfferCategory_{offerType}"]</li>
+                            }
+                        </ul>
+                    }
+
                     @if (!string.IsNullOrEmpty(profile.InfoText))
                     {
                         <p class="coach-text">

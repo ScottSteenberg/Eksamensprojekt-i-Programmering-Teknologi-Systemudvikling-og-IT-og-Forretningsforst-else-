@@ -64,9 +64,20 @@
   <data name="Offers_YourOffers" xml:space="preserve"><value>Dine tilbud</value></data>
   <data name="Offers_Heading" xml:space="preserve"><value>Træningstilbud</value></data>
   <data name="Offers_Empty" xml:space="preserve"><value>Du har ikke oprettet nogen tilbud endnu.</value></data>
-  <data name="Offers_Type" xml:space="preserve"><value>Tilbuddets navn</value></data>
+  <data name="Offers_Category" xml:space="preserve"><value>Træningskategori</value></data>
+  <data name="Offers_SelectCategory" xml:space="preserve"><value>Vælg en kategori</value></data>
+  <data name="Offers_CategoryInvalid" xml:space="preserve"><value>Vælg en af de viste træningskategorier.</value></data>
   <data name="Offers_Price" xml:space="preserve"><value>Pris</value></data>
+  <data name="Offers_PricePerHour" xml:space="preserve"><value>Pris pr. time</value></data>
   <data name="Offers_Currency" xml:space="preserve"><value>DKK</value></data>
+  <data name="Offers_CurrencyPerHour" xml:space="preserve"><value>DKK/time</value></data>
+  <data name="OfferCategory_Swimming" xml:space="preserve"><value>Svømning</value></data>
+  <data name="OfferCategory_Cycling" xml:space="preserve"><value>Cykling</value></data>
+  <data name="OfferCategory_Running" xml:space="preserve"><value>Løb</value></data>
+  <data name="OfferCategory_Triathlon" xml:space="preserve"><value>Triatlon</value></data>
+  <data name="OfferCategory_Ironman" xml:space="preserve"><value>Ironman</value></data>
+  <data name="OfferCategory_StrengthTraining" xml:space="preserve"><value>Styrketræning</value></data>
+  <data name="OfferCategory_Other" xml:space="preserve"><value>Andet</value></data>
   <data name="Offers_Info" xml:space="preserve"><value>Beskrivelse</value></data>
   <data name="Offers_CreateButton" xml:space="preserve"><value>Opret tilbud</value></data>
   <data name="Offers_SaveButton" xml:space="preserve"><value>Gem ændringer</value></data>
