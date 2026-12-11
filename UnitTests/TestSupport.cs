@@ -98,6 +98,46 @@ internal sealed class FakeCoachRepository : ICoachRepository
     }
 }
 
+internal sealed class FakeOfferRepository : IOfferRepository
+{
+    public List<Offer> Offers { get; } = new();
+    public int CreateCallCount { get; private set; }
+    public int UpdateCallCount { get; private set; }
+    public List<int> DeletedOfferIds { get; } = new();
+
+    public List<Offer> GetByCoachId(int coachId)
+    {
+        return Offers.Where(offer => offer.CoachId == coachId).ToList();
+    }
+
+    public Offer? GetById(int offerId)
+    {
+        return Offers.FirstOrDefault(offer => offer.Id == offerId);
+    }
+
+    public void Create(Offer offer)
+    {
+        CreateCallCount++;
+        if (offer.Id == 0)
+        {
+            offer.Id = Offers.Count + 1;
+        }
+
+        Offers.Add(offer);
+    }
+
+    public void Update(Offer offer)
+    {
+        UpdateCallCount++;
+    }
+
+    public void Delete(Offer offer)
+    {
+        Offers.Remove(offer);
+        DeletedOfferIds.Add(offer.Id);
+    }
+}
+
 // Simpel test-double for IAthleteRepository
 internal sealed class FakeAthleteRepository : IAthleteRepository
 {

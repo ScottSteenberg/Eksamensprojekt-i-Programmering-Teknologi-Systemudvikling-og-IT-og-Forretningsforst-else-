@@ -46,6 +46,10 @@
                                 <a class="nav-link @(IsCurrent("/CoachProfile") ? "active" : "")" aria-current="@(IsCurrent("/CoachProfile") ? "page" : null)"
                                    asp-area="" asp-page="/CoachProfile">@Localizer["Layout_CoachProfile"]</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(IsCurrent("/ManageOffers") ? "active" : "")" aria-current="@(IsCurrent("/ManageOffers") ? "page" : null)"
+                                   asp-area="" asp-page="/ManageOffers">@Localizer["Layout_ManageOffers"]</a>
+                            </li>
                         }
                         else if (isAthlete)
                         {

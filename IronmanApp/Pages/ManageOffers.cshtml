@@ -1,0 +1,73 @@
+@page
+@model ManageOffersModel
+@{
+    ViewData["Title"] = Localizer["Offers_ManageTitle"].Value;
+    var isEditing = Model.EditingOfferId.HasValue;
+}
+
+<header class="page-header">
+    <h1 class="page-title">@Localizer["Offers_ManageHeading"]</h1>
+</header>
+
+<section class="panel offer-form-panel">
+    <h2 class="section-title">@(isEditing ? Localizer["Offers_EditHeading"] : Localizer["Offers_CreateHeading"])</h2>
+    <form method="post" asp-page-handler="@(isEditing ? "Update" : "Create")"
+          asp-route-offerId="@Model.EditingOfferId">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Input.Type" class="form-label">@Localizer["Offers_Type"]</label>
+            <input asp-for="Input.Type" class="form-control" maxlength="50" />
+            <span asp-validation-for="Input.Type" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Price" class="form-label">@Localizer["Offers_Price"] (@Localizer["Offers_Currency"])</label>
+            <input asp-for="Input.Price" class="form-control" type="number" min="0" step="1" />
+            <span asp-validation-for="Input.Price" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Info" class="form-label">@Localizer["Offers_Info"]</label>
+            <textarea asp-for="Input.Info" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Input.Info" class="text-danger"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                @(isEditing ? Localizer["Offers_SaveButton"] : Localizer["Offers_CreateButton"])
+            </button>
+            @if (isEditing)
+            {
+                <a class="btn btn-outline-secondary" asp-page="/ManageOffers">@Localizer["Offers_CancelButton"]</a>
+            }
+        </div>
+    </form>
+</section>
+
+<section class="offer-management-list">
+    <h2 class="section-title">@Localizer["Offers_YourOffers"]</h2>
+    @if (Model.Offers.Count == 0)
+    {
+        <div class="panel-muted text-center">
+            <p class="mb-0">@Localizer["Offers_Empty"]</p>
+        </div>
+    }
+    else
+    {
+        @foreach (var offer in Model.Offers)
+        {
+            <article class="panel offer-management-item">
+                <div>
+                    <h3 class="offer-title">@offer.Type</h3>
+                    <p class="offer-price">@offer.Price @Localizer["Offers_Currency"]</p>
+                    <p class="mb-0">@offer.Info</p>
+                </div>
+                <div class="offer-management-actions">
+                    <a class="btn btn-outline-secondary" asp-page="/ManageOffers" asp-route-editOfferId="@offer.Id">
+                        @Localizer["Offers_EditButton"]
+                    </a>
+                    <form method="post" asp-page-handler="Delete" asp-route-offerId="@offer.Id">
+                        <button type="submit" class="btn btn-outline-danger">@Localizer["Offers_DeleteButton"]</button>
+                    </form>
+                </div>
+            </article>
+        }
+    }
+</section>

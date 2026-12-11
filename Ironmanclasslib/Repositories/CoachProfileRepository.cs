@@ -10,6 +10,7 @@ public class CoachProfileRepository(IronmanDBContext context) : ICoachProfileRep
     {
         return context.CoachProfiles
             .Include(profile => profile.Coach)
+            .ThenInclude(coach => coach.Offers)
             .FirstOrDefault(profile => profile.Id == coachProfileId);
     }
 
@@ -17,6 +18,7 @@ public class CoachProfileRepository(IronmanDBContext context) : ICoachProfileRep
     {
         return context.CoachProfiles
             .Include(profile => profile.Coach)
+            .ThenInclude(coach => coach.Offers)
             .FirstOrDefault(profile => profile.Coach.AspNetUserId == aspNetUserId);
     }
 

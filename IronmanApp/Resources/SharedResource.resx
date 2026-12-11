@@ -55,6 +55,23 @@
   <data name="Coach_DeleteButton" xml:space="preserve"><value>Delete profile</value></data>
   <data name="Coach_DeleteConfirm" xml:space="preserve"><value>Are you sure you want to delete your profile?</value></data>
   <data name="Layout_Coaches" xml:space="preserve"><value>Coaches</value></data>
+  <data name="Layout_ManageOffers" xml:space="preserve"><value>Manage offers</value></data>
+  <data name="Offers_ManageTitle" xml:space="preserve"><value>Manage offers</value></data>
+  <data name="Offers_ManageHeading" xml:space="preserve"><value>Your coaching offers</value></data>
+  <data name="Offers_CreateHeading" xml:space="preserve"><value>Create an offer</value></data>
+  <data name="Offers_EditHeading" xml:space="preserve"><value>Edit offer</value></data>
+  <data name="Offers_YourOffers" xml:space="preserve"><value>Your offers</value></data>
+  <data name="Offers_Heading" xml:space="preserve"><value>Coaching offers</value></data>
+  <data name="Offers_Empty" xml:space="preserve"><value>You haven't created any offers yet.</value></data>
+  <data name="Offers_Type" xml:space="preserve"><value>Offer name</value></data>
+  <data name="Offers_Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Offers_Currency" xml:space="preserve"><value>DKK</value></data>
+  <data name="Offers_Info" xml:space="preserve"><value>Description</value></data>
+  <data name="Offers_CreateButton" xml:space="preserve"><value>Create offer</value></data>
+  <data name="Offers_SaveButton" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Offers_CancelButton" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Offers_EditButton" xml:space="preserve"><value>Edit</value></data>
+  <data name="Offers_DeleteButton" xml:space="preserve"><value>Delete</value></data>
   <data name="Layout_SavedCoaches" xml:space="preserve"><value>Saved coaches</value></data>
   <data name="DisplayCoaches_Title" xml:space="preserve"><value>Coaches</value></data>
   <data name="DisplayCoaches_Heading" xml:space="preserve"><value>Find a coach</value></data>

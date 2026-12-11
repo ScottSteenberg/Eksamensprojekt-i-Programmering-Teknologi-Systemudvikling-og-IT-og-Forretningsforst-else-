@@ -50,7 +50,6 @@ GO
 CREATE TABLE [dbo].[CoachProfile] (
     [Id]           INT            IDENTITY (1, 1) NOT NULL,
     [CoachId]      INT            NOT NULL,
-    [OfferId]      INT            NOT NULL,
     [Image]        NVARCHAR (MAX) NULL,
     [Logo]         NVARCHAR (MAX) NULL,
     [InfoText]     NVARCHAR (MAX) NULL,
