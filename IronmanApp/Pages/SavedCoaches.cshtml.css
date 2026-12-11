@@ -1,36 +1,8 @@
-.saved-coaches-list {
-    display: grid;
-    gap: 1rem;
-}
+/* Scoped styles: only apply to SavedCoaches.cshtml.
+   Header and coach cards come from wwwroot/css/site.css. */
 
-.saved-coach {
-    display: flex;
-    gap: 1.25rem;
-    align-items: flex-start;
-}
-
-.saved-coach-image {
-    width: 120px;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 12px;
-}
-
-.saved-coach-details {
-    flex: 1;
-    min-width: 0;
-}
-
-.saved-coach-details p:last-of-type {
-    margin-bottom: 1rem;
-}
-
-@media (max-width: 575.98px) {
-    .saved-coach {
-        flex-direction: column;
-    }
-
-    .saved-coach-image {
-        width: 100%;
-    }
+/* Same photo and crop as "Find a coach": the two coach lists belong together.
+   The image uses ~/ (a tag helper), so it is reached with ::deep */
+.split-hero-media ::deep .saved-hero-img {
+    object-position: 50% 25%;
 }

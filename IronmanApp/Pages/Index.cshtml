@@ -8,16 +8,16 @@
     <div class="split-hero-text">
         <h1 class="split-hero-title home-split-title">@Localizer["Index_HeroTitle"]</h1>
         <p class="split-hero-subtitle">@Localizer["Index_HeroSubtitle"]</p>
-        <div class="d-flex flex-wrap gap-2">
+        <div class="form-actions">
             <a class="btn btn-primary btn-lg" asp-page="/DisplayCoaches">@Localizer["DisplayCoaches_Heading"]</a>
             <a class="btn btn-outline-light btn-lg" asp-page="/CreateAthleteProfile">@Localizer["Index_JoinAsAthlete"]</a>
         </div>
         <a class="home-split-link" asp-page="/CreateCoachProfile">@Localizer["DisplayCoaches_BecomeCoach"] <span aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="split-hero-media">
-        <img class="split-hero-img home-split-img" src="~/img/home/swim-hero.jpg" alt="" />
+        <img class="split-hero-img home-split-img" src="~/img/home/hero.jpg" alt="" />
         <figure class="home-coach-card">
-            <img class="home-coach-card-img" src="~/img/coach/find-coach.jpg" alt="" />
+            <img class="home-coach-card-img" src="~/img/home/find-coach.jpg" alt="" />
             @if (Model.CoachCount > 0)
             {
                 <figcaption class="home-coach-card-count">
@@ -57,5 +57,18 @@
                 <figcaption class="discipline-label">@Localizer["Index_Run"]</figcaption>
             </figure>
         </div>
+    </div>
+</section>
+
+<section class="split-hero split-hero-reverse home-coach-cta" aria-labelledby="coach-cta-title">
+    <div class="split-hero-text">
+        <h2 id="coach-cta-title" class="split-hero-title">@Localizer["Index_CoachCtaTitle"]</h2>
+        <p class="split-hero-subtitle">@Localizer["CreateCoachProfile_HeroSubtitle"]</p>
+        <div class="form-actions">
+            <a class="btn btn-outline-light btn-lg" asp-page="/CreateCoachProfile">@Localizer["DisplayCoaches_BecomeCoach"]</a>
+        </div>
+    </div>
+    <div class="split-hero-media">
+        <img class="split-hero-img home-coach-cta-img" src="~/img/coach/coaches.jpg" alt="" />
     </div>
 </section>

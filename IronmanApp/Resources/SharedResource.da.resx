@@ -74,6 +74,7 @@
   <data name="Index_Swim" xml:space="preserve"><value>Svøm</value></data>
   <data name="Index_Bike" xml:space="preserve"><value>Cykel</value></data>
   <data name="Index_Run" xml:space="preserve"><value>Løb</value></data>
+  <data name="Index_CoachCtaTitle" xml:space="preserve"><value>Er du træner?</value></data>
   <data name="Layout_Language" xml:space="preserve"><value>Sprog</value></data>
   <data name="Layout_ThemeToggle" xml:space="preserve"><value>Skift mellem lyst og mørkt tema</value></data>
   <data name="CreateCoachProfile_HeroSubtitle" xml:space="preserve"><value>Del din erfaring og hjælp atleter hele vejen til næste målstreg.</value></data>
@@ -94,4 +95,16 @@
   <data name="CreateCoachProfile_ContactInfoInvalid" xml:space="preserve"><value>Skriv en gyldig e-mail eller et 8-cifret telefonnummer.</value></data>
   <data name="ImageUpload_InvalidType" xml:space="preserve"><value>{0} skal være et JPG-, PNG-, GIF- eller WEBP-billede.</value></data>
   <data name="ImageUpload_TooLarge" xml:space="preserve"><value>{0} må højst være {1} MB.</value></data>
+  <data name="Account_LoginSubtitle" xml:space="preserve"><value>Velkommen tilbage. Log ind for at finde, gemme og følge dine trænere.</value></data>
+  <data name="Account_RegisterSubtitle" xml:space="preserve"><value>Opret en konto som atlet eller træner og kom i gang.</value></data>
+  <data name="Account_NoAccount" xml:space="preserve"><value>Ny her? Opret en konto</value></data>
+  <data name="Account_HaveAccount" xml:space="preserve"><value>Har du allerede en konto? Log ind</value></data>
+  <data name="Account_ForgotPassword" xml:space="preserve"><value>Glemt din adgangskode?</value></data>
+  <data name="DisplayCoaches_SearchPlaceholder" xml:space="preserve"><value>Søg på navn…</value></data>
+  <data name="DisplayCoaches_LocationPlaceholder" xml:space="preserve"><value>Område…</value></data>
+  <data name="DisplayCoaches_Filter" xml:space="preserve"><value>Filtrer</value></data>
+  <data name="DisplayCoaches_Reset" xml:space="preserve"><value>Nulstil</value></data>
+  <data name="SavedCoaches_HeroSubtitle" xml:space="preserve"><value>De trænere, du har gemt, samlet ét sted.</value></data>
+  <data name="Coach_Contact" xml:space="preserve"><value>Kontakt</value></data>
+  <data name="Coach_Testimonials" xml:space="preserve"><value>Udtalelser</value></data>
 </root>

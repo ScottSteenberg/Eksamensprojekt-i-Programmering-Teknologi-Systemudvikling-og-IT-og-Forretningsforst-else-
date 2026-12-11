@@ -10,7 +10,7 @@
         <p class="split-hero-subtitle">@Localizer["CreateAthleteProfile_HeroSubtitle"]</p>
     </div>
     <div class="split-hero-media">
-        <img class="split-hero-img create-hero-img" src="~/img/coach/find-coach.jpg" alt="" />
+        <img class="split-hero-img athlete-hero-img" src="~/img/athlete/athlete-profile.jpg" alt="" />
     </div>
 </header>
 
@@ -21,24 +21,29 @@
     </div>
 } *@
 
-<div class="panel form-panel create-panel">
-    <form method="post">
-        <div asp-validation-summary="All" class="text-danger"></div>
+<div class="panel form-panel form-panel-full">
+    <div class="form-split form-split-short">
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
 
-        <fieldset class="form-section">
-            <legend class="section-title">@Localizer["CreateAthleteProfile_SectionAbout"]</legend>
+            <fieldset class="form-section">
+                <legend class="section-title">@Localizer["CreateAthleteProfile_SectionAbout"]</legend>
 
-            <div class="form-group form-field">
-                <label asp-for="Athlete.Name" class="control-label">@Localizer["CreateAthleteProfile_Name"]</label>
-                <input asp-for="Athlete.Name" class="form-control" />
-                <span asp-validation-for="Athlete.Name" class="text-danger"></span>
+                <div class="form-group form-field">
+                    <label asp-for="Athlete.Name" class="control-label">@Localizer["CreateAthleteProfile_Name"]</label>
+                    <input asp-for="Athlete.Name" class="form-control" />
+                    <span asp-validation-for="Athlete.Name" class="text-danger"></span>
+                </div>
+            </fieldset>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">@Localizer["CreateAthleteProfile_SubmitButton"]</button>
             </div>
-        </fieldset>
-
-        <div class="form-actions">
-            <button type="submit" class="btn btn-primary btn-lg">@Localizer["CreateAthleteProfile_SubmitButton"]</button>
-        </div>
-    </form>
+        </form>
+        <figure class="form-split-media">
+            <img class="form-split-img" src="~/img/athlete/athlete-run.jpg" alt="" />
+        </figure>
+    </div>
 </div>
 
 @section Scripts {

@@ -1,143 +1,23 @@
 /* Scoped styles: only apply to DisplayCoaches.cshtml.
-   Chip and colors come from wwwroot/css/site.css. */
+   Header, coach cards, chips and colors come from wwwroot/css/site.css. */
 
-/* Card: one region per coach, turns orange on hover */
-.coach-card {
-    border: 1px solid var(--bs-border-color);
-    border-radius: 16px;
-    overflow: hidden;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+/* Crop the group ride photo around the riders' faces.
+   The image uses ~/ (a tag helper), so it is reached with ::deep */
+.split-hero-media ::deep .coaches-hero-img {
+    object-position: 50% 25%;
 }
 
-.coach-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--brand);
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10);
+/* Heading above the list when a single coach is shown on top */
+.list-heading {
+    margin: 48px 0 16px;
 }
 
-.coach-card:focus-within {
-    outline: 2px solid var(--brand);
-    outline-offset: 2px;
-}
-
-.coach-media {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, var(--brand-soft) 0%, var(--brand-soft-strong) 100%);
-}
-
-/* The form uses asp-page-handler (a tag helper), so it is reached with ::deep.
-   z-index keeps it above the card's stretched-link overlay so the click hits the button. */
-.coach-media ::deep .coach-save-form {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    z-index: 2;
-    margin: 0;
-}
-
-.coach-save-button {
-    display: grid;
-    width: 42px;
-    height: 42px;
-    place-items: center;
-    border: 1px solid var(--bs-border-color);
-    border-radius: 50%;
-    background: var(--bs-body-bg);
-    color: var(--brand);
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
-}
-
-.coach-save-button:hover {
-    color: var(--brand-dark);
-}
-
-.coach-save-button:focus-visible {
-    outline: 2px solid var(--brand);
-    outline-offset: 2px;
-}
-
-.coach-save-icon {
-    width: 20px;
-    height: 20px;
-}
-
-.coach-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-}
-
-.coach-card:hover .coach-img {
-    transform: scale(1.04);
-}
-
-.coach-initial {
-    font-size: 3.5rem;
-    font-weight: 700;
-    color: var(--chip-text);
-}
-
-/* Body: tight spacing between name/location/text, link pushed to bottom */
-.coach-body {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 24px;
-}
-
-.coach-name {
-    margin: 0;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--ink);
-}
-
-.coach-location {
-    margin: 0;
-}
-
-.coach-text {
-    margin: 8px 0 0;
-    color: var(--bs-secondary-color);
-}
-
-/* The link uses asp-page (a tag helper), so it is reached with ::deep */
-.coach-body ::deep .coach-link {
-    margin-top: auto;
-    padding-top: 16px;
+/* Result count sits right above the cards it counts */
+.result-count {
+    margin: 0 0 16px;
+    font-size: 0.875rem;
     font-weight: 600;
-    color: var(--bs-link-color);
-    text-decoration: none;
-}
-
-.coach-arrow {
-    display: inline-block;
-    transition: transform 0.15s ease;
-}
-
-.coach-card:hover ::deep .coach-link {
-    color: var(--bs-link-hover-color);
-}
-
-.coach-card:hover .coach-arrow {
-    transform: translateX(4px);
-}
-
-.coach-body ::deep .coach-link:focus-visible {
-    outline: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .coach-card:hover,
-    .coach-card:hover .coach-img,
-    .coach-card:hover .coach-arrow {
-        transform: none;
-    }
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted-text);
 }

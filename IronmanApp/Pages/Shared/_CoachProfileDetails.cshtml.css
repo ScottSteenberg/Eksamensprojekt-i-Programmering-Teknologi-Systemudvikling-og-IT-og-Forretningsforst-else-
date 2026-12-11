@@ -2,13 +2,12 @@
    (the shared profile view used by CoachProfile and DisplayCoaches).
    Header band, chips, panel and colors come from wwwroot/css/site.css. */
 
-/* Age/area chips in the header band */
+/* Age/area chips in the dark header, left-aligned under the name */
 .profile-meta {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 8px;
-    margin: 8px 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
@@ -41,6 +40,11 @@
 
 .profile-section p {
     margin: 0;
+}
+
+/* Testimonials keep the line breaks the coach typed */
+.profile-multiline {
+    white-space: pre-line;
 }
 
 .profile-actions ::deep form {

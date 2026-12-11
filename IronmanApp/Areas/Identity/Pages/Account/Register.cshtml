@@ -7,41 +7,62 @@
     ViewData["Title"] = Localizer["Login_Register"].Value;
 }
 
-<h1>@ViewData["Title"]</h1>
-
-<div class="row">
-    <div class="col-lg-6">
-        <form id="registerForm" method="post">
-            <h2>Create a new account.</h2>
-            <hr />
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                <label asp-for="Input.Email">Email</label>
-                <span asp-validation-for="Input.Email" class="text-danger"></span>
-            </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                <label asp-for="Input.Password">Password</label>
-                <span asp-validation-for="Input.Password" class="text-danger"></span>
-            </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                <label asp-for="Input.ConfirmPassword">Confirm Password</label>
-                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <label asp-for="Input.AccountType" class="form-label">@Localizer["Register_ProfileType"]</label>
-                <select asp-for="Input.AccountType" class="form-select" required>
-                    <option value="">@Localizer["Register_SelectProfile"]</option>
-                    <option value="@IronmanApp.Areas.Identity.Pages.Account.RegisterModel.ProfileType.Athlete">@Localizer["Register_AthleteProfile"]</option>
-                    <option value="@IronmanApp.Areas.Identity.Pages.Account.RegisterModel.ProfileType.Coach">@Localizer["Register_CoachProfile"]</option>
-                </select>
-                <span asp-validation-for="Input.AccountType" class="text-danger"></span>
-            </div>
-            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">@Localizer["Login_Register"]</button>
-        </form>
+<!-- Same header and form layout as the other form pages -->
+<header class="split-hero split-hero-reverse split-hero-compact">
+    <div class="split-hero-text">
+        <h1 class="split-hero-title">@ViewData["Title"]</h1>
+        <p class="split-hero-subtitle">@Localizer["Account_RegisterSubtitle"]</p>
     </div>
+    <div class="split-hero-media">
+        <img class="split-hero-img account-hero-img" src="~/img/account/start-line.jpg" alt="" />
+    </div>
+</header>
+
+<div class="panel form-panel">
+    <form id="registerForm" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+        <div class="form-group form-field">
+            <label asp-for="Input.Email" class="control-label">Email</label>
+            <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-sm-6">
+                <div class="form-group form-field">
+                    <label asp-for="Input.Password" class="control-label">Password</label>
+                    <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" />
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group form-field">
+                    <label asp-for="Input.ConfirmPassword" class="control-label">Confirm Password</label>
+                    <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" />
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group form-field">
+            <label asp-for="Input.AccountType" class="control-label">@Localizer["Register_ProfileType"]</label>
+            <select asp-for="Input.AccountType" class="form-select" required>
+                <option value="">@Localizer["Register_SelectProfile"]</option>
+                <option value="@IronmanApp.Areas.Identity.Pages.Account.RegisterModel.ProfileType.Athlete">@Localizer["Register_AthleteProfile"]</option>
+                <option value="@IronmanApp.Areas.Identity.Pages.Account.RegisterModel.ProfileType.Coach">@Localizer["Register_CoachProfile"]</option>
+            </select>
+            <span asp-validation-for="Input.AccountType" class="text-danger"></span>
+        </div>
+
+        <div class="form-actions">
+            <button id="registerSubmit" type="submit" class="btn btn-lg btn-primary">@Localizer["Login_Register"]</button>
+        </div>
+
+        <div class="form-links">
+            <a asp-page="./Login">@Localizer["Account_HaveAccount"]</a>
+        </div>
+    </form>
 </div>
 
 @section Scripts {

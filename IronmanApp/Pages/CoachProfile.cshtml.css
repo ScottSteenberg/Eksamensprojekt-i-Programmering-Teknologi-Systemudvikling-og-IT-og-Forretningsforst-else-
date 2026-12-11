@@ -1,8 +1,8 @@
 /* Scoped styles: only apply to CoachProfile.cshtml.
    The profile itself is styled in Shared/_CoachProfileDetails.cshtml.css. */
 
-/* "No profile" hero: crop the run photo around the runner,
-   away from the grey frame on the left */
+/* "No profile" hero: same group ride photo as the create/update pages it leads to,
+   cropped around the riders. The image uses ~/ (a tag helper), so it is reached with ::deep */
 .split-hero-media ::deep .no-profile-img {
-    object-position: 65% 40%;
+    object-position: 50% 25%;
 }

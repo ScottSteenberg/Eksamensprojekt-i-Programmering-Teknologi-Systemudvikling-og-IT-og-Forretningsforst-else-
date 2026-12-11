@@ -74,6 +74,7 @@
   <data name="Index_Swim" xml:space="preserve"><value>Swim</value></data>
   <data name="Index_Bike" xml:space="preserve"><value>Bike</value></data>
   <data name="Index_Run" xml:space="preserve"><value>Run</value></data>
+  <data name="Index_CoachCtaTitle" xml:space="preserve"><value>Are you a coach?</value></data>
   <data name="Layout_Language" xml:space="preserve"><value>Language</value></data>
   <data name="Layout_ThemeToggle" xml:space="preserve"><value>Switch between light and dark mode</value></data>
   <data name="CreateCoachProfile_HeroSubtitle" xml:space="preserve"><value>Share your experience and help athletes all the way to their next finish line.</value></data>
@@ -94,4 +95,16 @@
   <data name="CreateCoachProfile_ContactInfoInvalid" xml:space="preserve"><value>Enter a valid email or an 8-digit phone number.</value></data>
   <data name="ImageUpload_InvalidType" xml:space="preserve"><value>{0} must be a JPG, PNG, GIF or WEBP image.</value></data>
   <data name="ImageUpload_TooLarge" xml:space="preserve"><value>{0} must be {1} MB or smaller.</value></data>
+  <data name="Account_LoginSubtitle" xml:space="preserve"><value>Welcome back. Log in to find, save and follow your coaches.</value></data>
+  <data name="Account_RegisterSubtitle" xml:space="preserve"><value>Create an account as an athlete or a coach and get started.</value></data>
+  <data name="Account_NoAccount" xml:space="preserve"><value>New here? Create an account</value></data>
+  <data name="Account_HaveAccount" xml:space="preserve"><value>Already have an account? Log in</value></data>
+  <data name="Account_ForgotPassword" xml:space="preserve"><value>Forgot your password?</value></data>
+  <data name="DisplayCoaches_SearchPlaceholder" xml:space="preserve"><value>Search by name…</value></data>
+  <data name="DisplayCoaches_LocationPlaceholder" xml:space="preserve"><value>Area…</value></data>
+  <data name="DisplayCoaches_Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="DisplayCoaches_Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="SavedCoaches_HeroSubtitle" xml:space="preserve"><value>The coaches you have bookmarked, all in one place.</value></data>
+  <data name="Coach_Contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="Coach_Testimonials" xml:space="preserve"><value>Testimonials</value></data>
 </root>
