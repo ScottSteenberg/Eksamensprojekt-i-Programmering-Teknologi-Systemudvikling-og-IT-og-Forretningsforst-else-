@@ -85,6 +85,19 @@
   <data name="SavedCoaches_Heading" xml:space="preserve"><value>Your saved coaches</value></data>
   <data name="SavedCoaches_Empty" xml:space="preserve"><value>You haven't saved any coaches yet.</value></data>
   <data name="SavedCoaches_Remove" xml:space="preserve"><value>Remove from saved</value></data>
+  <data name="Reviews_Heading" xml:space="preserve"><value>Reviews</value></data>
+  <data name="Reviews_AverageRating" xml:space="preserve"><value>Average rating</value></data>
+  <data name="Reviews_Empty" xml:space="preserve"><value>No reviews yet.</value></data>
+  <data name="Reviews_Rating" xml:space="preserve"><value>Rating</value></data>
+  <data name="Reviews_SelectRating" xml:space="preserve"><value>Select a rating</value></data>
+  <data name="Reviews_Title" xml:space="preserve"><value>Review title</value></data>
+  <data name="Reviews_Text" xml:space="preserve"><value>Your review</value></data>
+  <data name="Reviews_SubmitButton" xml:space="preserve"><value>Submit review</value></data>
+  <data name="Reviews_Submitted" xml:space="preserve"><value>Your review has been submitted.</value></data>
+  <data name="Reviews_AlreadySubmitted" xml:space="preserve"><value>You have already reviewed this coach.</value></data>
+  <data name="Reviews_InvalidSubmission" xml:space="preserve"><value>Enter a rating from 1 to 5, a title, and review text.</value></data>
+  <data name="Reviews_NameRequired1" xml:space="preserve"><value>Add your name to your </value></data>
+  <data name="Reviews_NameRequired2" xml:space="preserve"><value> before submitting a review.</value></data>
   <data name="Index_HeroTitle" xml:space="preserve"><value>Train smarter. Race stronger.</value></data>
   <data name="Index_HeroSubtitle" xml:space="preserve"><value>Find a coach who takes you all the way to your next finish line.</value></data>
   <data name="Index_DisciplinesTitle" xml:space="preserve"><value>Three disciplines. One goal.</value></data>

@@ -7,10 +7,10 @@
 @if (Model.SelectedProfile is { } selectedProfile)
 {
     <partial name="_CoachProfileDetails" model="@(new CoachProfileDetailsViewModel
-    {
-        Profile = selectedProfile,
-        ShowProfileActions = false
-    })" />
+             {
+                 Profile = selectedProfile,
+                 ShowProfileActions = false
+             })" />
 
     <h2 class="section-title list-heading">@Localizer["DisplayCoaches_Heading"]</h2>
 }
@@ -82,18 +82,15 @@ else
                     @if (Model.IsAthlete && profile.Coach is { } coach)
                     {
                         var isSaved = Model.SavedCoachIds.Contains(coach.Id);
-                        <form method="post"
-                              asp-page-handler="@(isSaved ? "RemoveSavedCoach" : "SaveCoach")"
-                              asp-route-coachId="@coach.Id"
-                              asp-route-search="@Model.Search"
-                              asp-route-location="@Model.Location"
+                        <form method="post" asp-page-handler="@(isSaved ? "RemoveSavedCoach" : "SaveCoach")"
+                              asp-route-coachId="@coach.Id" asp-route-search="@Model.Search" asp-route-location="@Model.Location"
                               class="coach-save-form">
                             <button type="submit" class="coach-save-button"
                                     aria-label="@Localizer[isSaved ? "DisplayCoaches_RemoveSavedCoach" : "DisplayCoaches_SaveCoach"]"
                                     title="@Localizer[isSaved ? "DisplayCoaches_RemoveSavedCoach" : "DisplayCoaches_SaveCoach"]">
                                 <svg class="coach-save-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                     aria-hidden="true" focusable="false">
+                                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                     focusable="false">
                                     <path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4V4.75Z"
                                           fill="@(isSaved ? "currentColor" : "none")" />
                                 </svg>
@@ -110,7 +107,8 @@ else
                         <p class="coach-location">
                             <span class="chip">
                                 <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                                    <path fill="currentColor" d="M8 0a5.5 5.5 0 0 0-5.5 5.5C2.5 9.6 8 16 8 16s5.5-6.4 5.5-10.5A5.5 5.5 0 0 0 8 0Zm0 8a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                                    <path fill="currentColor"
+                                          d="M8 0a5.5 5.5 0 0 0-5.5 5.5C2.5 9.6 8 16 8 16s5.5-6.4 5.5-10.5A5.5 5.5 0 0 0 8 0Zm0 8a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
                                 </svg>
                                 <span>@profile.Coach.LocationArea</span>
                             </span>

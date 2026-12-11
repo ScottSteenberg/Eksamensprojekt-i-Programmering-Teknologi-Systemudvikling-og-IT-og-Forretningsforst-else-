@@ -77,6 +77,11 @@ internal sealed class FakeCoachRepository : ICoachRepository
         return Coaches.FirstOrDefault(coach => coach.AspNetUserId == aspNetUserId);
     }
 
+    public Coach? GetById(int coachId)
+    {
+        return Coaches.FirstOrDefault(coach => coach.Id == coachId);
+    }
+
     public void Create(Coach coach)
     {
         CreateCallCount++;
@@ -135,6 +140,61 @@ internal sealed class FakeOfferRepository : IOfferRepository
     {
         Offers.Remove(offer);
         DeletedOfferIds.Add(offer.Id);
+    }
+}
+
+internal sealed class FakeReviewRepository : IReviewRepository
+{
+    public List<Review> Reviews { get; } = new();
+    public int CreateCallCount { get; private set; }
+
+    public List<Review> GetByCoachId(int coachId)
+    {
+        return Reviews.Where(review => review.CoachId == coachId).ToList();
+    }
+
+    public Review? GetByAthleteAndCoach(int athleteId, int coachId)
+    {
+        return Reviews.FirstOrDefault(review =>
+            review.AthleteId == athleteId && review.CoachId == coachId);
+    }
+
+    public void Create(Review review)
+    {
+        CreateCallCount++;
+        review.Id = Reviews.Count + 1;
+        review.CreatedAt = DateTime.UtcNow;
+        Reviews.Add(review);
+    }
+}
+
+internal sealed class FakeReviewService : IReviewService
+{
+    public List<Review> Reviews { get; } = new();
+    public bool CanReview { get; set; }
+    public Review? ExistingReview { get; set; }
+    public ReviewSubmissionResult SubmissionResult { get; set; } = ReviewSubmissionResult.Submitted;
+    public (string UserId, int CoachId, int Rating, string Title, string Text)? LastSubmitCall { get; private set; }
+
+    public List<Review> GetByCoachId(int coachId)
+    {
+        return Reviews.Where(review => review.CoachId == coachId).ToList();
+    }
+
+    public bool CanSubmitReview(string aspNetUserId)
+    {
+        return CanReview;
+    }
+
+    public Review? GetByAthleteAndCoach(string aspNetUserId, int coachId)
+    {
+        return ExistingReview;
+    }
+
+    public ReviewSubmissionResult Submit(string aspNetUserId, int coachId, int rating, string title, string text)
+    {
+        LastSubmitCall = (aspNetUserId, coachId, rating, title, text);
+        return SubmissionResult;
     }
 }
 

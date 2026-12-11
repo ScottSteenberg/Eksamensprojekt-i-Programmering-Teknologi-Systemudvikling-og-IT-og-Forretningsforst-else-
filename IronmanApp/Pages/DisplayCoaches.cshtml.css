@@ -20,4 +20,81 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--muted-text);
+    color: var(--bs-link-color);
+    text-decoration: none;
+}
+
+.coach-arrow {
+    display: inline-block;
+    transition: transform 0.15s ease;
+}
+
+.coach-card:hover ::deep .coach-link {
+    color: var(--bs-link-hover-color);
+}
+
+.coach-card:hover .coach-arrow {
+    transform: translateX(4px);
+}
+
+.coach-body ::deep .coach-link:focus-visible {
+    outline: none;
+}
+
+.reviews-panel {
+    margin-top: 1.5rem;
+}
+
+.review-average {
+    color: var(--brand);
+    font-weight: 700;
+}
+
+.review-form {
+    max-width: 720px;
+    margin: 1.5rem 0 2rem;
+}
+
+.review-list {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.review-item {
+    padding-top: 1rem;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.review-item-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+}
+
+.review-item-heading h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.review-rating {
+    color: var(--brand);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.review-author {
+    margin: 0.25rem 0 0.75rem;
+    color: var(--bs-secondary-color);
+    font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .coach-card:hover,
+    .coach-card:hover .coach-img,
+    .coach-card:hover .coach-arrow {
+        transform: none;
+    }
 }

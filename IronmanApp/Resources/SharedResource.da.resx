@@ -85,6 +85,19 @@
   <data name="SavedCoaches_Heading" xml:space="preserve"><value>Dine gemte trænere</value></data>
   <data name="SavedCoaches_Empty" xml:space="preserve"><value>Du har ikke gemt nogen trænere endnu.</value></data>
   <data name="SavedCoaches_Remove" xml:space="preserve"><value>Fjern fra gemte</value></data>
+  <data name="Reviews_Heading" xml:space="preserve"><value>Anmeldelser</value></data>
+  <data name="Reviews_AverageRating" xml:space="preserve"><value>Gennemsnitlig bedømmelse</value></data>
+  <data name="Reviews_Empty" xml:space="preserve"><value>Ingen anmeldelser endnu.</value></data>
+  <data name="Reviews_Rating" xml:space="preserve"><value>Bedømmelse</value></data>
+  <data name="Reviews_SelectRating" xml:space="preserve"><value>Vælg en bedømmelse</value></data>
+  <data name="Reviews_Title" xml:space="preserve"><value>Anmeldelsens titel</value></data>
+  <data name="Reviews_Text" xml:space="preserve"><value>Din anmeldelse</value></data>
+  <data name="Reviews_SubmitButton" xml:space="preserve"><value>Indsend anmeldelse</value></data>
+  <data name="Reviews_Submitted" xml:space="preserve"><value>Din anmeldelse er indsendt.</value></data>
+  <data name="Reviews_AlreadySubmitted" xml:space="preserve"><value>Du har allerede anmeldt denne træner.</value></data>
+  <data name="Reviews_InvalidSubmission" xml:space="preserve"><value>Vælg en bedømmelse fra 1 til 5, en titel og skriv en anmeldelse.</value></data>
+  <data name="Reviews_NameRequired1" xml:space="preserve"><value>Tilføj dit navn på din </value></data>
+  <data name="Reviews_NameRequired2" xml:space="preserve"><value> før du indsender en anmeldelse.</value></data>
   <data name="Index_HeroTitle" xml:space="preserve"><value>Træn smartere. Kæmp stærkere.</value></data>
   <data name="Index_HeroSubtitle" xml:space="preserve"><value>Find en træner, der tager dig hele vejen til næste målstreg.</value></data>
   <data name="Index_DisciplinesTitle" xml:space="preserve"><value>Tre discipliner. Ét mål.</value></data>
