@@ -16,7 +16,11 @@ public class CoachProfileServiceTests
         return repository;
     }
 
-    private static CoachProfile CreateProfile(int id, string? coachName, string? locationArea)
+    private static CoachProfile CreateProfile(
+        int id,
+        string? coachName,
+        string? locationArea,
+        params Offer[] offers)
     {
         return new CoachProfile
         {
@@ -25,7 +29,8 @@ public class CoachProfileServiceTests
             {
                 Id = id,
                 Name = coachName,
-                LocationArea = locationArea
+                LocationArea = locationArea,
+                Offers = offers
             }
         };
     }
@@ -39,7 +44,7 @@ public class CoachProfileServiceTests
 
         var service = new CoachProfileService(repository);
 
-        var result = service.FilterProfiles(search: null, location: null);
+        var result = service.FilterProfiles(search: null, location: null, category: null);
 
         Assert.Equal(2, result.Count);
     }
@@ -53,7 +58,7 @@ public class CoachProfileServiceTests
 
         var service = new CoachProfileService(repository);
 
-        var result = service.FilterProfiles(search: "maria", location: null);
+        var result = service.FilterProfiles(search: "maria", location: null, category: null);
 
         var returnedProfile = Assert.Single(result);
         Assert.Equal(1, returnedProfile.Id);
@@ -66,7 +71,7 @@ public class CoachProfileServiceTests
 
         var service = new CoachProfileService(repository);
 
-        var result = service.FilterProfiles(search: "hansen", location: null);
+        var result = service.FilterProfiles(search: "hansen", location: null, category: null);
 
         Assert.Single(result);
     }
@@ -78,7 +83,7 @@ public class CoachProfileServiceTests
 
         var service = new CoachProfileService(repository);
 
-        var result = service.FilterProfiles(search: "findes-ikke", location: null);
+        var result = service.FilterProfiles(search: "findes-ikke", location: null, category: null);
 
         Assert.Empty(result);
     }
@@ -92,7 +97,7 @@ public class CoachProfileServiceTests
 
         var service = new CoachProfileService(repository);
 
-        var result = service.FilterProfiles(search: "peter", location: null);
+        var result = service.FilterProfiles(search: "peter", location: null, category: null);
 
         var returnedProfile = Assert.Single(result);
         Assert.Equal(2, returnedProfile.Id);
@@ -107,7 +112,7 @@ public class CoachProfileServiceTests
 
         var service = new CoachProfileService(repository);
 
-        var result = service.FilterProfiles(search: null, location: "Aarhus");
+        var result = service.FilterProfiles(search: null, location: "Aarhus", category: null);
 
         var returnedProfile = Assert.Single(result);
         Assert.Equal(2, returnedProfile.Id);
@@ -123,7 +128,7 @@ public class CoachProfileServiceTests
 
         var service = new CoachProfileService(repository);
 
-        var result = service.FilterProfiles(search: "peter", location: "Aarhus");
+        var result = service.FilterProfiles(search: "peter", location: "Aarhus", category: null);
 
         Assert.Single(result, profile => profile.Id == 2);
     }
@@ -139,8 +144,40 @@ public class CoachProfileServiceTests
 
         var service = new CoachProfileService(repository);
 
-        var result = service.FilterProfiles(search: blankText, location: blankText);
+        var result = service.FilterProfiles(search: blankText, location: blankText, category: null);
 
         Assert.Equal(2, result.Count);
+    }
+
+    [Fact]
+    public void FilterProfiles_WithCategory_ReturnsProfilesOfferingThatCategory()
+    {
+        var repository = CreateRepositoryWith(
+            CreateProfile(1, "Maria Hansen", "København", new Offer { Type = OfferCategories.Swimming }),
+            CreateProfile(2, "Peter Larsen", "Aarhus", new Offer { Type = OfferCategories.Cycling }),
+            CreateProfile(3, "Sofie Lund", "Odense", new Offer { Type = "Swim technique" }));
+
+        var service = new CoachProfileService(repository);
+
+        var result = service.FilterProfiles(search: null, location: null, category: OfferCategories.Swimming);
+
+        Assert.Equal(2, result.Count);
+        Assert.Contains(result, profile => profile.Id == 1);
+        Assert.Contains(result, profile => profile.Id == 3);
+    }
+
+    [Fact]
+    public void FilterProfiles_WithSearchLocationAndCategory_AppliesAllFilters()
+    {
+        var repository = CreateRepositoryWith(
+            CreateProfile(1, "Peter Hansen", "Aarhus", new Offer { Type = OfferCategories.Cycling }),
+            CreateProfile(2, "Peter Larsen", "Aarhus", new Offer { Type = OfferCategories.Swimming }),
+            CreateProfile(3, "Peter Hansen", "København", new Offer { Type = OfferCategories.Cycling }));
+
+        var service = new CoachProfileService(repository);
+
+        var result = service.FilterProfiles("peter", "aar", OfferCategories.Cycling);
+
+        Assert.Single(result, profile => profile.Id == 1);
     }
 }

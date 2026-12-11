@@ -6,7 +6,7 @@ namespace Ironmanclasslib.Services;
 // Servicen får repositoryet ind, så den kan hente og gemme data
 public class CoachProfileService(ICoachProfileRepository repository) : ICoachProfileService
 {
-    public List<CoachProfile> FilterProfiles(string? search, string? location)
+    public List<CoachProfile> FilterProfiles(string? search, string? location, string? category)
     {
         var profiles = repository.GetAll();
 
@@ -21,9 +21,22 @@ public class CoachProfileService(ICoachProfileRepository repository) : ICoachPro
         if (!string.IsNullOrWhiteSpace(location))
         {
             profiles = profiles
-            .Where(profile => profile.Coach.LocationArea == location)
+            .Where(profile => profile.Coach.LocationArea is string locationArea &&
+                locationArea.Contains(location, StringComparison.OrdinalIgnoreCase))
             .ToList();
         }
+
+        if (!string.IsNullOrWhiteSpace(category))
+        {
+            profiles = profiles
+                .Where(profile => profile.Coach.Offers.Any(offer =>
+                    string.Equals(
+                        OfferCategories.NormalizeExisting(offer.Type),
+                        category,
+                        StringComparison.OrdinalIgnoreCase)))
+                .ToList();
+        }
+
         return profiles;
 
     }

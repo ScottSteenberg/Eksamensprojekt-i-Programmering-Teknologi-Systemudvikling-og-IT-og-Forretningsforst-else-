@@ -43,6 +43,7 @@
             {
                 <form method="post" asp-page-handler="SubmitReview"
                       asp-route-coachProfileId="@selectedProfile.Id"
+                      asp-route-search="@Model.Search" asp-route-location="@Model.Location" asp-route-category="@Model.Category"
                       class="review-form">
                     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                     <div class="mb-3">
@@ -128,6 +129,16 @@ else
         <label asp-for="Location" class="visually-hidden">@Localizer["DisplayCoaches_LocationPlaceholder"]</label>
         <input asp-for="Location" class="form-control" placeholder="@Localizer["DisplayCoaches_LocationPlaceholder"]" />
     </div>
+    <div class="filter-field">
+        <label asp-for="Category" class="visually-hidden">@Localizer["DisplayCoaches_CategoryPlaceholder"]</label>
+        <select asp-for="Category" class="form-select">
+            <option value="">@Localizer["DisplayCoaches_AllCategories"]</option>
+            @foreach (var category in OfferCategories.All)
+            {
+                <option value="@category">@Localizer[$"OfferCategory_{category}"]</option>
+            }
+        </select>
+    </div>
     <div class="filter-actions">
         <button type="submit" class="btn btn-primary">@Localizer["DisplayCoaches_Filter"]</button>
         <a asp-page="/DisplayCoaches" class="btn btn-outline-secondary">@Localizer["DisplayCoaches_Reset"]</a>
@@ -175,6 +186,7 @@ else
                         var isSaved = Model.SavedCoachIds.Contains(coach.Id);
                         <form method="post" asp-page-handler="@(isSaved ? "RemoveSavedCoach" : "SaveCoach")"
                               asp-route-coachId="@coach.Id" asp-route-search="@Model.Search" asp-route-location="@Model.Location"
+                              asp-route-category="@Model.Category"
                               class="coach-save-form">
                             <button type="submit" class="coach-save-button"
                                     aria-label="@Localizer[isSaved ? "DisplayCoaches_RemoveSavedCoach" : "DisplayCoaches_SaveCoach"]"
@@ -230,7 +242,8 @@ else
                         </p>
                     }
 
-                    <a class="coach-link stretched-link" asp-page="/DisplayCoaches" asp-route-coachProfileId="@profile.Id">
+                    <a class="coach-link stretched-link" asp-page="/DisplayCoaches" asp-route-coachProfileId="@profile.Id"
+                       asp-route-search="@Model.Search" asp-route-location="@Model.Location" asp-route-category="@Model.Category">
                         @Localizer["DisplayCoaches_ReadMore"] <span class="coach-arrow" aria-hidden="true">→</span>
                     </a>
                 </div>

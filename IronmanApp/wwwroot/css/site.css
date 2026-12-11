@@ -797,7 +797,7 @@ main .btn {
    ========================================================= */
 .filter-bar {
   display: grid;
-  grid-template-columns: 2fr 1fr auto;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.25fr) auto;
   gap: 8px;
   margin-bottom: 24px;
   padding: 16px;

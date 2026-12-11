@@ -4,6 +4,6 @@ namespace Ironmanclasslib.Interfaces;
 
 public interface ICoachProfileService 
 {
-    public List<CoachProfile> FilterProfiles(string? search, string? location);
+    public List<CoachProfile> FilterProfiles(string? search, string? location, string? category);
 
 }

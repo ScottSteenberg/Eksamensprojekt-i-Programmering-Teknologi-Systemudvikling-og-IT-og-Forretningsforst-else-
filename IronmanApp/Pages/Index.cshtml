@@ -40,22 +40,28 @@
 
     <div class="row row-cols-1 row-cols-md-3 g-4">
         <div class="col">
-            <figure class="discipline">
-                <img class="discipline-img discipline-img-swim" src="~/img/home/swim.jpg" alt="" />
-                <figcaption class="discipline-label">@Localizer["Index_Swim"]</figcaption>
-            </figure>
+            <a class="discipline-link" asp-page="/DisplayCoaches" asp-route-category="@OfferCategories.Swimming">
+                <figure class="discipline">
+                    <img class="discipline-img discipline-img-swim" src="~/img/home/swim.jpg" alt="" />
+                    <figcaption class="discipline-label">@Localizer["Index_Swim"]</figcaption>
+                </figure>
+            </a>
         </div>
         <div class="col">
-            <figure class="discipline">
-                <img class="discipline-img discipline-img-bike" src="~/img/home/bike.jpg" alt="" />
-                <figcaption class="discipline-label">@Localizer["Index_Bike"]</figcaption>
-            </figure>
+            <a class="discipline-link" asp-page="/DisplayCoaches" asp-route-category="@OfferCategories.Cycling">
+                <figure class="discipline">
+                    <img class="discipline-img discipline-img-bike" src="~/img/home/bike.jpg" alt="" />
+                    <figcaption class="discipline-label">@Localizer["Index_Bike"]</figcaption>
+                </figure>
+            </a>
         </div>
         <div class="col">
-            <figure class="discipline">
-                <img class="discipline-img discipline-img-run" src="~/img/home/run.jpg" alt="" />
-                <figcaption class="discipline-label">@Localizer["Index_Run"]</figcaption>
-            </figure>
+            <a class="discipline-link" asp-page="/DisplayCoaches" asp-route-category="@OfferCategories.Running">
+                <figure class="discipline">
+                    <img class="discipline-img discipline-img-run" src="~/img/home/run.jpg" alt="" />
+                    <figcaption class="discipline-label">@Localizer["Index_Run"]</figcaption>
+                </figure>
+            </a>
         </div>
     </div>
 </section>

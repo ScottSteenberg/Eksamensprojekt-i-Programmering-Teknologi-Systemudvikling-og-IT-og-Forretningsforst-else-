@@ -154,6 +154,8 @@
   <data name="DisplayCoaches_LocationPlaceholder" xml:space="preserve"><value>Område…</value></data>
   <data name="DisplayCoaches_Filter" xml:space="preserve"><value>Filtrer</value></data>
   <data name="DisplayCoaches_Reset" xml:space="preserve"><value>Nulstil</value></data>
+  <data name="DisplayCoaches_CategoryPlaceholder" xml:space="preserve"><value>Filtrer efter træningskategori</value></data>
+  <data name="DisplayCoaches_AllCategories" xml:space="preserve"><value>Alle kategorier</value></data>
   <data name="SavedCoaches_HeroSubtitle" xml:space="preserve"><value>De trænere, du har gemt, samlet ét sted.</value></data>
   <data name="Coach_Contact" xml:space="preserve"><value>Kontakt</value></data>
   <data name="Coach_Website" xml:space="preserve"><value>Hjemmeside</value></data>
