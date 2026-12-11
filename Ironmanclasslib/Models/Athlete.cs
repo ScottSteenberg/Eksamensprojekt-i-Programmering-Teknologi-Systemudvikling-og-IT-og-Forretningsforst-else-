@@ -14,4 +14,6 @@ public partial class Athlete
     public string? Name { get; set; }
 
     public virtual ICollection<Review> Reviews { get; set; } = new List<Review>();
+
+    public virtual ICollection<Coach> Coaches { get; set; } = new List<Coach>();
 }

@@ -81,6 +81,9 @@
     },
     {
       "name": "[dbo].[Review]"
+    },
+    {
+      "name": "[dbo].[SavedCoaches]"
     }
   ],
   "type-mappings": {

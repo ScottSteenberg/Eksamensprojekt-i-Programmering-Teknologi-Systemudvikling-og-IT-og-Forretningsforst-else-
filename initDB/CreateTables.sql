@@ -24,6 +24,17 @@ CREATE TABLE [dbo].[Athlete] (
 
 
 GO
+CREATE TABLE [dbo].[SavedCoaches] (
+    [AthleteId] INT NOT NULL,
+    [CoachId]   INT NOT NULL,
+    CONSTRAINT [PK_SavedCoaches] PRIMARY KEY CLUSTERED ([AthleteId], [CoachId] ASC),
+    CONSTRAINT [UQ_SavedCoaches_Athlete_Coach] UNIQUE ([AthleteId], [CoachId]),
+    CONSTRAINT [FK_SavedCoaches_Athlete] FOREIGN KEY ([AthleteId]) REFERENCES [dbo].[Athlete] ([Id]),
+    CONSTRAINT [FK_SavedCoaches_Coach] FOREIGN KEY ([CoachId]) REFERENCES [dbo].[Coach] ([Id])
+);
+
+
+GO
 CREATE TABLE [dbo].[Offer] (
     [Id]      INT            IDENTITY (1, 1) NOT NULL,
     [CoachId] INT            NOT NULL,

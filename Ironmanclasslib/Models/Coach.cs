@@ -22,4 +22,6 @@ public partial class Coach
     public virtual ICollection<Offer> Offers { get; set; } = new List<Offer>();
 
     public virtual ICollection<Review> Reviews { get; set; } = new List<Review>();
+
+    public virtual ICollection<Athlete> Athletes { get; set; } = new List<Athlete>();
 }

@@ -31,6 +31,24 @@ public partial class IronmanDBContext : DbContext
 
             entity.Property(e => e.AspNetUserId).HasMaxLength(450);
             entity.Property(e => e.Name).HasMaxLength(50);
+
+            entity.HasMany(d => d.Coaches).WithMany(p => p.Athletes)
+                .UsingEntity<Dictionary<string, object>>(
+                    "SavedCoach",
+                    r => r.HasOne<Coach>().WithMany()
+                        .HasForeignKey("CoachId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK_SavedCoaches_Coach"),
+                    l => l.HasOne<Athlete>().WithMany()
+                        .HasForeignKey("AthleteId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK_SavedCoaches_Athlete"),
+                    j =>
+                    {
+                        j.HasKey("AthleteId", "CoachId");
+                        j.ToTable("SavedCoaches");
+                        j.HasIndex(new[] { "AthleteId", "CoachId" }, "UQ_SavedCoaches_Athlete_Coach").IsUnique();
+                    });
         });
 
         modelBuilder.Entity<Coach>(entity =>
