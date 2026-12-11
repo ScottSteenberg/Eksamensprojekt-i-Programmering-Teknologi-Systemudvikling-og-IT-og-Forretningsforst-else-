@@ -26,9 +26,20 @@
             <span asp-validation-for="Input.Type" class="text-danger"></span>
         </div>
         <div class="mb-3">
-            <label asp-for="Input.Price" class="form-label">@Localizer["Offers_PricePerHour"] (@Localizer["Offers_Currency"])</label>
+            <label asp-for="Input.Price" class="form-label">@Localizer["Offers_Price"] (@Localizer["Offers_Currency"])</label>
             <input asp-for="Input.Price" class="form-control" type="number" min="0" step="1" />
             <span asp-validation-for="Input.Price" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Duration" class="form-label">@Localizer["Offers_PricePeriod"]</label>
+            <select asp-for="Input.Duration" class="form-select">
+                <option value="">@Localizer["Offers_SelectPricePeriod"]</option>
+                @foreach (var duration in OfferDurations.All)
+                {
+                    <option value="@duration">@Localizer[$"OfferDuration_{duration}"]</option>
+                }
+            </select>
+            <span asp-validation-for="Input.Duration" class="text-danger"></span>
         </div>
         <div class="mb-3">
             <label asp-for="Input.Info" class="form-label">@Localizer["Offers_Info"]</label>
@@ -59,10 +70,14 @@
     {
         @foreach (var offer in Model.Offers)
         {
+            var durationLabel = OfferDurations.IsValid(offer.Duration)
+                ? Localizer[$"OfferDuration_{offer.Duration}"]
+                : offer.Duration;
+
             <article class="panel offer-management-item">
                 <div>
                     <h3 class="offer-title">@Localizer[$"OfferCategory_{OfferCategories.NormalizeExisting(offer.Type)}"]</h3>
-                    <p class="offer-price">@offer.Price @Localizer["Offers_CurrencyPerHour"]</p>
+                    <p class="offer-price">@offer.Price @Localizer["Offers_CurrencyPerDuration", durationLabel]</p>
                     <p class="mb-0">@offer.Info</p>
                 </div>
                 <div class="offer-management-actions">

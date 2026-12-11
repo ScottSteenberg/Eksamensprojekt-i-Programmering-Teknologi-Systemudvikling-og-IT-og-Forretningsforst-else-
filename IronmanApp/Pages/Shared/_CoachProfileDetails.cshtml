@@ -60,9 +60,13 @@
                     <div class="coach-offers">
                         @foreach (var offer in profile.Coach.Offers.OrderBy(offer => offer.Id))
                         {
+                            var durationLabel = OfferDurations.IsValid(offer.Duration)
+                                ? Localizer[$"OfferDuration_{offer.Duration}"]
+                                : offer.Duration;
+
                             <article class="coach-offer">
                                 <h3 class="offer-title">@Localizer[$"OfferCategory_{OfferCategories.NormalizeExisting(offer.Type)}"]</h3>
-                                <p class="offer-price">@offer.Price @Localizer["Offers_CurrencyPerHour"]</p>
+                                <p class="offer-price">@offer.Price @Localizer["Offers_CurrencyPerDuration", durationLabel]</p>
                                 <p class="mb-0">@offer.Info</p>
                             </article>
                         }

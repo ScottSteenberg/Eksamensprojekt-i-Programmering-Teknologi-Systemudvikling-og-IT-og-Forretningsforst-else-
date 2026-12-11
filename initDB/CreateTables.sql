@@ -36,11 +36,12 @@ CREATE TABLE [dbo].[SavedCoaches] (
 
 GO
 CREATE TABLE [dbo].[Offer] (
-    [Id]      INT            IDENTITY (1, 1) NOT NULL,
-    [CoachId] INT            NOT NULL,
-    [Type]    NVARCHAR (50)  NOT NULL,
-    [Price]   INT            NOT NULL,
-    [Info]    NVARCHAR (MAX) NOT NULL,
+    [Id]       INT            IDENTITY (1, 1) NOT NULL,
+    [CoachId]  INT            NOT NULL,
+    [Type]     NVARCHAR (50)  NOT NULL,
+    [Price]    INT            NOT NULL,
+    [Duration] NVARCHAR (50)  NOT NULL,
+    [Info]     NVARCHAR (MAX) NOT NULL,
     CONSTRAINT [PK_Offer] PRIMARY KEY CLUSTERED ([Id] ASC),
     CONSTRAINT [FK_Offer_Coach] FOREIGN KEY ([CoachId]) REFERENCES [dbo].[Coach] ([Id])
 );

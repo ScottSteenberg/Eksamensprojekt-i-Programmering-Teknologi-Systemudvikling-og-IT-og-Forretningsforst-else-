@@ -109,37 +109,43 @@ BEGIN TRY
         [CoachUserId] NVARCHAR (450) NOT NULL,
         [Type]        NVARCHAR (50)  NOT NULL,
         [Price]       INT            NOT NULL,
+        [Duration]    NVARCHAR (50)  NOT NULL,
         [Info]        NVARCHAR (MAX) NOT NULL,
         PRIMARY KEY ([CoachUserId], [Type]));
     INSERT  INTO @OfferSeed (
         [CoachUserId],
         [Type],
         [Price],
+        [Duration],
         [Info]
     )
-    VALUES                  (N'mock-coach-maja', N'Ironman', 600, N'One-hour swim, bike, and run coaching session with race-specific guidance.'),
-                            (N'mock-coach-emil', N'Triathlon', 500, N'One-hour triathlon coaching session focused on pacing and race preparation.'),
-                            (N'mock-coach-sofie', N'Swimming', 450, N'One-hour swim technique session focused on form and efficiency.'),
-                            (N'mock-coach-jonas', N'Cycling', 550, N'One-hour cycling coaching session with structured training guidance.');
+    VALUES                  (N'mock-coach-maja', N'Ironman', 600, N'Hour', N'One-hour swim, bike, and run coaching session with race-specific guidance.'),
+                            (N'mock-coach-emil', N'Triathlon', 500, N'Hour', N'One-hour triathlon coaching session focused on pacing and race preparation.'),
+                            (N'mock-coach-sofie', N'Swimming', 450, N'Hour', N'One-hour swim technique session focused on form and efficiency.'),
+                            (N'mock-coach-jonas', N'Cycling', 550, N'Hour', N'One-hour cycling coaching session with structured training guidance.');
     UPDATE offer
     SET    offer.[Type] = seed.[Type],
            offer.[Price] = seed.[Price],
+           offer.[Duration] = seed.[Duration],
            offer.[Info] = seed.[Info]
     FROM   dbo.Offer AS offer
            INNER JOIN dbo.Coach AS coach
            ON coach.[Id] = offer.[CoachId]
            INNER JOIN @OfferSeed AS seed
            ON seed.[CoachUserId] = coach.[AspNetUserId]
-    WHERE  offer.[Type] IN (N'Ironman coaching', N'Race preparation', N'Swim technique', N'Cycling coaching');
+    WHERE  offer.[Type] IN (N'Ironman coaching', N'Race preparation', N'Swim technique', N'Cycling coaching',
+                            N'Ironman', N'Triathlon', N'Swimming', N'Cycling');
     INSERT INTO dbo.Offer (
         [CoachId],
         [Type],
         [Price],
+        [Duration],
         [Info]
     )
     SELECT coach.[Id],
            seed.[Type],
            seed.[Price],
+           seed.[Duration],
            seed.[Info]
     FROM   @OfferSeed AS seed
            INNER JOIN

@@ -18,9 +18,10 @@ public class OfferService(ICoachRepository coachRepository, IOfferRepository off
         return coach is not null && offer?.CoachId == coach.Id ? offer : null;
     }
 
-    public bool Create(string aspNetUserId, string type, int price, string info)
+    public bool Create(string aspNetUserId, string type, int price, string duration, string info)
     {
         if (string.IsNullOrWhiteSpace(type) || !OfferCategories.IsValid(type.Trim()) || price < 0 ||
+            string.IsNullOrWhiteSpace(duration) || !OfferDurations.IsValid(duration.Trim()) ||
             string.IsNullOrWhiteSpace(info))
         {
             return false;
@@ -37,15 +38,17 @@ public class OfferService(ICoachRepository coachRepository, IOfferRepository off
             CoachId = coach.Id,
             Type = type.Trim(),
             Price = price,
+            Duration = duration.Trim(),
             Info = info.Trim()
         });
 
         return true;
     }
 
-    public bool Update(string aspNetUserId, int offerId, string type, int price, string info)
+    public bool Update(string aspNetUserId, int offerId, string type, int price, string duration, string info)
     {
         if (string.IsNullOrWhiteSpace(type) || !OfferCategories.IsValid(type.Trim()) || price < 0 ||
+            string.IsNullOrWhiteSpace(duration) || !OfferDurations.IsValid(duration.Trim()) ||
             string.IsNullOrWhiteSpace(info))
         {
             return false;
@@ -59,6 +62,7 @@ public class OfferService(ICoachRepository coachRepository, IOfferRepository off
 
         offer.Type = type.Trim();
         offer.Price = price;
+        offer.Duration = duration.Trim();
         offer.Info = info.Trim();
         offerRepository.Update(offer);
         return true;

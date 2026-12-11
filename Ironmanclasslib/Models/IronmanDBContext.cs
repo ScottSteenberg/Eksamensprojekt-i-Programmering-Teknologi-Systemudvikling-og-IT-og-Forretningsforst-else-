@@ -76,6 +76,7 @@ public partial class IronmanDBContext : DbContext
         {
             entity.ToTable("Offer");
 
+            entity.Property(e => e.Duration).HasMaxLength(50);
             entity.Property(e => e.Type).HasMaxLength(50);
 
             entity.HasOne(d => d.Coach).WithMany(p => p.Offers)

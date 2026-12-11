@@ -69,8 +69,16 @@
   <data name="Offers_CategoryInvalid" xml:space="preserve"><value>Vælg en af de viste træningskategorier.</value></data>
   <data name="Offers_Price" xml:space="preserve"><value>Pris</value></data>
   <data name="Offers_PricePerHour" xml:space="preserve"><value>Pris pr. time</value></data>
+  <data name="Offers_PricePeriod" xml:space="preserve"><value>Pris pr.</value></data>
+  <data name="Offers_SelectPricePeriod" xml:space="preserve"><value>Vælg prisperiode</value></data>
+  <data name="Offers_PricePeriodInvalid" xml:space="preserve"><value>Vælg en af de viste prisperioder.</value></data>
   <data name="Offers_Currency" xml:space="preserve"><value>DKK</value></data>
   <data name="Offers_CurrencyPerHour" xml:space="preserve"><value>DKK/time</value></data>
+  <data name="Offers_CurrencyPerDuration" xml:space="preserve"><value>DKK/{0}</value></data>
+  <data name="OfferDuration_Hour" xml:space="preserve"><value>time</value></data>
+  <data name="OfferDuration_Day" xml:space="preserve"><value>dag</value></data>
+  <data name="OfferDuration_Week" xml:space="preserve"><value>uge</value></data>
+  <data name="OfferDuration_Month" xml:space="preserve"><value>måned</value></data>
   <data name="OfferCategory_Swimming" xml:space="preserve"><value>Svømning</value></data>
   <data name="OfferCategory_Cycling" xml:space="preserve"><value>Cykling</value></data>
   <data name="OfferCategory_Running" xml:space="preserve"><value>Løb</value></data>

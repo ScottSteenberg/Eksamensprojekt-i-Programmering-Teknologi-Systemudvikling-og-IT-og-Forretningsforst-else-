@@ -44,6 +44,7 @@ public class ManageOffersModel(
             {
                 Type = OfferCategories.NormalizeExisting(offer.Type),
                 Price = offer.Price,
+                Duration = offer.Duration,
                 Info = offer.Info
             };
         }
@@ -60,13 +61,14 @@ public class ManageOffersModel(
         }
 
         ValidateOfferCategory();
+        ValidateOfferDuration();
         if (!ModelState.IsValid)
         {
             Offers = offerService.GetByCoachId(currentCoach.Value.Coach.Id);
             return Page();
         }
 
-        if (!offerService.Create(currentCoach.Value.UserId, Input.Type, Input.Price, Input.Info))
+        if (!offerService.Create(currentCoach.Value.UserId, Input.Type, Input.Price, Input.Duration, Input.Info))
         {
             return Forbid();
         }
@@ -83,6 +85,7 @@ public class ManageOffersModel(
         }
 
         ValidateOfferCategory();
+        ValidateOfferDuration();
         Offer? offer = offerService.GetForCoach(currentCoach.Value.UserId, offerId);
         if (offer is null)
         {
@@ -96,7 +99,7 @@ public class ManageOffersModel(
             return Page();
         }
 
-        if (!offerService.Update(currentCoach.Value.UserId, offerId, Input.Type, Input.Price, Input.Info))
+        if (!offerService.Update(currentCoach.Value.UserId, offerId, Input.Type, Input.Price, Input.Duration, Input.Info))
         {
             return NotFound();
         }
@@ -139,6 +142,14 @@ public class ManageOffersModel(
             ModelState.AddModelError("Input.Type", localizer["Offers_CategoryInvalid"]);
         }
     }
+
+    private void ValidateOfferDuration()
+    {
+        if (!string.IsNullOrWhiteSpace(Input.Duration) && !OfferDurations.IsValid(Input.Duration))
+        {
+            ModelState.AddModelError("Input.Duration", localizer["Offers_PricePeriodInvalid"]);
+        }
+    }
 }
 
 public class OfferInputModel
@@ -149,6 +160,9 @@ public class OfferInputModel
 
     [Range(0, int.MaxValue)]
     public int Price { get; set; }
+
+    [Required]
+    public string Duration { get; set; } = string.Empty;
 
     [Required]
     public string Info { get; set; } = string.Empty;

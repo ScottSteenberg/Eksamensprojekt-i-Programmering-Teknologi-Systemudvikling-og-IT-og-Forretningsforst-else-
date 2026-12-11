@@ -15,6 +15,8 @@ public partial class Offer
 
     public int Price { get; set; }
 
+    public string Duration { get; set; } = null!;
+
     public string Info { get; set; } = null!;
 
     public virtual Coach Coach { get; set; } = null!;
