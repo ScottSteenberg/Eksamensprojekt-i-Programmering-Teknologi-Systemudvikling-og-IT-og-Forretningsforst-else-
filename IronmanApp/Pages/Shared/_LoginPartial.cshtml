@@ -6,6 +6,18 @@
 @{
     var userId = UserManager.GetUserId(User);
     var coachName = IronmanDb.Coaches.FirstOrDefault(c => c.AspNetUserId == userId)?.Name;
+    var athleteName = IronmanDb.Athletes.FirstOrDefault(a => a.AspNetUserId == userId)?.Name;
+
+    // Show the coach or athlete profile name if there is one, otherwise the email.
+    string displayName = User.Identity?.Name ?? string.Empty;
+    if (!string.IsNullOrWhiteSpace(coachName))
+    {
+        displayName = coachName;
+    }
+    else if (!string.IsNullOrWhiteSpace(athleteName))
+    {
+        displayName = athleteName;
+    }
 }
 
 <ul class="navbar-nav nav-account">
@@ -18,7 +30,7 @@
                 <circle cx="12" cy="8" r="4" />
                 <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
             </svg>
-            <span>@Localizer["Login_Hello", coachName ?? User.Identity?.Name ?? string.Empty]</span>
+            <span>@Localizer["Login_Hello", displayName]</span>
         </a>
     </li>
     <li class="nav-item">

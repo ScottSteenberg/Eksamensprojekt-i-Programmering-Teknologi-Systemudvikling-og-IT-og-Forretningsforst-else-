@@ -30,7 +30,9 @@
     background: linear-gradient(135deg, var(--brand-soft) 0%, var(--brand-soft-strong) 100%);
 }
 
-.coach-save-form {
+/* The form uses asp-page-handler (a tag helper), so it is reached with ::deep.
+   z-index keeps it above the card's stretched-link overlay so the click hits the button. */
+.coach-media ::deep .coach-save-form {
     position: absolute;
     top: 12px;
     right: 12px;
