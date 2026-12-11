@@ -84,4 +84,7 @@
   <data name="CreateAthleteProfile_SectionAbout" xml:space="preserve"><value>About you</value></data>
   <data name="CreateAthleteProfile_Name" xml:space="preserve"><value>Name</value></data>
   <data name="CreateAthleteProfile_SubmitButton" xml:space="preserve"><value>Create</value></data>
+  <data name="CreateCoachProfile_ContactInfoInvalid" xml:space="preserve"><value>Enter a valid email or an 8-digit phone number.</value></data>
+  <data name="ImageUpload_InvalidType" xml:space="preserve"><value>{0} must be a JPG, PNG, GIF or WEBP image.</value></data>
+  <data name="ImageUpload_TooLarge" xml:space="preserve"><value>{0} must be {1} MB or smaller.</value></data>
 </root>

@@ -6,7 +6,7 @@ using Ironmanclasslib.Services;
 
 namespace IronmanApp.Pages
 {
-    public class DisplayCoachesModel(ICoachProfileRepository coachProfileRepository, CoachProfileService coachProfileService) : PageModel
+    public class DisplayCoachesModel(ICoachProfileRepository coachProfileRepository, ICoachProfileService coachProfileService) : PageModel
     {
         // Det brugeren skriver i formularen havner her
         [BindProperty(SupportsGet = true)] public string? Search { get; set; }

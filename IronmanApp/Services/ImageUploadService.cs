@@ -1,9 +1,15 @@
+using Microsoft.Extensions.Localization;
+
 namespace IronmanApp.Services;
 
 // Validerer og gemmer uploadede billeder under wwwroot
-public class ImageUploadService(IWebHostEnvironment webHostEnvironment) : IImageUploadService
+public class ImageUploadService(
+    IWebHostEnvironment webHostEnvironment,
+    IStringLocalizer<SharedResource> localizer) : IImageUploadService
 {
-    private const long MaximumImageFileSize = 5 * 1024 * 1024;
+    private const int MaximumImageFileSizeInMegabytes = 5;
+    private const long BytesPerMegabyte = 1024 * 1024;
+    private const long MaximumImageFileSize = MaximumImageFileSizeInMegabytes * BytesPerMegabyte;
     private static readonly string[] AllowedImageExtensions =
     {
         ".jpg",
@@ -26,12 +32,14 @@ public class ImageUploadService(IWebHostEnvironment webHostEnvironment) : IImage
         bool extensionIsAllowed = Array.Exists(AllowedImageExtensions, extension => extension == fileExtension);
         if (!extensionIsAllowed)
         {
-            validationErrors.Add($"{fileDescription} must be a JPG, PNG, GIF, or WEBP image.");
+            string invalidTypeMessage = localizer["ImageUpload_InvalidType", fileDescription];
+            validationErrors.Add(invalidTypeMessage);
         }
 
         if (uploadedFile.Length > MaximumImageFileSize)
         {
-            validationErrors.Add($"{fileDescription} must be 5 MB or smaller.");
+            string tooLargeMessage = localizer["ImageUpload_TooLarge", fileDescription, MaximumImageFileSizeInMegabytes];
+            validationErrors.Add(tooLargeMessage);
         }
 
         return validationErrors;

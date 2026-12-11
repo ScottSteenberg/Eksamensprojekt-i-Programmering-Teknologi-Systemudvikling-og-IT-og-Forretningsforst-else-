@@ -1,11 +1,13 @@
 using System.Security.Claims;
 using Ironmanclasslib.Models;
 using Ironmanclasslib.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace IronmanApp.Pages;
 
+[Authorize]
 public class CoachProfileModel(ICoachProfileRepository coachProfileRepository) : PageModel
 {
     public CoachProfile? Profile { get; set; }
@@ -29,14 +31,16 @@ public class CoachProfileModel(ICoachProfileRepository coachProfileRepository) :
             Profile.Coach.AspNetUserId == User.FindFirstValue(ClaimTypes.NameIdentifier);
     }
 
-    public IActionResult OnPostDelete(int coachProfileId)
+    public IActionResult OnPostDelete()
     {
-        if (coachProfileId <= 0)
+        string? aspNetUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        CoachProfile? ownProfile = coachProfileRepository.GetByAspNetUserId(aspNetUserId!);
+        if (ownProfile is null)
         {
-            return BadRequest();
+            return NotFound();
         }
 
-        coachProfileRepository.Delete(coachProfileId);
+        coachProfileRepository.Delete(ownProfile.Id);
         return RedirectToPage("/Index");
     }
 }

@@ -12,7 +12,7 @@ public class ImageUploadServiceTests : IDisposable
     private ImageUploadService CreateService()
     {
         var webHostEnvironment = new TestWebHostEnvironment(_webRootPath);
-        return new ImageUploadService(webHostEnvironment);
+        return new ImageUploadService(webHostEnvironment, new FakeStringLocalizer());
     }
 
     private static IFormFile CreateFormFile(string fileName, long lengthInBytes)
@@ -68,8 +68,8 @@ public class ImageUploadServiceTests : IDisposable
         var errors = service.ValidateImageFile(file, fileDescription: "Profile image");
 
         var error = Assert.Single(errors);
+        Assert.Contains("ImageUpload_InvalidType", error);
         Assert.Contains("Profile image", error);
-        Assert.Contains("JPG, PNG, GIF, or WEBP", error);
     }
 
     [Fact]
@@ -81,8 +81,9 @@ public class ImageUploadServiceTests : IDisposable
         var errors = service.ValidateImageFile(file, fileDescription: "Logo");
 
         var error = Assert.Single(errors);
+        Assert.Contains("ImageUpload_TooLarge", error);
         Assert.Contains("Logo", error);
-        Assert.Contains("5 MB", error);
+        Assert.Contains("5", error);
     }
 
     [Fact]

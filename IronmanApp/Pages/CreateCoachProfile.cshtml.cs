@@ -5,6 +5,7 @@ using IronmanApp.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 using System.Text.RegularExpressions;
 
 namespace IronmanApp.Pages
@@ -13,8 +14,12 @@ namespace IronmanApp.Pages
     public class CreateCoachProfileModel(
         ICoachProfileRepository coachProfileRepository,
         ICoachRepository coachRepository,
-        IImageUploadService imageUploadService) : PageModel
+        IImageUploadService imageUploadService,
+        IStringLocalizer<SharedResource> localizer) : PageModel
     {
+        // Enten en e-mail (noget@noget) eller et dansk telefonnummer på 8 cifre
+        private const string ContactInfoPattern = @"^(\S+@\S+|\d{8})$";
+
         [BindProperty]
         public CoachProfile CoachProfile { get; set; } = new CoachProfile()
         {
@@ -51,16 +56,20 @@ namespace IronmanApp.Pages
             CoachProfile.Coach.AspNetUserId = aspNetUserId;
             ModelState.Remove("CoachProfile.Coach.AspNetUserId");
 
-            //Det her er regex til kontaktinfo
-
-            if (!string.IsNullOrEmpty(CoachProfile.ContactInfo) &&
-                !Regex.IsMatch(CoachProfile.ContactInfo, @"^(\S+@\S+|\d{8})$"))
+            if (!string.IsNullOrEmpty(CoachProfile.ContactInfo))
             {
-                ModelState.AddModelError("CoachProfile.ContactInfo", "Skriv en gyldig e-mail eller et 8-cifret telefonnummer.");
+                bool contactInfoIsValid = Regex.IsMatch(CoachProfile.ContactInfo, ContactInfoPattern);
+                if (!contactInfoIsValid)
+                {
+                    string contactInfoErrorMessage = localizer["CreateCoachProfile_ContactInfoInvalid"];
+                    ModelState.AddModelError("CoachProfile.ContactInfo", contactInfoErrorMessage);
+                }
             }
 
-            AddImageValidationErrors(ProfileImageFile, nameof(ProfileImageFile), "Profile image");
-            AddImageValidationErrors(LogoFile, nameof(LogoFile), "Logo");
+            string profileImageDescription = localizer["CreateCoachProfile_ProfileImage"];
+            string logoDescription = localizer["CreateCoachProfile_Logo"];
+            AddImageValidationErrors(ProfileImageFile, nameof(ProfileImageFile), profileImageDescription);
+            AddImageValidationErrors(LogoFile, nameof(LogoFile), logoDescription);
 
             if (!ModelState.IsValid)
             {

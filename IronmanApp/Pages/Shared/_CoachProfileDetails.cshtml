@@ -82,7 +82,6 @@
 
                     <form method="post" asp-page-handler="Delete"
                           onsubmit="return confirm('@Localizer["Coach_DeleteConfirm"]');">
-                        <input type="hidden" name="coachProfileId" value="@profile.Id" />
                         <button type="submit" class="btn btn-outline-danger">@Localizer["Coach_DeleteButton"]</button>
                     </form>
                 </div>

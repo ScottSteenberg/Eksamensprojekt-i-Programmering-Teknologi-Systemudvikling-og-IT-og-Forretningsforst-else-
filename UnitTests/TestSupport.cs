@@ -1,11 +1,13 @@
 using System.Security.Claims;
 using Ironmanclasslib.Interfaces;
 using Ironmanclasslib.Models;
+using IronmanApp;
 using IronmanApp.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.Localization;
 
 namespace UnitTests;
 
@@ -148,6 +150,34 @@ internal sealed class FakeImageUploadService : IImageUploadService
         }
 
         return Task.FromResult<string?>($"/{folderName}/fake-{SaveCalls.Count}.png");
+    }
+}
+
+// Simpel test-double for IStringLocalizer: returnerer nøglen, efterfulgt af eventuelle argumenter.
+// Så kan tests tjekke hvilken tekst der blev valgt, uden at afhænge af sproget på maskinen.
+internal sealed class FakeStringLocalizer : IStringLocalizer<SharedResource>
+{
+    public LocalizedString this[string name]
+    {
+        get
+        {
+            return new LocalizedString(name, name);
+        }
+    }
+
+    public LocalizedString this[string name, params object[] arguments]
+    {
+        get
+        {
+            string argumentText = string.Join(", ", arguments);
+            string value = $"{name}: {argumentText}";
+            return new LocalizedString(name, value);
+        }
+    }
+
+    public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures)
+    {
+        return new List<LocalizedString>();
     }
 }
 

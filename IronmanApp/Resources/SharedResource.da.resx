@@ -84,4 +84,7 @@
   <data name="CreateAthleteProfile_SectionAbout" xml:space="preserve"><value>Om dig</value></data>
   <data name="CreateAthleteProfile_Name" xml:space="preserve"><value>Navn</value></data>
   <data name="CreateAthleteProfile_SubmitButton" xml:space="preserve"><value>Opret</value></data>
+  <data name="CreateCoachProfile_ContactInfoInvalid" xml:space="preserve"><value>Skriv en gyldig e-mail eller et 8-cifret telefonnummer.</value></data>
+  <data name="ImageUpload_InvalidType" xml:space="preserve"><value>{0} skal være et JPG-, PNG-, GIF- eller WEBP-billede.</value></data>
+  <data name="ImageUpload_TooLarge" xml:space="preserve"><value>{0} må højst være {1} MB.</value></data>
 </root>

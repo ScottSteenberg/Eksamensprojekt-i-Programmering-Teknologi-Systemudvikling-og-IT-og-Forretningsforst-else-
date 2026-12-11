@@ -103,24 +103,13 @@ public class CoachProfileModelTests
     }
 
     [Fact]
-    public void OnPostDelete_WithNonPositiveCoachProfileId_ReturnsBadRequest()
-    {
-        var repository = new FakeCoachProfileRepository();
-        var model = CreateModel(repository, aspNetUserId: CoachUserId);
-
-        var result = model.OnPostDelete(coachProfileId: 0);
-
-        Assert.IsType<BadRequestResult>(result);
-    }
-
-    [Fact]
-    public void OnPostDelete_WithExistingProfile_DeletesProfileAndRedirectsToIndex()
+    public void OnPostDelete_WithOwnProfile_DeletesProfileAndRedirectsToIndex()
     {
         var repository = new FakeCoachProfileRepository();
         repository.Profiles.Add(CreateProfile(3, aspNetUserId: CoachUserId));
-        var model = CreateModel(repository, aspNetUserId: null);
+        var model = CreateModel(repository, aspNetUserId: CoachUserId);
 
-        var result = model.OnPostDelete(coachProfileId: 3);
+        var result = model.OnPostDelete();
 
         var redirect = Assert.IsType<RedirectToPageResult>(result);
         Assert.Equal("/Index", redirect.PageName);
@@ -128,15 +117,29 @@ public class CoachProfileModelTests
     }
 
     [Fact]
-    public void OnPostDelete_WithUnknownProfile_DoesNotDeleteAnythingAndRedirects()
+    public void OnPostDelete_DeletesOnlyOwnProfile_NotOtherCoaches()
     {
         var repository = new FakeCoachProfileRepository();
-        var model = CreateModel(repository, aspNetUserId: null);
+        repository.Profiles.Add(CreateProfile(3, aspNetUserId: "other-user"));
+        repository.Profiles.Add(CreateProfile(4, aspNetUserId: CoachUserId));
+        var model = CreateModel(repository, aspNetUserId: CoachUserId);
 
-        var result = model.OnPostDelete(coachProfileId: 999);
+        model.OnPostDelete();
 
-        var redirect = Assert.IsType<RedirectToPageResult>(result);
-        Assert.Equal("/Index", redirect.PageName);
+        Assert.Equal(new[] { 4 }, repository.DeletedCoachProfileIds);
+        Assert.NotNull(repository.GetByCoachProfileId(3));
+    }
+
+    [Fact]
+    public void OnPostDelete_WithoutOwnProfile_ReturnsNotFoundAndDeletesNothing()
+    {
+        var repository = new FakeCoachProfileRepository();
+        repository.Profiles.Add(CreateProfile(3, aspNetUserId: "other-user"));
+        var model = CreateModel(repository, aspNetUserId: CoachUserId);
+
+        var result = model.OnPostDelete();
+
+        Assert.IsType<NotFoundResult>(result);
         Assert.Empty(repository.DeletedCoachProfileIds);
     }
 }

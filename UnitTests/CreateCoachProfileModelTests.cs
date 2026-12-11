@@ -20,7 +20,8 @@ public class CreateCoachProfileModelTests
         var model = new CreateCoachProfileModel(
             profileRepository,
             coachRepository,
-            new FakeImageUploadService());
+            new FakeImageUploadService(),
+            new FakeStringLocalizer());
         var user = aspNetUserId is null ? new ClaimsPrincipal(new ClaimsIdentity()) : TestSupport.CreateUserPrincipal(aspNetUserId);
         TestSupport.AttachPageContext(model, TestSupport.CreateHttpContext(user));
         return model;
