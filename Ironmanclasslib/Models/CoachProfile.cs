@@ -19,7 +19,7 @@ public partial class CoachProfile
 
     public string? ContactInfo { get; set; }
 
-    public string? Testimonials { get; set; }
+    public string? Website { get; set; }
 
     public virtual Coach Coach { get; set; } = null!;
 }

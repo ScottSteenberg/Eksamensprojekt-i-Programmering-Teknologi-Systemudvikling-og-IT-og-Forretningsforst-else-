@@ -42,11 +42,6 @@
     margin: 0;
 }
 
-/* Testimonials keep the line breaks the coach typed */
-.profile-multiline {
-    white-space: pre-line;
-}
-
 .profile-actions ::deep form {
     margin: 0;
 }

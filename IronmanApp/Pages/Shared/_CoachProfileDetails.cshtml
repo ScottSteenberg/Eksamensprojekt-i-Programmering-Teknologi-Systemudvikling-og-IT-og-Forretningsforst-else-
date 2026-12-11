@@ -78,11 +78,13 @@
                 </section>
             }
 
-            @if (!string.IsNullOrEmpty(profile.Testimonials))
+            @if (!string.IsNullOrWhiteSpace(profile.Website) && WebsiteUrlValidator.IsValid(profile.Website))
             {
                 <section class="profile-section">
-                    <h2 class="section-title">@Localizer["Coach_Testimonials"]</h2>
-                    <p class="profile-multiline">@profile.Testimonials</p>
+                    <h2 class="section-title">@Localizer["Coach_Website"]</h2>
+                    <a href="@profile.Website" target="_blank" rel="noopener noreferrer">
+                        @profile.Website
+                    </a>
                 </section>
             }
 

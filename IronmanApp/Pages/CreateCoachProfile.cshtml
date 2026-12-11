@@ -64,9 +64,10 @@
                 </div>
 
                 <div class="form-group form-field">
-                    <label asp-for="CoachProfile.Testimonials" class="control-label">@Localizer["CreateCoachProfile_Testimonials"]</label>
-                    <textarea asp-for="CoachProfile.Testimonials" class="form-control" rows="4"></textarea>
-                    <span asp-validation-for="CoachProfile.Testimonials" class="text-danger"></span>
+                    <label asp-for="CoachProfile.Website" class="control-label">@Localizer["CreateCoachProfile_Website"]</label>
+                    <input asp-for="CoachProfile.Website" type="url" class="form-control"
+                           placeholder="https://example.com" />
+                    <span asp-validation-for="CoachProfile.Website" class="text-danger"></span>
                 </div>
             </fieldset>
 

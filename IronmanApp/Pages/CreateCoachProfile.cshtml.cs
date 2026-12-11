@@ -66,6 +66,12 @@ namespace IronmanApp.Pages
                 }
             }
 
+            if (!WebsiteUrlValidator.IsValid(CoachProfile.Website))
+            {
+                string websiteErrorMessage = localizer["CreateCoachProfile_WebsiteInvalid"];
+                ModelState.AddModelError("CoachProfile.Website", websiteErrorMessage);
+            }
+
             string profileImageDescription = localizer["CreateCoachProfile_ProfileImage"];
             string logoDescription = localizer["CreateCoachProfile_Logo"];
             AddImageValidationErrors(ProfileImageFile, nameof(ProfileImageFile), profileImageDescription);
@@ -100,6 +106,9 @@ namespace IronmanApp.Pages
             CoachProfile.Id = 0;
             CoachProfile.CoachId = coach.Id;
             CoachProfile.Coach = coach;
+            CoachProfile.Website = string.IsNullOrWhiteSpace(CoachProfile.Website)
+                ? null
+                : CoachProfile.Website.Trim();
             CoachProfile.Image = await imageUploadService.SaveImageAsync(ProfileImageFile, "images");
             CoachProfile.Logo = await imageUploadService.SaveImageAsync(LogoFile, "logos");
 

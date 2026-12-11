@@ -56,6 +56,13 @@
                     <textarea asp-for="Input.InfoText" class="form-control" rows="5"></textarea>
                     <span asp-validation-for="Input.InfoText" class="text-danger"></span>
                 </div>
+
+                <div class="form-group form-field">
+                    <label asp-for="Input.Website" class="control-label">@Localizer["CreateCoachProfile_Website"]</label>
+                    <input asp-for="Input.Website" type="url" class="form-control"
+                           placeholder="https://example.com" />
+                    <span asp-validation-for="Input.Website" class="text-danger"></span>
+                </div>
             </fieldset>
 
             <div class="form-actions">

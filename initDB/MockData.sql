@@ -143,27 +143,27 @@ BEGIN TRY
         [CoachUserId]  NVARCHAR (450) NOT NULL PRIMARY KEY,
         [InfoText]     NVARCHAR (MAX) NOT NULL,
         [ContactInfo]  NVARCHAR (500) NOT NULL,
-        [Testimonials] NVARCHAR (MAX) NOT NULL);
+        [Website]      NVARCHAR (MAX) NOT NULL);
     INSERT  INTO @ProfileSeed (
         [CoachUserId],
         [InfoText],
         [ContactInfo],
-        [Testimonials]
+        [Website]
     )
-    VALUES                    (N'mock-coach-maja', N'I help athletes build balanced training habits across all three disciplines, with a plan that fits around everyday life.', N'maja@example.test', N'"The plan was clear, practical, and easy to fit around work."'),
-                              (N'mock-coach-emil', N'Long-course coach specializing in steady progress, thoughtful pacing, and confident race-day execution.', N'emil@example.test', N'"I arrived at race day feeling prepared and calm."'),
-                              (N'mock-coach-sofie', N'Swim coach helping triathletes improve technique and feel more relaxed in open water.', N'sofie@example.test', N'"My swim became more efficient after just a few sessions."'),
-                              (N'mock-coach-jonas', N'Cycling-focused coaching for athletes who want to get stronger while keeping training sustainable.', N'jonas@example.test', N'"The sessions were challenging but always manageable."');
+    VALUES                    (N'mock-coach-maja', N'I help athletes build balanced training habits across all three disciplines, with a plan that fits around everyday life.', N'maja@example.test', N'https://www.ironman.com'),
+                              (N'mock-coach-emil', N'Long-course coach specializing in steady progress, thoughtful pacing, and confident race-day execution.', N'emil@example.test', N'https://www.trainingpeaks.com'),
+                              (N'mock-coach-sofie', N'Swim coach helping triathletes improve technique and feel more relaxed in open water.', N'sofie@example.test', N'https://www.triathlon.org'),
+                              (N'mock-coach-jonas', N'Cycling-focused coaching for athletes who want to get stronger while keeping training sustainable.', N'jonas@example.test', N'https://www.strava.com');
     INSERT INTO dbo.CoachProfile (
         [CoachId],
         [InfoText],
         [ContactInfo],
-        [Testimonials]
+        [Website]
     )
     SELECT coach.[Id],
            seed.[InfoText],
            seed.[ContactInfo],
-           seed.[Testimonials]
+           seed.[Website]
     FROM   @ProfileSeed AS seed
            INNER JOIN
            dbo.Coach AS coach
@@ -171,6 +171,13 @@ BEGIN TRY
     WHERE  NOT EXISTS (SELECT 1
                        FROM   dbo.CoachProfile AS existing
                        WHERE  existing.[CoachId] = coach.[Id]);
+    UPDATE profile
+    SET    profile.[Website] = seed.[Website]
+    FROM   dbo.CoachProfile AS profile
+           INNER JOIN dbo.Coach AS coach
+           ON coach.[Id] = profile.[CoachId]
+           INNER JOIN @ProfileSeed AS seed
+           ON seed.[CoachUserId] = coach.[AspNetUserId];
     DECLARE @SavedCoachSeed TABLE (
         [AthleteUserId] NVARCHAR (450) NOT NULL,
         [CoachUserId]   NVARCHAR (450) NOT NULL,

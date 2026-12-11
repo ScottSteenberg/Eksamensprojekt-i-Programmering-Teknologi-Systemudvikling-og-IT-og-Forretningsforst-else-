@@ -48,13 +48,13 @@ CREATE TABLE [dbo].[Offer] (
 
 GO
 CREATE TABLE [dbo].[CoachProfile] (
-    [Id]           INT            IDENTITY (1, 1) NOT NULL,
-    [CoachId]      INT            NOT NULL,
-    [Image]        NVARCHAR (MAX) NULL,
-    [Logo]         NVARCHAR (MAX) NULL,
-    [InfoText]     NVARCHAR (MAX) NULL,
-    [ContactInfo]  NVARCHAR (500) NULL,
-    [Testimonials] NVARCHAR (MAX) NULL,
+    [Id]          INT            IDENTITY (1, 1) NOT NULL,
+    [CoachId]     INT            NOT NULL,
+    [Image]       NVARCHAR (MAX) NULL,
+    [Logo]        NVARCHAR (MAX) NULL,
+    [InfoText]    NVARCHAR (MAX) NULL,
+    [ContactInfo] NVARCHAR (500) NULL,
+    [Website]     NVARCHAR (MAX) NULL,
     CONSTRAINT [PK_CoachProfile] PRIMARY KEY CLUSTERED ([Id] ASC),
     CONSTRAINT [FK_CoachId_To_Coach] FOREIGN KEY ([CoachId]) REFERENCES [dbo].[Coach] ([Id])
 );

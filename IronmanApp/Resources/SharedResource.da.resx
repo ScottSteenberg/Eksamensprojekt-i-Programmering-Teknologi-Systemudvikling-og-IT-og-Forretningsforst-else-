@@ -41,7 +41,8 @@
   <data name="CreateCoachProfile_SubmitButton" xml:space="preserve"><value>Opret</value></data>
   <data name="CreateCoachProfile_ContactInfo" xml:space="preserve"><value>Kontakt</value></data>
   <data name="CreateCoachProfile_ContactInfoPlaceholder" xml:space="preserve"><value>E-mail eller telefon</value></data>
-  <data name="CreateCoachProfile_Testimonials" xml:space="preserve"><value>Atletudtalelser</value></data>
+  <data name="CreateCoachProfile_Website" xml:space="preserve"><value>Hjemmeside</value></data>
+  <data name="CreateCoachProfile_WebsiteInvalid" xml:space="preserve"><value>Indtast en gyldig webadresse, der begynder med http:// eller https://.</value></data>
   <data name="UpdateCoachProfile_Title" xml:space="preserve"><value>Rediger trænerprofil</value></data>
   <data name="UpdateCoachProfile_SubmitButton" xml:space="preserve"><value>Gem ændringer</value></data>
   <data name="UpdateCoachProfile_HeroSubtitle" xml:space="preserve"><value>Hold din profil opdateret, så atleter kan finde den rette træner.</value></data>
@@ -136,5 +137,5 @@
   <data name="DisplayCoaches_Reset" xml:space="preserve"><value>Nulstil</value></data>
   <data name="SavedCoaches_HeroSubtitle" xml:space="preserve"><value>De trænere, du har gemt, samlet ét sted.</value></data>
   <data name="Coach_Contact" xml:space="preserve"><value>Kontakt</value></data>
-  <data name="Coach_Testimonials" xml:space="preserve"><value>Udtalelser</value></data>
+  <data name="Coach_Website" xml:space="preserve"><value>Hjemmeside</value></data>
 </root>

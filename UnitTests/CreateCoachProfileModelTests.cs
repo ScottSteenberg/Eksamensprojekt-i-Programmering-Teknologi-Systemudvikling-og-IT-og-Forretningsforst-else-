@@ -82,6 +82,22 @@ public class CreateCoachProfileModelTests
         Assert.Equal(0, coachRepository.CreateCallCount);
     }
 
+    [Fact]
+    public async Task OnPostAsync_WithInvalidWebsite_ReturnsPageAndDoesNotCreateProfile()
+    {
+        var profileRepository = new FakeCoachProfileRepository();
+        var coachRepository = new FakeCoachRepository();
+        var model = CreateModel(profileRepository, coachRepository, aspNetUserId: CoachUserId);
+        model.CoachProfile.Website = "javascript:alert(1)";
+
+        IActionResult result = await model.OnPostAsync();
+
+        Assert.IsType<PageResult>(result);
+        Assert.Contains("CoachProfile.Website", model.ModelState.Keys);
+        Assert.Equal(0, profileRepository.CreateCallCount);
+        Assert.Equal(0, coachRepository.CreateCallCount);
+    }
+
     [Theory]
     [InlineData("maria@example.com")]
     [InlineData("12345678")]
@@ -107,6 +123,7 @@ public class CreateCoachProfileModelTests
         model.CoachProfile.Coach.Name = "Maria Hansen";
         model.CoachProfile.Coach.Age = 35;
         model.CoachProfile.Coach.LocationArea = "København";
+        model.CoachProfile.Website = "  https://www.ironman.com  ";
 
         var result = await model.OnPostAsync();
 
@@ -123,6 +140,7 @@ public class CreateCoachProfileModelTests
         var createdProfile = Assert.Single(profileRepository.Profiles);
         Assert.Equal(createdCoach.Id, createdProfile.CoachId);
         Assert.Equal(createdCoach.Id, createdProfile.Coach.Id);
+        Assert.Equal("https://www.ironman.com", createdProfile.Website);
         Assert.Equal(redirect.RouteValues?["coachProfileId"], createdProfile.Id);
     }
 
