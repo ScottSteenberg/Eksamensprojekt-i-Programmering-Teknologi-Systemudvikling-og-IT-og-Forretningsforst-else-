@@ -12,6 +12,97 @@
                  ShowProfileActions = false
              })" />
 
+    <section class="panel reviews-panel" aria-labelledby="reviews-heading">
+        <h2 id="reviews-heading" class="section-title">@Localizer["Reviews_Heading"]</h2>
+
+        @if (Model.ReviewSubmitted)
+        {
+            <div class="alert alert-success" role="status">@Localizer["Reviews_Submitted"]</div>
+        }
+
+        @if (Model.ReviewErrorKey is not null)
+        {
+            <div class="alert alert-danger" role="alert">@Localizer[Model.ReviewErrorKey]</div>
+        }
+
+        @if (Model.AverageRating is double averageRating)
+        {
+            <p class="review-average">
+                @Localizer["Reviews_AverageRating"]: @averageRating.ToString("0.0") / 5
+                (@Model.Reviews.Count)
+            </p>
+        }
+        else
+        {
+            <p class="text-body-secondary">@Localizer["Reviews_Empty"]</p>
+        }
+
+        @if (Model.CanSubmitReview)
+        {
+            @if (Model.ExistingReview is null)
+            {
+                <form method="post" asp-page-handler="SubmitReview"
+                      asp-route-coachProfileId="@selectedProfile.Id"
+                      class="review-form">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="mb-3">
+                        <label asp-for="ReviewInput.Rating" class="form-label">@Localizer["Reviews_Rating"]</label>
+                        <select asp-for="ReviewInput.Rating" class="form-select">
+                            <option value="0">@Localizer["Reviews_SelectRating"]</option>
+                            @for (var rating = 1; rating <= 5; rating++)
+                            {
+                                <option value="@rating">@rating / 5</option>
+                            }
+                        </select>
+                        <span asp-validation-for="ReviewInput.Rating" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ReviewInput.Title" class="form-label">@Localizer["Reviews_Title"]</label>
+                        <input asp-for="ReviewInput.Title" class="form-control" maxlength="50" />
+                        <span asp-validation-for="ReviewInput.Title" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ReviewInput.Text" class="form-label">@Localizer["Reviews_Text"]</label>
+                        <textarea asp-for="ReviewInput.Text" class="form-control" rows="4"></textarea>
+                        <span asp-validation-for="ReviewInput.Text" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">@Localizer["Reviews_SubmitButton"]</button>
+                </form>
+            }
+            else
+            {
+                <p class="text-body-secondary">@Localizer["Reviews_AlreadySubmitted"]</p>
+            }
+        }
+        else if (Model.IsAthlete)
+        {
+            <p class="text-body-secondary">
+                @Localizer["Reviews_NameRequired1"]
+                <a asp-page="/CreateAthleteProfile">@Localizer["Layout_AthleteProfile"]</a>
+                @Localizer["Reviews_NameRequired2"]
+            </p>
+        }
+
+        @if (Model.Reviews.Count > 0)
+        {
+            <div class="review-list">
+                @foreach (var review in Model.Reviews)
+                {
+                    <article class="review-item">
+                        <div class="review-item-heading">
+                            <h3>@review.ReviewTitle</h3>
+                            <span class="review-rating">@review.Rating / 5</span>
+                        </div>
+                        <p class="review-author">
+                            @review.Athlete.Name · @review.CreatedAt.ToLocalTime().ToString("d")
+                        </p>
+                        <p class="mb-0">@review.ReviewText</p>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+
     <h2 class="section-title list-heading">@Localizer["DisplayCoaches_Heading"]</h2>
 }
 else
