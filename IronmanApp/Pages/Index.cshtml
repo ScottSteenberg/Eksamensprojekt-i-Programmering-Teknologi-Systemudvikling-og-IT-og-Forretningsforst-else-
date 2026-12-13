@@ -2,20 +2,25 @@
 @model IndexModel
 @{
     ViewData["Title"] = Localizer["Index_Title"].Value;
+
+    // The front page runs edge to edge: no centered container, navbar floats over the video
+    ViewData["FullWidth"] = true;
 }
 
-<header class="split-hero home-split">
-    <div class="split-hero-text">
-        <h1 class="split-hero-title home-split-title">@Localizer["Index_HeroTitle"]</h1>
-        <p class="split-hero-subtitle">@Localizer["Index_HeroSubtitle"]</p>
-        <div class="form-actions">
-            <a class="btn btn-primary btn-lg" asp-page="/DisplayCoaches">@Localizer["DisplayCoaches_Heading"]</a>
-            <a class="btn btn-outline-light btn-lg" asp-page="/CreateAthleteProfile">@Localizer["Index_JoinAsAthlete"]</a>
+<section class="home-hero" aria-labelledby="hero-title">
+    <video class="home-hero-video" src="~/videoes/Adobe%20Express%20-%20scott%202.mp4" poster="~/img/home/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+
+    <div class="container home-hero-inner">
+        <div class="home-hero-text">
+            <h1 id="hero-title" class="home-hero-title">@Localizer["Index_HeroTitle"]</h1>
+            <p class="home-hero-subtitle">@Localizer["Index_HeroSubtitle"]</p>
+            <div class="form-actions">
+                <a class="btn btn-primary btn-lg" asp-page="/DisplayCoaches">@Localizer["DisplayCoaches_Heading"]</a>
+                <a class="btn btn-outline-light btn-lg" asp-page="/CreateAthleteProfile">@Localizer["Index_JoinAsAthlete"]</a>
+            </div>
+            <a class="home-hero-link" asp-page="/CreateCoachProfile">@Localizer["DisplayCoaches_BecomeCoach"] <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <a class="home-split-link" asp-page="/CreateCoachProfile">@Localizer["DisplayCoaches_BecomeCoach"] <span aria-hidden="true">&rarr;</span></a>
-    </div>
-    <div class="split-hero-media">
-        <video class="split-hero-img home-split-img" src="~/videoes/Adobe%20Express%20-%20scott%202.mp4" poster="~/img/home/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+
         <figure class="home-coach-card">
             <img class="home-coach-card-img" src="~/img/home/find-coach.jpg" alt="" />
             @if (Model.CoachCount > 0)
@@ -33,42 +38,41 @@
             }
         </figure>
     </div>
-</header>
+</section>
 
 <section class="home-disciplines" aria-labelledby="disciplines-title">
-    <h2 id="disciplines-title" class="home-section-title">@Localizer["Index_DisciplinesTitle"]</h2>
+    <!-- The title floats over the top of the three photos -->
+    <div class="home-disciplines-heading">
+        <div class="container">
+            <h2 id="disciplines-title" class="home-section-title">@Localizer["Index_DisciplinesTitle"]</h2>
+        </div>
+    </div>
 
-    <div class="row row-cols-1 row-cols-md-3 g-4">
-        <div class="col">
-            <a class="discipline-link" asp-page="/DisplayCoaches" asp-route-category="@OfferCategories.Swimming">
-                <figure class="discipline">
-                    <img class="discipline-img discipline-img-swim" src="~/img/home/swim.jpg" alt="" />
-                    <figcaption class="discipline-label">@Localizer["Index_Swim"]</figcaption>
-                </figure>
-            </a>
-        </div>
-        <div class="col">
-            <a class="discipline-link" asp-page="/DisplayCoaches" asp-route-category="@OfferCategories.Cycling">
-                <figure class="discipline">
-                    <img class="discipline-img discipline-img-bike" src="~/img/home/bike.jpg" alt="" />
-                    <figcaption class="discipline-label">@Localizer["Index_Bike"]</figcaption>
-                </figure>
-            </a>
-        </div>
-        <div class="col">
-            <a class="discipline-link" asp-page="/DisplayCoaches" asp-route-category="@OfferCategories.Running">
-                <figure class="discipline">
-                    <img class="discipline-img discipline-img-run" src="~/img/home/run.jpg" alt="" />
-                    <figcaption class="discipline-label">@Localizer["Index_Run"]</figcaption>
-                </figure>
-            </a>
-        </div>
+    <div class="discipline-strip">
+        <a class="discipline-link" asp-page="/DisplayCoaches" asp-route-category="@OfferCategories.Swimming">
+            <figure class="discipline">
+                <img class="discipline-img discipline-img-swim" src="~/img/home/swim.jpg" alt="" />
+                <figcaption class="discipline-label">@Localizer["Index_Swim"]</figcaption>
+            </figure>
+        </a>
+        <a class="discipline-link" asp-page="/DisplayCoaches" asp-route-category="@OfferCategories.Cycling">
+            <figure class="discipline">
+                <img class="discipline-img discipline-img-bike" src="~/img/home/bike.jpg" alt="" />
+                <figcaption class="discipline-label">@Localizer["Index_Bike"]</figcaption>
+            </figure>
+        </a>
+        <a class="discipline-link" asp-page="/DisplayCoaches" asp-route-category="@OfferCategories.Running">
+            <figure class="discipline">
+                <img class="discipline-img discipline-img-run" src="~/img/home/run.jpg" alt="" />
+                <figcaption class="discipline-label">@Localizer["Index_Run"]</figcaption>
+            </figure>
+        </a>
     </div>
 </section>
 
 <section class="split-hero split-hero-reverse home-coach-cta" aria-labelledby="coach-cta-title">
     <div class="split-hero-text">
-        <h2 id="coach-cta-title" class="split-hero-title">@Localizer["Index_CoachCtaTitle"]</h2>
+        <h2 id="coach-cta-title" class="split-hero-title home-coach-cta-title">@Localizer["Index_CoachCtaTitle"]</h2>
         <p class="split-hero-subtitle">@Localizer["CreateCoachProfile_HeroSubtitle"]</p>
         <div class="form-actions">
             <a class="btn btn-outline-light btn-lg" asp-page="/CreateCoachProfile">@Localizer["DisplayCoaches_BecomeCoach"]</a>

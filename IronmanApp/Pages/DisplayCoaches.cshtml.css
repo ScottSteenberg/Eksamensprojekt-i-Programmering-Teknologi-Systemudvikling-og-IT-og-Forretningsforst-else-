@@ -3,8 +3,37 @@
 
 /* Crop the group ride photo around the riders' faces.
    The image uses ~/ (a tag helper), so it is reached with ::deep */
-.split-hero-media ::deep .coaches-hero-img {
-    object-position: 50% 25%;
+.photo-hero ::deep .coaches-hero-img {
+    object-position: 50% 22%;
+}
+
+/* Everything under the photo header (or under a shown coach profile) sits on
+   the same dark forest as the header and footer, with a soft sky-blue and red glow,
+   so the white coach cards stand out */
+.coaches-section {
+    background:
+        radial-gradient(circle at 85% 0%, rgba(56, 132, 196, 0.18), transparent 50%),
+        radial-gradient(circle at 0% 100%, rgba(200, 16, 46, 0.18), transparent 45%),
+        var(--navy);
+}
+
+.coaches-body {
+    padding-top: 1px; /* keeps the floating filter bar's negative margin inside this band */
+    padding-bottom: 80px;
+}
+
+/* Light text on the dark band */
+.coaches-section .list-heading {
+    color: #fff;
+}
+
+.coaches-section .result-count {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Dark theme: the cards are dark too, so give them a thin outline */
+[data-bs-theme="dark"] .coaches-section .coach-card {
+    border-color: rgba(255, 255, 255, 0.1);
 }
 
 /* Heading above the list when a single coach is shown on top */
@@ -51,7 +80,7 @@
 }
 
 .reviews-panel {
-    margin-top: 1.5rem;
+    margin-top: 0;
 }
 
 .review-average {
@@ -87,10 +116,16 @@
     font-size: 1.1rem;
 }
 
+/* Stars: filled in red, the rest of the five in a light grey */
 .review-rating {
     color: var(--brand);
-    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
     white-space: nowrap;
+}
+
+.review-rating-empty {
+    color: var(--bs-border-color);
 }
 
 .review-author {

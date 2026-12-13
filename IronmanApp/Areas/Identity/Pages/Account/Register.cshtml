@@ -1,24 +1,29 @@
-@page
+﻿@page
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @using Microsoft.Extensions.Localization
 @model IronmanApp.Areas.Identity.Pages.Account.RegisterModel
 @inject IStringLocalizer<IronmanApp.SharedResource> Localizer
 @{
     ViewData["Title"] = Localizer["Login_Register"].Value;
+
+    // Full width: the photo header runs edge to edge and the navbar floats over it
+    ViewData["FullWidth"] = true;
 }
 
-<!-- Same header and form layout as the other form pages -->
-<header class="split-hero split-hero-reverse split-hero-compact">
-    <div class="split-hero-text">
-        <h1 class="split-hero-title">@ViewData["Title"]</h1>
-        <p class="split-hero-subtitle">@Localizer["Account_RegisterSubtitle"]</p>
-    </div>
-    <div class="split-hero-media">
-        <img class="split-hero-img account-hero-img" src="~/img/account/start-line.jpg" alt="" />
+<!-- Full-width photo header, the form overlaps its bottom edge on a dark band -->
+<header class="photo-hero photo-hero-compact photo-hero-overlap">
+    <img class="photo-hero-img account-hero-img" src="~/img/coach/offers-tt.jpg" alt="" />
+    <div class="container photo-hero-inner">
+        <div class="photo-hero-text">
+            <h1 class="photo-hero-title">@ViewData["Title"]</h1>
+            <p class="photo-hero-subtitle">@Localizer["Account_RegisterSubtitle"]</p>
+        </div>
     </div>
 </header>
 
-<div class="panel form-panel">
+<div class="dark-band">
+<div class="container page-body page-body-overlap">
+<div class="panel form-panel form-panel-full form-panel-floating">
     <form id="registerForm" method="post">
         <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
 
@@ -63,6 +68,8 @@
             <a asp-page="./Login">@Localizer["Account_HaveAccount"]</a>
         </div>
     </form>
+</div>
+</div>
 </div>
 
 @section Scripts {

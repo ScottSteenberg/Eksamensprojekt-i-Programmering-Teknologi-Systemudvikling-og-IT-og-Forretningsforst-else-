@@ -1,76 +1,75 @@
 @model CoachProfileDetailsViewModel
 @{
     var profile = Model.Profile;
-    var hasMedia = !string.IsNullOrEmpty(profile.Image) || !string.IsNullOrEmpty(profile.Logo);
-    var hasMeta = profile.Coach.Age != null || !string.IsNullOrEmpty(profile.Coach.LocationArea);
+    var hasOffers = profile.Coach.Offers.Count > 0;
+
+    // The categories the coach offers, shown as chips under the name
+    var offerTypes = profile.Coach.Offers
+        .OrderBy(offer => offer.Id)
+        .Select(offer => OfferCategories.NormalizeExisting(offer.Type))
+        .Distinct(StringComparer.Ordinal)
+        .ToList();
+
+    var hasChips = !string.IsNullOrEmpty(profile.Coach.LocationArea) || profile.Coach.Age != null || offerTypes.Count > 0;
 }
 
-<header class="page-header">
-    <h1 class="page-title">@profile.Coach.Name</h1>
+<!-- Full-width photo header: name and chips on the left, the coach's own photo on the right -->
+<header class="photo-hero">
+    <img class="photo-hero-img profile-hero-img" src="~/img/coach/profile-road.jpg" alt="" />
 
-    @if (hasMeta)
-    {
-        <ul class="profile-meta">
-            @if (profile.Coach.Age != null)
-            {
-                <li class="chip">@Localizer["Coach_Age"]: @profile.Coach.Age @Localizer["Coach_Years"]</li>
-            }
+    <div class="container photo-hero-inner">
+        <div class="photo-hero-text">
+            <h1 class="photo-hero-title">@profile.Coach.Name</h1>
 
-            @if (!string.IsNullOrEmpty(profile.Coach.LocationArea))
+            @if (hasChips)
             {
-                <li class="chip">@Localizer["Coach_Area"]: @profile.Coach.LocationArea</li>
+            <ul class="photo-hero-chips">
+                @if (!string.IsNullOrEmpty(profile.Coach.LocationArea))
+                {
+                    <li class="chip">
+                        <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                            <path fill="currentColor"
+                                  d="M8 0a5.5 5.5 0 0 0-5.5 5.5C2.5 9.6 8 16 8 16s5.5-6.4 5.5-10.5A5.5 5.5 0 0 0 8 0Zm0 8a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                        </svg>
+                        <span>@profile.Coach.LocationArea</span>
+                    </li>
+                }
+
+                @if (profile.Coach.Age != null)
+                {
+                    <li class="chip">@Localizer["Coach_Age"]: @profile.Coach.Age @Localizer["Coach_Years"]</li>
+                }
+
+                @foreach (var offerType in offerTypes)
+                {
+                    <li class="chip">@Localizer[$"OfferCategory_{offerType}"]</li>
+                }
+            </ul>
             }
-        </ul>
-    }
+        </div>
+
+        @if (!string.IsNullOrEmpty(profile.Image))
+        {
+            <figure class="photo-hero-portrait">
+                <img src="@profile.Image" alt="@Localizer["Coach_ImageAlt", profile.Coach.Name ?? string.Empty]" />
+            </figure>
+        }
+    </div>
 </header>
 
-<article class="panel">
-    <div class="row g-4">
-        @if (hasMedia)
-        {
-            <div class="col-md-4">
-                <div class="profile-media">
-                    @if (!string.IsNullOrEmpty(profile.Image))
-                    {
-                        <img src="@profile.Image" alt="@Localizer["Coach_ImageAlt", profile.Coach.Name ?? string.Empty]"
-                             class="profile-img" />
-                    }
+<div class="container page-body">
+    <div class="profile-layout @(hasOffers ? "" : "profile-layout-single")">
+        <div class="profile-main">
+            @if (!string.IsNullOrEmpty(profile.Logo))
+            {
+                <img src="@profile.Logo" alt="@Localizer["Coach_LogoAlt"]" class="profile-logo" />
+            }
 
-                    @if (!string.IsNullOrEmpty(profile.Logo))
-                    {
-                        <img src="@profile.Logo" alt="@Localizer["Coach_LogoAlt"]" class="profile-logo" />
-                    }
-                </div>
-            </div>
-        }
-
-        <div class="@(hasMedia ? "col-md-8" : "col-12")">
             @if (!string.IsNullOrEmpty(profile.InfoText))
             {
                 <section class="profile-section">
                     <h2 class="section-title">@Localizer["Coach_About"]</h2>
-                    <p>@profile.InfoText</p>
-                </section>
-            }
-
-            @if (profile.Coach.Offers.Count > 0)
-            {
-                <section class="profile-section">
-                    <h2 class="section-title">@Localizer["Offers_Heading"]</h2>
-                    <div class="coach-offers">
-                        @foreach (var offer in profile.Coach.Offers.OrderBy(offer => offer.Id))
-                        {
-                            var durationLabel = OfferDurations.IsValid(offer.Duration)
-                                ? Localizer[$"OfferDuration_{offer.Duration}"]
-                                : offer.Duration;
-
-                            <article class="coach-offer">
-                                <h3 class="offer-title">@Localizer[$"OfferCategory_{OfferCategories.NormalizeExisting(offer.Type)}"]</h3>
-                                <p class="offer-price">@offer.Price @Localizer["Offers_CurrencyPerDuration", durationLabel]</p>
-                                <p class="mb-0">@offer.Info</p>
-                            </article>
-                        }
-                    </div>
+                    <p class="profile-about">@profile.InfoText</p>
                 </section>
             }
 
@@ -86,8 +85,8 @@
             {
                 <section class="profile-section">
                     <h2 class="section-title">@Localizer["Coach_Website"]</h2>
-                    <a href="@profile.Website" target="_blank" rel="noopener noreferrer">
-                        @profile.Website
+                    <a class="profile-website" href="@profile.Website" target="_blank" rel="noopener noreferrer">
+                        @profile.Website <span aria-hidden="true">&#8599;</span>
                     </a>
                 </section>
             }
@@ -110,5 +109,29 @@
                 </div>
             }
         </div>
+
+        @if (hasOffers)
+        {
+            <!-- Offers stay in view next to the text while scrolling -->
+            <aside class="profile-aside" aria-labelledby="offers-heading">
+                <h2 id="offers-heading" class="section-title">@Localizer["Offers_Heading"]</h2>
+                <div class="offer-list">
+                    @foreach (var offer in profile.Coach.Offers.OrderBy(offer => offer.Id))
+                    {
+                        var durationLabel = OfferDurations.IsValid(offer.Duration)
+                            ? Localizer[$"OfferDuration_{offer.Duration}"]
+                            : offer.Duration;
+
+                        <article class="offer-card">
+                            <h3 class="offer-card-type">@Localizer[$"OfferCategory_{OfferCategories.NormalizeExisting(offer.Type)}"]</h3>
+                            <p class="offer-card-price">
+                                @offer.Price<span class="offer-card-unit">@Localizer["Offers_CurrencyPerDuration", durationLabel]</span>
+                            </p>
+                            <p class="offer-card-info">@offer.Info</p>
+                        </article>
+                    }
+                </div>
+            </aside>
+        }
     </div>
-</article>
+</div>

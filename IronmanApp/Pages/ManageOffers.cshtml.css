@@ -1,46 +1,47 @@
-.offer-form-panel {
-    margin-bottom: 2rem;
+/* Scoped styles: only apply to ManageOffers.cshtml.
+   Photo header and offer cards come from wwwroot/css/site.css. */
+
+/* Time trial photo, cropped around the rider.
+   The image uses ~/ (a tag helper), so it is reached with ::deep */
+.photo-hero ::deep .offers-hero-img {
+    object-position: 50% 40%;
 }
 
-.offer-management-list {
+/* Form on the left, the offers on the right */
+.offers-layout {
     display: grid;
-    gap: 1rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
+    align-items: start;
+}
+
+/* The form stays in view while a long list of offers scrolls past */
+.offer-form-panel {
+    position: sticky;
+    top: 24px;
 }
 
 .offer-management-list > .section-title {
-    margin-bottom: 0;
+    margin-bottom: 16px;
 }
 
-.offer-management-item {
-    display: flex;
-    justify-content: space-between;
-    gap: 1.5rem;
-    align-items: flex-start;
+/* Two cards side by side when there is room */
+.offer-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 }
 
-.offer-title {
-    margin: 0 0 0.35rem;
-    font-size: 1.15rem;
+/* The offer being edited in the form gets a red outline */
+.offer-card-editing {
+    outline: 3px solid var(--brand);
+    outline-offset: 3px;
 }
 
-.offer-price {
-    margin-bottom: 0.5rem;
-    color: var(--brand);
-    font-weight: 700;
-}
+@media (max-width: 991.98px) {
+    .offers-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
 
-.offer-management-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.offer-management-actions form {
-    margin: 0;
-}
-
-@media (max-width: 575.98px) {
-    .offer-management-item {
-        flex-direction: column;
+    .offer-form-panel {
+        position: static;
     }
 }

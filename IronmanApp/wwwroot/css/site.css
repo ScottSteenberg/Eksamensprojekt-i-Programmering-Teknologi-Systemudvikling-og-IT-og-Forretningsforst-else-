@@ -364,13 +364,105 @@ main .btn {
 }
 
 /* =========================================================
+   Navbar floating over a full-width page (ViewData["FullWidth"]).
+   Sits on top of the page's first section (the front page video),
+   so everything is light on dark in both themes.
+   ========================================================= */
+.site-nav-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+.site-nav-overlay .navbar-brand,
+.site-nav-overlay .nav-link:hover,
+.site-nav-overlay .nav-link:focus,
+.site-nav-overlay .nav-link.active {
+  color: #fff;
+}
+
+.site-nav-overlay .nav-link,
+.site-nav-overlay .lang-toggle,
+.site-nav-overlay .theme-toggle {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.site-nav-overlay .lang-toggle,
+.site-nav-overlay .theme-toggle {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.site-nav-overlay .lang-toggle:hover,
+.site-nav-overlay .lang-toggle[aria-expanded="true"],
+.site-nav-overlay .theme-toggle:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.site-nav-overlay .nav-cta {
+  color: #fff;
+  background: var(--brand);
+}
+
+.site-nav-overlay .nav-cta:hover,
+.site-nav-overlay .nav-cta:focus-visible {
+  border-color: var(--brand-dark);
+  background: var(--brand-dark);
+}
+
+.site-nav-overlay .nav-divider {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.site-nav-overlay .navbar-brand:focus-visible,
+.site-nav-overlay .nav-link:focus-visible,
+.site-nav-overlay .lang-toggle:focus-visible,
+.site-nav-overlay .theme-toggle:focus-visible {
+  outline-color: #fff;
+}
+
+.site-nav-overlay .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.site-nav-overlay .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* Opened mobile menu: a solid dark panel, so the links stay readable over the video */
+@media (max-width: 575.98px) {
+  .site-nav-overlay .navbar-collapse {
+    margin-top: 12px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: rgba(var(--navy-rgb), 0.95);
+  }
+}
+
+/* =========================================================
    Footer (matches the navbar)
    ========================================================= */
+/* Dark forest like the hero sections, so every page ends on the same dark band */
 .site-footer {
-  background-color: var(--chrome);
-  border-top: 1px solid var(--chrome-border);
-  color: var(--bs-secondary-color);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: var(--navy);
+  color: rgba(255, 255, 255, 0.65);
   font-size: 0.875rem;
+  text-align: center;
+}
+
+.site-footer a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  text-decoration: underline;
 }
 
 /* =========================================================
@@ -510,10 +602,10 @@ main .btn {
   background: linear-gradient(270deg, var(--navy) 0%, rgba(var(--navy-rgb), 0) 30%);
 }
 
-/* Login + Register share the swim-start photo, cropped above the
-   photographer's watermark. Global because the Identity pages have no scoped CSS file */
+/* Login + Register share the time trial photo, cropped around the rider.
+   Global because the Identity pages have no scoped CSS file */
 .account-hero-img {
-  object-position: 50% 25%;
+  object-position: 50% 40%;
 }
 
 /* Shorter header for lists and account pages, so content starts higher up */
@@ -565,6 +657,209 @@ main .btn {
   .page-subtitle,
   .split-hero-subtitle {
     font-size: 1rem;
+  }
+}
+
+/* =========================================================
+   Photo header: full-width photo with the title on top,
+   the same look as the front page video. Used by full-width
+   pages (ViewData["FullWidth"]): coaches, coach profile, offers.
+   The navbar floats over it, so the top padding leaves room for it.
+   ========================================================= */
+.photo-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 62vh;
+  min-height: 62svh;
+  padding: 140px 0 64px;
+  overflow: hidden;
+  color: #fff;
+  background: var(--navy);
+}
+
+/* Shorter version for pages where the content should start sooner */
+.photo-hero-compact {
+  min-height: 48vh;
+  min-height: 48svh;
+}
+
+.photo-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Darkens the photo where the text sits (left and bottom) and at the top for the navbar */
+.photo-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(var(--navy-rgb), 0.65) 0%, rgba(var(--navy-rgb), 0) 25%),
+    linear-gradient(0deg, rgba(var(--navy-rgb), 0.8) 0%, rgba(var(--navy-rgb), 0) 50%),
+    linear-gradient(90deg, rgba(var(--navy-rgb), 0.75) 0%, rgba(var(--navy-rgb), 0.2) 60%, rgba(var(--navy-rgb), 0) 100%);
+  pointer-events: none;
+}
+
+/* Text on the left, an optional portrait card on the right */
+.photo-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.photo-hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 720px;
+}
+
+/* Red accent line above the title, same as the front page */
+.photo-hero-text::before {
+  content: "";
+  width: 56px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--brand);
+}
+
+.photo-hero-title {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #fff;
+}
+
+.photo-hero-subtitle {
+  margin: 0;
+  max-width: 560px;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.photo-hero .form-actions {
+  margin-top: 8px;
+}
+
+/* Chips on the photo: light on dark */
+.photo-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-hero-chips .chip {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+/* Portrait card in the bottom right corner (coach photo), like the front page */
+.photo-hero-portrait {
+  flex: 0 0 auto;
+  width: 200px;
+  margin: 0;
+  border: 4px solid #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--navy);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  transform: rotate(2deg);
+}
+
+.photo-hero-portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* Content under a photo header */
+.page-body {
+  padding-top: 48px;
+  padding-bottom: 80px;
+}
+
+/* Dark forest band under a photo header (login, register), with a soft
+   sky-blue and red glow, so the white form panel stands out */
+.dark-band {
+  background:
+    radial-gradient(circle at 85% 0%, rgba(56, 132, 196, 0.18), transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(200, 16, 46, 0.18), transparent 45%),
+    var(--navy);
+}
+
+/* Short pages: the dark band would end above the footer and leave a light strip,
+   so the page background is dark too on pages that have one */
+body:has(.dark-band) {
+  background: var(--navy);
+}
+
+/* Content that overlaps the photo header above it. The 1px padding keeps the
+   negative margin inside the band, so the dark background does not move up */
+.page-body-overlap {
+  padding-top: 1px;
+}
+
+/* Photo header with a form overlapping it: extra room at the bottom */
+.photo-hero-overlap {
+  padding-bottom: 104px;
+}
+
+/* Form panel pulled up so it overlaps the bottom of the photo header.
+   Two classes, so it wins over the centered margin on .form-panel further down */
+.form-panel.form-panel-floating {
+  position: relative;
+  z-index: 2;
+  margin-top: -88px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 767.98px) {
+  .photo-hero-overlap {
+    padding-bottom: 72px;
+  }
+
+  .form-panel.form-panel-floating {
+    margin-top: -56px;
+  }
+
+  .photo-hero {
+    min-height: 52vh;
+    min-height: 52svh;
+    padding: 112px 0 40px;
+  }
+
+  .photo-hero-compact {
+    min-height: 40vh;
+    min-height: 40svh;
+  }
+
+  .photo-hero-subtitle {
+    font-size: 1.05rem;
+  }
+
+  /* The card would crowd the title on a phone */
+  .photo-hero-portrait {
+    display: none;
+  }
+
+  .page-body {
+    padding-top: 32px;
+    padding-bottom: 56px;
   }
 }
 
@@ -815,9 +1110,32 @@ main .btn {
   gap: 8px;
 }
 
+/* Filter bar pulled up so it overlaps the bottom of the photo header above it */
+.filter-bar-floating {
+  position: relative;
+  z-index: 2;
+  margin-top: -88px;
+  margin-bottom: 40px;
+  border: 0;
+  box-shadow: 0 16px 40px rgba(var(--navy-rgb), 0.18);
+}
+
+/* Photo header with a floating filter bar: extra room at the bottom for the bar */
+.photo-hero-has-filter {
+  padding-bottom: 104px;
+}
+
 @media (max-width: 767.98px) {
   .filter-bar {
     grid-template-columns: 1fr;
+  }
+
+  .filter-bar-floating {
+    margin-top: -56px;
+  }
+
+  .photo-hero-has-filter {
+    padding-bottom: 72px;
   }
 
   .filter-actions .btn {
@@ -840,10 +1158,11 @@ main .btn {
   position: relative;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--bs-border-color);
+  border: 1px solid transparent;
   border-radius: 16px;
   overflow: hidden;
   background: var(--bs-body-bg);
+  box-shadow: 0 8px 24px rgba(var(--navy-rgb), 0.08);
   transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
@@ -865,7 +1184,11 @@ main .btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--brand-soft) 0%, var(--brand-soft-strong) 100%);
+  /* Coaches without a photo: dark forest with a red glow, like the page headers */
+  background:
+    radial-gradient(circle at 0% 100%, rgba(200, 16, 46, 0.45), transparent 60%),
+    radial-gradient(circle at 100% 0%, rgba(56, 132, 196, 0.25), transparent 55%),
+    var(--navy);
 }
 
 .coach-img {
@@ -880,9 +1203,10 @@ main .btn {
 }
 
 .coach-initial {
-  font-size: 3.5rem;
-  font-weight: 700;
-  color: var(--chip-text);
+  font-size: 4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
 }
 
 /* Bookmark: same round button on both pages, above the card's link overlay */
@@ -972,6 +1296,35 @@ main .btn {
   transform: translateX(4px);
 }
 
+/* Bottom row of a card: starting price on the left, "Read more" on the right */
+.coach-card-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--bs-border-color);
+}
+
+.coach-card-footer .coach-link {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.coach-price {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.coach-price-unit {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--bs-secondary-color);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .coach-card:hover,
   .coach-card:hover .coach-img,
@@ -986,4 +1339,74 @@ main .btn {
   *::after {
     transition: none !important;
   }
+}
+
+/* =========================================================
+   Offer cards (coach profile + Manage offers).
+   One dark card per offer: category, big price, description.
+   ========================================================= */
+.offer-list {
+  display: grid;
+  gap: 16px;
+}
+
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 16px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(200, 16, 46, 0.35), transparent 55%),
+    var(--navy);
+  box-shadow: 0 12px 32px rgba(var(--navy-rgb), 0.18);
+}
+
+.offer-card-type {
+  margin: 0 0 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.offer-card-price {
+  margin: 0 0 12px;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #fff;
+}
+
+.offer-card-unit {
+  margin-left: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.offer-card-info {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Edit/Delete row at the bottom of a card (Manage offers) */
+.offer-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.offer-card-info + .offer-card-actions {
+  margin-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.offer-card-actions form {
+  margin: 0;
 }

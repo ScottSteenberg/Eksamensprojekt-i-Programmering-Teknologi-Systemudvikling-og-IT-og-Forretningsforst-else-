@@ -1,14 +1,24 @@
-@page
+﻿@page
 @model ManageOffersModel
 @{
     ViewData["Title"] = Localizer["Offers_ManageTitle"].Value;
     var isEditing = Model.EditingOfferId.HasValue;
+
+    // Full width: the photo header runs edge to edge and the navbar floats over it
+    ViewData["FullWidth"] = true;
 }
 
-<header class="page-header">
-    <h1 class="page-title">@Localizer["Offers_ManageHeading"]</h1>
+<header class="photo-hero photo-hero-compact">
+    <img class="photo-hero-img offers-hero-img" src="~/img/coach/offers-tt.jpg" alt="" />
+    <div class="container photo-hero-inner">
+        <div class="photo-hero-text">
+            <h1 class="photo-hero-title">@Localizer["Offers_ManageHeading"]</h1>
+        </div>
+    </div>
 </header>
 
+<!-- Form on the left (stays in view), the coach's offers as cards on the right -->
+<div class="container page-body offers-layout">
 <section class="panel offer-form-panel">
     <h2 class="section-title">@(isEditing ? Localizer["Offers_EditHeading"] : Localizer["Offers_CreateHeading"])</h2>
     <form method="post" asp-page-handler="@(isEditing ? "Update" : "Create")"
@@ -58,8 +68,8 @@
     </form>
 </section>
 
-<section class="offer-management-list">
-    <h2 class="section-title">@Localizer["Offers_YourOffers"]</h2>
+<section class="offer-management-list" aria-labelledby="your-offers-heading">
+    <h2 id="your-offers-heading" class="section-title">@Localizer["Offers_YourOffers"]</h2>
     @if (Model.Offers.Count == 0)
     {
         <div class="panel-muted text-center">
@@ -68,27 +78,30 @@
     }
     else
     {
-        @foreach (var offer in Model.Offers)
-        {
-            var durationLabel = OfferDurations.IsValid(offer.Duration)
-                ? Localizer[$"OfferDuration_{offer.Duration}"]
-                : offer.Duration;
+        <div class="offer-list offer-grid">
+            @foreach (var offer in Model.Offers)
+            {
+                var durationLabel = OfferDurations.IsValid(offer.Duration)
+                    ? Localizer[$"OfferDuration_{offer.Duration}"]
+                    : offer.Duration;
 
-            <article class="panel offer-management-item">
-                <div>
-                    <h3 class="offer-title">@Localizer[$"OfferCategory_{OfferCategories.NormalizeExisting(offer.Type)}"]</h3>
-                    <p class="offer-price">@offer.Price @Localizer["Offers_CurrencyPerDuration", durationLabel]</p>
-                    <p class="mb-0">@offer.Info</p>
-                </div>
-                <div class="offer-management-actions">
-                    <a class="btn btn-outline-secondary" asp-page="/ManageOffers" asp-route-editOfferId="@offer.Id">
-                        @Localizer["Offers_EditButton"]
-                    </a>
-                    <form method="post" asp-page-handler="Delete" asp-route-offerId="@offer.Id">
-                        <button type="submit" class="btn btn-outline-danger">@Localizer["Offers_DeleteButton"]</button>
-                    </form>
-                </div>
-            </article>
-        }
+                <article class="offer-card @(Model.EditingOfferId == offer.Id ? "offer-card-editing" : "")">
+                    <h3 class="offer-card-type">@Localizer[$"OfferCategory_{OfferCategories.NormalizeExisting(offer.Type)}"]</h3>
+                    <p class="offer-card-price">
+                        @offer.Price<span class="offer-card-unit">@Localizer["Offers_CurrencyPerDuration", durationLabel]</span>
+                    </p>
+                    <p class="offer-card-info">@offer.Info</p>
+                    <div class="offer-card-actions">
+                        <a class="btn btn-sm btn-outline-light" asp-page="/ManageOffers" asp-route-editOfferId="@offer.Id">
+                            @Localizer["Offers_EditButton"]
+                        </a>
+                        <form method="post" asp-page-handler="Delete" asp-route-offerId="@offer.Id">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">@Localizer["Offers_DeleteButton"]</button>
+                        </form>
+                    </div>
+                </article>
+            }
+        </div>
     }
 </section>
+</div>

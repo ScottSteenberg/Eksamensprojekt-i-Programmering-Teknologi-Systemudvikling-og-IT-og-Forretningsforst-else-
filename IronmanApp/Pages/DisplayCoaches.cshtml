@@ -2,6 +2,9 @@
 @model DisplayCoachesModel
 @{
     ViewData["Title"] = Localizer["DisplayCoaches_Title"].Value;
+
+    // Full width: the photo header runs edge to edge and the navbar floats over it
+    ViewData["FullWidth"] = true;
 }
 
 @if (Model.SelectedProfile is { } selectedProfile)
@@ -11,7 +14,25 @@
                  Profile = selectedProfile,
                  ShowProfileActions = false
              })" />
+}
+else
+{
+    <header class="photo-hero photo-hero-compact photo-hero-has-filter">
+        <img class="photo-hero-img coaches-hero-img" src="~/img/coach/coaches-group.jpg" alt="" />
+        <div class="container photo-hero-inner">
+            <div class="photo-hero-text">
+                <h1 class="photo-hero-title">@Localizer["DisplayCoaches_Heading"]</h1>
+                <p class="photo-hero-subtitle">@Localizer["DisplayCoaches_HeroSubtitle"]</p>
+            </div>
+        </div>
+    </header>
+}
 
+<!-- Dark band behind the filter, reviews and coach cards, continuing the photo header -->
+<div class="coaches-section">
+<div class="container coaches-body">
+@if (Model.SelectedProfile is { } shownProfile)
+{
     <section class="panel reviews-panel" aria-labelledby="reviews-heading">
         <h2 id="reviews-heading" class="section-title">@Localizer["Reviews_Heading"]</h2>
 
@@ -42,7 +63,7 @@
             @if (Model.ExistingReview is null)
             {
                 <form method="post" asp-page-handler="SubmitReview"
-                      asp-route-coachProfileId="@selectedProfile.Id"
+                      asp-route-coachProfileId="@shownProfile.Id"
                       asp-route-search="@Model.Search" asp-route-location="@Model.Location" asp-route-category="@Model.Category"
                       class="review-form">
                     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -92,7 +113,7 @@
                     <article class="review-item">
                         <div class="review-item-heading">
                             <h3>@review.ReviewTitle</h3>
-                            <span class="review-rating">@review.Rating / 5</span>
+                            <span class="review-rating" aria-label="@review.Rating / 5" title="@review.Rating / 5">@(new string('★', review.Rating))<span class="review-rating-empty">@(new string('★', 5 - review.Rating))</span></span>
                         </div>
                         <p class="review-author">
                             @review.Athlete.Name · @review.CreatedAt.ToLocalTime().ToString("d")
@@ -106,21 +127,10 @@
 
     <h2 class="section-title list-heading">@Localizer["DisplayCoaches_Heading"]</h2>
 }
-else
-{
-    <header class="split-hero split-hero-compact">
-        <div class="split-hero-text">
-            <h1 class="split-hero-title">@Localizer["DisplayCoaches_Heading"]</h1>
-            <p class="split-hero-subtitle">@Localizer["DisplayCoaches_HeroSubtitle"]</p>
-        </div>
-        <div class="split-hero-media">
-            <img class="split-hero-img coaches-hero-img" src="~/img/coach/coaches.jpg" alt="" />
-        </div>
-    </header>
-}
 
-<!-- Filter: the fields and their buttons share one region -->
-<form method="get" class="filter-bar" role="search">
+<!-- Filter: the fields and their buttons share one region.
+     Without a coach shown on top, it overlaps the bottom of the photo header -->
+<form method="get" class="filter-bar @(Model.SelectedProfile is null ? "filter-bar-floating" : "")" role="search">
     <div class="filter-field filter-field-search">
         <label asp-for="Search" class="visually-hidden">@Localizer["DisplayCoaches_SearchPlaceholder"]</label>
         <input asp-for="Search" class="form-control" placeholder="@Localizer["DisplayCoaches_SearchPlaceholder"]" />
@@ -242,12 +252,27 @@ else
                         </p>
                     }
 
-                    <a class="coach-link stretched-link" asp-page="/DisplayCoaches" asp-route-coachProfileId="@profile.Id"
-                       asp-route-search="@Model.Search" asp-route-location="@Model.Location" asp-route-category="@Model.Category">
-                        @Localizer["DisplayCoaches_ReadMore"] <span class="coach-arrow" aria-hidden="true">→</span>
-                    </a>
+                    <!-- Bottom row: the coach's lowest price, and the link that makes the whole card clickable -->
+                    <div class="coach-card-footer">
+                        @if (profile.Coach?.Offers.OrderBy(offer => offer.Price).FirstOrDefault() is { } cheapestOffer)
+                        {
+                            var durationLabel = OfferDurations.IsValid(cheapestOffer.Duration)
+                                ? Localizer[$"OfferDuration_{cheapestOffer.Duration}"]
+                                : cheapestOffer.Duration;
+
+                            <p class="coach-price">
+                                @cheapestOffer.Price <span class="coach-price-unit">@Localizer["Offers_CurrencyPerDuration", durationLabel]</span>
+                            </p>
+                        }
+                        <a class="coach-link stretched-link" asp-page="/DisplayCoaches" asp-route-coachProfileId="@profile.Id"
+                           asp-route-search="@Model.Search" asp-route-location="@Model.Location" asp-route-category="@Model.Category">
+                            @Localizer["DisplayCoaches_ReadMore"] <span class="coach-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </div>
                 </div>
             </article>
         }
     </div>
 }
+</div>
+</div>

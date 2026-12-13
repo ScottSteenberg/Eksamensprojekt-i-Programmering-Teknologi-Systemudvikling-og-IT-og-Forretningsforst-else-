@@ -2,20 +2,23 @@
 @model CoachProfileModel
 @{
     ViewData["Title"] = Localizer["Coach_Title"].Value;
+
+    // Full width: the photo header runs edge to edge and the navbar floats over it
+    ViewData["FullWidth"] = true;
 }
 
 @if (Model.Profile == null)
 {
-    <header class="split-hero">
-        <div class="split-hero-text">
-            <h1 class="split-hero-title">@Localizer["Coach_NotFoundTitle"]</h1>
-            <p class="split-hero-subtitle">@Localizer["Coach_NotFoundMessage"]</p>
-            <div class="form-actions">
-                <a class="btn btn-primary" asp-page="/CreateCoachProfile">@Localizer["Coach_CreateProfileButton"]</a>
+    <header class="photo-hero">
+        <img class="photo-hero-img no-profile-img" src="~/img/coach/profile-road.jpg" alt="" />
+        <div class="container photo-hero-inner">
+            <div class="photo-hero-text">
+                <h1 class="photo-hero-title">@Localizer["Coach_NotFoundTitle"]</h1>
+                <p class="photo-hero-subtitle">@Localizer["Coach_NotFoundMessage"]</p>
+                <div class="form-actions">
+                    <a class="btn btn-primary btn-lg" asp-page="/CreateCoachProfile">@Localizer["Coach_CreateProfileButton"]</a>
+                </div>
             </div>
-        </div>
-        <div class="split-hero-media">
-            <img class="split-hero-img no-profile-img" src="~/img/coach/coach-profile.jpg" alt="" />
         </div>
     </header>
 }

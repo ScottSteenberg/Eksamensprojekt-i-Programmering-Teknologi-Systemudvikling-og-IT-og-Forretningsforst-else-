@@ -1,50 +1,117 @@
 /* Scoped styles: only apply to Index.cshtml.
-   Colors come from the tokens in wwwroot/css/site.css. */
+   Colors come from the tokens in wwwroot/css/site.css.
+   The front page is full width (ViewData["FullWidth"]), so every section
+   runs edge to edge and the navbar floats over the hero. */
 
-/* ---------- Hero: text on dark forest, ride photo with a coach card on top ---------- */
-/* Builds on .split-hero in site.css; only the front page adds these */
-.home-split {
-    min-height: 520px;
-    margin-bottom: 64px;
+/* ---------- Hero: the ride video fills the screen, text on top ---------- */
+.home-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 92vh;
+    min-height: 92svh; /* phones: ignore the browser's address bar */
+    padding: 140px 0 72px; /* top padding leaves room for the floating navbar */
+    overflow: hidden;
+    color: #fff;
+    background: var(--navy);
 }
 
-.home-split-title {
-    font-size: 3.25rem;
+/* The video is a tag helper (~/ path), so it is reached with ::deep */
+.home-hero ::deep .home-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 72%; /* crop around the rider */
+}
+
+/* Darkens the video where the text sits (left and bottom),
+   and a little at the top so the navbar stays readable */
+.home-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(var(--navy-rgb), 0.6) 0%, rgba(var(--navy-rgb), 0) 22%),
+        linear-gradient(0deg, rgba(var(--navy-rgb), 0.75) 0%, rgba(var(--navy-rgb), 0) 45%),
+        linear-gradient(90deg, rgba(var(--navy-rgb), 0.8) 0%, rgba(var(--navy-rgb), 0.3) 55%, rgba(var(--navy-rgb), 0) 100%);
+    pointer-events: none;
+}
+
+/* Text on the left, coach card on the right, both resting on the bottom */
+.home-hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 48px;
+}
+
+.home-hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    max-width: 720px;
+}
+
+/* Short red accent line above the title, same as the other page headers */
+.home-hero-text::before {
+    content: "";
+    width: 56px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--brand);
+}
+
+/* Big title that grows with the screen */
+.home-hero-title {
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    color: #fff;
+}
+
+.home-hero-subtitle {
+    margin: 0;
+    max-width: 540px;
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.home-hero-text .form-actions {
+    margin-top: 8px;
 }
 
 /* "Become a coach": a quieter text link under the two main buttons.
    The link is a tag helper (asp-page), so it is reached with ::deep */
-.home-split ::deep .home-split-link {
+.home-hero ::deep .home-hero-link {
     font-weight: 600;
     color: rgba(255, 255, 255, 0.8);
     text-decoration: none;
 }
 
-.home-split ::deep .home-split-link:hover,
-.home-split ::deep .home-split-link:focus-visible {
+.home-hero ::deep .home-hero-link:hover,
+.home-hero ::deep .home-hero-link:focus-visible {
     color: #fff;
     text-decoration: underline;
 }
 
-/* Images use ~/ paths (a tag helper), so they are reached with ::deep */
-/* Crop the forest road photo around the rider (the fade comes from site.css) */
-.split-hero-media ::deep .home-split-img {
-    object-position: 50% 72%;
-}
-
-/* Small portrait card of a coach, resting on the swim photo */
+/* Small portrait card of a coach in the bottom right corner of the hero */
 .home-coach-card {
-    position: absolute;
-    right: 24px;
-    bottom: 24px;
-    z-index: 1;
-    width: 168px;
+    position: relative;
+    flex: 0 0 auto;
+    width: 184px;
     margin: 0;
     border: 4px solid #fff;
     border-radius: 16px;
     overflow: hidden;
     background: var(--navy);
-    box-shadow: 0 12px 32px rgba(var(--navy-rgb), 0.45);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     transform: rotate(2deg);
 }
 
@@ -70,36 +137,36 @@
 }
 
 /* ---------- Swim / Bike / Run ---------- */
-/* Sits on a dark band that runs the full width of the window.
-   Deep forest like the hero, with a soft sky-blue glow (bike and run skies)
-   and a warm sunset glow (swim start), so the band picks up the photo colors */
+/* The three photos run edge to edge with no gaps, right under the video.
+   The section title floats over the top of the photos on a dark fade. */
 .home-disciplines {
     position: relative;
-    padding: 48px 0 56px;
-    margin-bottom: 48px;
+    color: #fff;
+    background: var(--navy);
 }
 
-.home-disciplines::before {
-    content: "";
+.home-disciplines-heading {
     position: absolute;
-    inset: 0 calc(50% - 50vw);
-    z-index: -1;
-    background:
-        radial-gradient(circle at 85% 0%, rgba(56, 132, 196, 0.35), transparent 55%),
-        radial-gradient(circle at 10% 100%, rgba(214, 120, 60, 0.25), transparent 50%),
-        var(--navy);
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: 56px 0 140px;
+    background: linear-gradient(180deg, rgba(var(--navy-rgb), 0.85) 0%, rgba(var(--navy-rgb), 0) 100%);
+    pointer-events: none; /* clicks go through to the photo links underneath */
 }
 
 .home-section-title {
-    margin: 0 0 32px;
-    font-size: 1.75rem;
+    margin: 0;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
     font-weight: 800;
     letter-spacing: -0.02em;
-    text-align: center;
+    text-align: center; /* centered over the three photos */
     color: #fff;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
 }
 
-/* Red accent line under the section title, same as the page headers */
+/* Red accent line under the section title, centered with it */
 .home-section-title::after {
     content: "";
     display: block;
@@ -110,33 +177,36 @@
     background: var(--brand);
 }
 
-.discipline {
-    position: relative;
-    margin: 0;
-    aspect-ratio: 4 / 5;
-    border-radius: 16px;
-    overflow: hidden;
-    background: var(--navy);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+.discipline-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
 }
 
-.discipline-link {
+/* The links are tag helpers (asp-page), so they are reached with ::deep */
+.discipline-strip ::deep .discipline-link {
     display: block;
     color: inherit;
     text-decoration: none;
 }
 
-.discipline-link:focus-visible {
-    outline: 3px solid var(--brand);
-    outline-offset: 4px;
-    border-radius: 16px;
+.discipline-strip ::deep .discipline-link:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -6px;
+}
+
+.discipline {
+    position: relative;
+    height: clamp(380px, 72vh, 760px);
+    margin: 0;
+    overflow: hidden;
+    background: var(--navy);
 }
 
 .discipline ::deep .discipline-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s ease;
+    transition: transform 0.6s ease;
 }
 
 /* Crop each race photo around the athlete */
@@ -153,36 +223,48 @@
 }
 
 .discipline:hover ::deep .discipline-img {
-    transform: scale(1.04);
+    transform: scale(1.05);
 }
 
-/* Label on a dark fade at the bottom of each photo */
+/* Big label on a dark fade at the bottom of each photo */
 .discipline-label {
     position: absolute;
     inset: auto 0 0 0;
-    padding: 48px 24px 24px;
-    font-size: 1.5rem;
+    padding: 96px 32px 32px;
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
     font-weight: 800;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     color: #fff;
-    background: linear-gradient(0deg, rgba(var(--navy-rgb), 0.75) 0%, rgba(var(--navy-rgb), 0) 100%);
+    background: linear-gradient(0deg, rgba(var(--navy-rgb), 0.8) 0%, rgba(var(--navy-rgb), 0) 100%);
 }
 
 .discipline-label::before {
     content: "";
     display: block;
-    width: 32px;
+    width: 40px;
     height: 4px;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
     border-radius: 2px;
     background: var(--brand);
 }
 
 /* ---------- Coach call to action ---------- */
-/* Same block as the hero (split-hero in site.css), photo on the left this time */
+/* Same block as the other page headers (split-hero in site.css),
+   but flush: edge to edge, no rounded corners or shadow */
 .home-coach-cta {
-    min-height: 360px;
-    margin-bottom: 64px;
+    min-height: 560px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.home-coach-cta .split-hero-text {
+    padding: 72px 64px;
+}
+
+.home-coach-cta-title {
+    font-size: clamp(2rem, 4vw, 3.25rem);
 }
 
 /* Group ride photo, cropped around the riders' faces */
@@ -191,28 +273,37 @@
 }
 
 @media (max-width: 767.98px) {
-    .home-split {
-        margin-bottom: 48px;
+    .home-hero {
+        padding: 112px 0 48px;
     }
 
-    .home-split-title {
-        font-size: 2.25rem;
+    .home-hero-subtitle {
+        font-size: 1.125rem;
     }
 
-    /* Photo sits on top here, so fade it into the text below instead */
-    .home-split .split-hero-media {
-        min-height: 300px;
-    }
-
+    /* The card would crowd the text on a phone */
     .home-coach-card {
-        right: 16px;
-        bottom: 16px;
-        width: 112px;
-        border-width: 3px;
+        display: none;
+    }
+
+    .home-disciplines-heading {
+        padding: 32px 0 96px;
+    }
+
+    .discipline-strip {
+        grid-template-columns: 1fr;
     }
 
     .discipline {
-        aspect-ratio: 16 / 10;
+        height: 280px;
+    }
+
+    .home-coach-cta {
+        min-height: 0;
+    }
+
+    .home-coach-cta .split-hero-text {
+        padding: 40px 24px 56px;
     }
 }
 

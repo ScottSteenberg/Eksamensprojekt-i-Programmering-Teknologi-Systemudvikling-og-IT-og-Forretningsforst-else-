@@ -13,7 +13,12 @@
     <link rel="stylesheet" href="~/IronmanApp.styles.css" asp-append-version="true" />
 </head>
 
-<body>
+@{
+    // A page can set ViewData["FullWidth"] = true to run edge to edge (no centered container).
+    // The navbar then floats over the page's first section (used by the front page hero).
+    bool isFullWidth = ViewData["FullWidth"] is true;
+}
+<body class="@(isFullWidth ? "page-full-width" : null)">
     @{
         // Highlights the current page in the menu (server-side, no JavaScript)
         var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
@@ -27,7 +32,7 @@
         var isAthlete = !isCoach && !string.IsNullOrEmpty(signedInUserId) && IronmanDb.Athletes.Any(athlete => athlete.AspNetUserId == signedInUserId);
     }
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light site-nav mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light site-nav @(isFullWidth ? "site-nav-overlay" : "mb-3")">
             <div class="container">
                 <a class="navbar-brand" asp-area="" asp-page="/Index">Tri<span class="brand-accent">Match</span></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
@@ -126,11 +131,20 @@
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+    @if (isFullWidth)
+    {
+        <main role="main">
             @RenderBody()
         </main>
-    </div>
+    }
+    else
+    {
+        <div class="container">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+    }
 
     <footer class="footer site-footer">
         <div class="container">
