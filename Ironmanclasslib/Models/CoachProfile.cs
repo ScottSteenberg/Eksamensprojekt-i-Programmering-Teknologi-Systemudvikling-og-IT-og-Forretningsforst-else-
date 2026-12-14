@@ -11,8 +11,6 @@ public partial class CoachProfile
 
     public int CoachId { get; set; }
 
-    public int OfferId { get; set; }
-
     public string? Image { get; set; }
 
     public string? Logo { get; set; }
@@ -21,7 +19,7 @@ public partial class CoachProfile
 
     public string? ContactInfo { get; set; }
 
-    public string? Testimonials { get; set; }
+    public string? Website { get; set; }
 
     public virtual Coach Coach { get; set; } = null!;
 }

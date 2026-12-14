@@ -9,9 +9,15 @@ public partial class Offer
 {
     public int Id { get; set; }
 
+    public int CoachId { get; set; }
+
     public string Type { get; set; } = null!;
 
     public int Price { get; set; }
 
+    public string Duration { get; set; } = null!;
+
     public string Info { get; set; } = null!;
+
+    public virtual Coach Coach { get; set; } = null!;
 }

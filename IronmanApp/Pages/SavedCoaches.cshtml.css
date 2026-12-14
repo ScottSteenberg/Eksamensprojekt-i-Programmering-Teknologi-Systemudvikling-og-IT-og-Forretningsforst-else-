@@ -1,0 +1,8 @@
+/* Scoped styles: only apply to SavedCoaches.cshtml.
+   Header and coach cards come from wwwroot/css/site.css. */
+
+/* Same photo and crop as "Find a coach": the two coach lists belong together.
+   The image uses ~/ (a tag helper), so it is reached with ::deep */
+.split-hero-media ::deep .saved-hero-img {
+    object-position: 50% 25%;
+}

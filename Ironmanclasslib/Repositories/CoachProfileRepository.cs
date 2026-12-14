@@ -1,4 +1,5 @@
 ﻿using Ironmanclasslib.Models;
+using Ironmanclasslib.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Ironmanclasslib.Repositories;
@@ -9,12 +10,22 @@ public class CoachProfileRepository(IronmanDBContext context) : ICoachProfileRep
     {
         return context.CoachProfiles
             .Include(profile => profile.Coach)
+            .ThenInclude(coach => coach.Offers)
             .FirstOrDefault(profile => profile.Id == coachProfileId);
+    }
+
+    public CoachProfile? GetByAspNetUserId(string aspNetUserId)
+    {
+        return context.CoachProfiles
+            .Include(profile => profile.Coach)
+            .ThenInclude(coach => coach.Offers)
+            .FirstOrDefault(profile => profile.Coach.AspNetUserId == aspNetUserId);
     }
 
     public List<CoachProfile> GetAll()
     {
         return context.CoachProfiles.Include(profile => profile.Coach)
+            .ThenInclude(coach => coach.Offers)
             .ToList();
     }
 

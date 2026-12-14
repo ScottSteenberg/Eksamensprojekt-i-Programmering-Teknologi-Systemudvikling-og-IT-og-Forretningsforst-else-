@@ -1,0 +1,64 @@
+﻿@page
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using Microsoft.Extensions.Localization
+@* Only the view is replaced, so the login looks like the rest of the app.
+   The page model (the login logic) still comes from ASP.NET Core Identity UI. *@
+@model Microsoft.AspNetCore.Identity.UI.V5.Pages.Account.Internal.LoginModel
+@inject IStringLocalizer<IronmanApp.SharedResource> Localizer
+@{
+    ViewData["Title"] = Localizer["Login_Login"].Value;
+
+    // Full width: the photo header runs edge to edge and the navbar floats over it
+    ViewData["FullWidth"] = true;
+}
+
+<!-- Full-width photo header, the form overlaps its bottom edge on a dark band -->
+<header class="photo-hero photo-hero-compact photo-hero-overlap">
+    <img class="photo-hero-img account-hero-img" src="~/img/coach/offers-tt.jpg" alt="" />
+    <div class="container photo-hero-inner">
+        <div class="photo-hero-text">
+            <h1 class="photo-hero-title">@ViewData["Title"]</h1>
+            <p class="photo-hero-subtitle">@Localizer["Account_LoginSubtitle"]</p>
+        </div>
+    </div>
+</header>
+
+<div class="dark-band">
+<div class="container page-body page-body-overlap">
+<div class="panel form-panel form-panel-full form-panel-floating">
+    <form id="account" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+        <div class="form-group form-field">
+            <label asp-for="Input.Email" class="control-label">Email</label>
+            <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group form-field">
+            <label asp-for="Input.Password" class="control-label">Password</label>
+            <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+
+        <div class="form-check">
+            <input class="form-check-input" asp-for="Input.RememberMe" />
+            <label class="form-check-label" asp-for="Input.RememberMe">@Html.DisplayNameFor(m => m.Input.RememberMe)</label>
+        </div>
+
+        <div class="form-actions">
+            <button id="login-submit" type="submit" class="btn btn-lg btn-primary">@Localizer["Login_Login"]</button>
+        </div>
+
+        <div class="form-links">
+            <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">@Localizer["Account_NoAccount"]</a>
+            <a id="forgot-password" asp-page="./ForgotPassword">@Localizer["Account_ForgotPassword"]</a>
+        </div>
+    </form>
+</div>
+</div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

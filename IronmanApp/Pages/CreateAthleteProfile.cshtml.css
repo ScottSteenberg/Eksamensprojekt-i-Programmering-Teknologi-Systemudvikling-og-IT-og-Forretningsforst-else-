@@ -1,0 +1,8 @@
+/* Scoped styles: only apply to CreateAthleteProfile.cshtml.
+   The hero, form sections and form basics come from wwwroot/css/site.css. */
+
+/* Time trial photo, cropped around the rider.
+   The image uses ~/ (a tag helper), so it is reached with ::deep */
+.split-hero-media ::deep .athlete-hero-img {
+    object-position: 55% 55%;
+}

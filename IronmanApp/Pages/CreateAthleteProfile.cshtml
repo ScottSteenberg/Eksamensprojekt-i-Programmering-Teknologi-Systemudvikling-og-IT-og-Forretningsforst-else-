@@ -1,0 +1,51 @@
+﻿@page
+@model CreateAthleteProfileModel
+@{
+    ViewData["Title"] = Localizer["CreateAthleteProfile_Title"].Value;
+}
+
+<header class="split-hero split-hero-reverse">
+    <div class="split-hero-text">
+        <h1 class="split-hero-title">@ViewData["Title"]</h1>
+        <p class="split-hero-subtitle">@Localizer["CreateAthleteProfile_HeroSubtitle"]</p>
+    </div>
+    <div class="split-hero-media">
+        <img class="split-hero-img athlete-hero-img" src="~/img/athlete/athlete-profile.jpg" alt="" />
+    </div>
+</header>
+
+@* @if (Model.IsAlreadyCoach)
+{
+    <div class="panel-muted text-center">
+        <p class="mb-0">@Localizer["CreateAthleteProfile_AlreadyCoach"]</p>
+    </div>
+} *@
+
+<div class="panel form-panel form-panel-full">
+    <div class="form-split form-split-short">
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <fieldset class="form-section">
+                <legend class="section-title">@Localizer["CreateAthleteProfile_SectionAbout"]</legend>
+
+                <div class="form-group form-field">
+                    <label asp-for="Athlete.Name" class="control-label">@Localizer["CreateAthleteProfile_Name"]</label>
+                    <input asp-for="Athlete.Name" class="form-control" />
+                    <span asp-validation-for="Athlete.Name" class="text-danger"></span>
+                </div>
+            </fieldset>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">@Localizer["CreateAthleteProfile_SubmitButton"]</button>
+            </div>
+        </form>
+        <figure class="form-split-media">
+            <img class="form-split-img" src="~/img/athlete/athlete-run.jpg" alt="" />
+        </figure>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

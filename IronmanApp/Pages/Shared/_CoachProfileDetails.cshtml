@@ -1,0 +1,137 @@
+@model CoachProfileDetailsViewModel
+@{
+    var profile = Model.Profile;
+    var hasOffers = profile.Coach.Offers.Count > 0;
+
+    // The categories the coach offers, shown as chips under the name
+    var offerTypes = profile.Coach.Offers
+        .OrderBy(offer => offer.Id)
+        .Select(offer => OfferCategories.NormalizeExisting(offer.Type))
+        .Distinct(StringComparer.Ordinal)
+        .ToList();
+
+    var hasChips = !string.IsNullOrEmpty(profile.Coach.LocationArea) || profile.Coach.Age != null || offerTypes.Count > 0;
+}
+
+<!-- Full-width photo header: name and chips on the left, the coach's own photo on the right -->
+<header class="photo-hero">
+    <img class="photo-hero-img profile-hero-img" src="~/img/coach/profile-road.jpg" alt="" />
+
+    <div class="container photo-hero-inner">
+        <div class="photo-hero-text">
+            <h1 class="photo-hero-title">@profile.Coach.Name</h1>
+
+            @if (hasChips)
+            {
+            <ul class="photo-hero-chips">
+                @if (!string.IsNullOrEmpty(profile.Coach.LocationArea))
+                {
+                    <li class="chip">
+                        <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                            <path fill="currentColor"
+                                  d="M8 0a5.5 5.5 0 0 0-5.5 5.5C2.5 9.6 8 16 8 16s5.5-6.4 5.5-10.5A5.5 5.5 0 0 0 8 0Zm0 8a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                        </svg>
+                        <span>@profile.Coach.LocationArea</span>
+                    </li>
+                }
+
+                @if (profile.Coach.Age != null)
+                {
+                    <li class="chip">@Localizer["Coach_Age"]: @profile.Coach.Age @Localizer["Coach_Years"]</li>
+                }
+
+                @foreach (var offerType in offerTypes)
+                {
+                    <li class="chip">@Localizer[$"OfferCategory_{offerType}"]</li>
+                }
+            </ul>
+            }
+        </div>
+
+        @if (!string.IsNullOrEmpty(profile.Image))
+        {
+            <figure class="photo-hero-portrait">
+                <img src="@profile.Image" alt="@Localizer["Coach_ImageAlt", profile.Coach.Name ?? string.Empty]" />
+            </figure>
+        }
+    </div>
+</header>
+
+<div class="container page-body">
+    <div class="profile-layout @(hasOffers ? "" : "profile-layout-single")">
+        <div class="profile-main">
+            @if (!string.IsNullOrEmpty(profile.Logo))
+            {
+                <img src="@profile.Logo" alt="@Localizer["Coach_LogoAlt"]" class="profile-logo" />
+            }
+
+            @if (!string.IsNullOrEmpty(profile.InfoText))
+            {
+                <section class="profile-section">
+                    <h2 class="section-title">@Localizer["Coach_About"]</h2>
+                    <p class="profile-about">@profile.InfoText</p>
+                </section>
+            }
+
+            @if (!string.IsNullOrEmpty(profile.ContactInfo))
+            {
+                <section class="profile-section">
+                    <h2 class="section-title">@Localizer["Coach_Contact"]</h2>
+                    <p>@profile.ContactInfo</p>
+                </section>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(profile.Website) && WebsiteUrlValidator.IsValid(profile.Website))
+            {
+                <section class="profile-section">
+                    <h2 class="section-title">@Localizer["Coach_Website"]</h2>
+                    <a class="profile-website" href="@profile.Website" target="_blank" rel="noopener noreferrer">
+                        @profile.Website <span aria-hidden="true">&#8599;</span>
+                    </a>
+                </section>
+            }
+
+            @if (Model.ShowProfileActions)
+            {
+                <div class="form-actions profile-actions">
+                    @if (Model.CanEditProfile)
+                    {
+                        <a class="btn btn-primary" asp-page="/UpdateCoachProfile"
+                           asp-route-coachProfileId="@profile.Id">
+                            @Localizer["Coach_EditProfileButton"]
+                        </a>
+                    }
+
+                    <form method="post" asp-page-handler="Delete"
+                          onsubmit="return confirm('@Localizer["Coach_DeleteConfirm"]');">
+                        <button type="submit" class="btn btn-outline-danger">@Localizer["Coach_DeleteButton"]</button>
+                    </form>
+                </div>
+            }
+        </div>
+
+        @if (hasOffers)
+        {
+            <!-- Offers stay in view next to the text while scrolling -->
+            <aside class="profile-aside" aria-labelledby="offers-heading">
+                <h2 id="offers-heading" class="section-title">@Localizer["Offers_Heading"]</h2>
+                <div class="offer-list">
+                    @foreach (var offer in profile.Coach.Offers.OrderBy(offer => offer.Id))
+                    {
+                        var durationLabel = OfferDurations.IsValid(offer.Duration)
+                            ? Localizer[$"OfferDuration_{offer.Duration}"]
+                            : offer.Duration;
+
+                        <article class="offer-card">
+                            <h3 class="offer-card-type">@Localizer[$"OfferCategory_{OfferCategories.NormalizeExisting(offer.Type)}"]</h3>
+                            <p class="offer-card-price">
+                                @offer.Price<span class="offer-card-unit">@Localizer["Offers_CurrencyPerDuration", durationLabel]</span>
+                            </p>
+                            <p class="offer-card-info">@offer.Info</p>
+                        </article>
+                    }
+                </div>
+            </aside>
+        }
+    </div>
+</div>

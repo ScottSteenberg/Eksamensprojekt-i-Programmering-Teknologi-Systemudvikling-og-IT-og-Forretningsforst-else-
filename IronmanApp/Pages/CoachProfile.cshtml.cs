@@ -1,34 +1,46 @@
 using System.Security.Claims;
 using Ironmanclasslib.Models;
-using Ironmanclasslib.Repositories;
+using Ironmanclasslib.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace IronmanApp.Pages;
 
-public class CoachProfileModel(CoachProfileRepository repository) : PageModel
+[Authorize]
+public class CoachProfileModel(ICoachProfileRepository coachProfileRepository) : PageModel
 {
     public CoachProfile? Profile { get; set; }
     public bool CanEditProfile { get; private set; }
 
     public void OnGet(int? coachProfileId)
     {
-        if (coachProfileId is int id && id > 0)
+        if (coachProfileId is int id)
         {
-            Profile = repository.GetByCoachProfileId(id);
-            CanEditProfile = Profile is not null &&
-                Profile.Coach.AspNetUserId == User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (id > 0)
+            {
+                Profile = coachProfileRepository.GetByCoachProfileId(id);
+            }
         }
+        else if (User.FindFirstValue(ClaimTypes.NameIdentifier) is string userId)
+        {
+            Profile = coachProfileRepository.GetByAspNetUserId(userId);
+        }
+
+        CanEditProfile = Profile is not null &&
+            Profile.Coach.AspNetUserId == User.FindFirstValue(ClaimTypes.NameIdentifier);
     }
 
-    public IActionResult OnPostDelete(int coachProfileId)
+    public IActionResult OnPostDelete()
     {
-        if (coachProfileId <= 0)
+        string? aspNetUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        CoachProfile? ownProfile = coachProfileRepository.GetByAspNetUserId(aspNetUserId!);
+        if (ownProfile is null)
         {
-            return BadRequest();
+            return NotFound();
         }
 
-        repository.Delete(coachProfileId);
+        coachProfileRepository.Delete(ownProfile.Id);
         return RedirectToPage("/Index");
     }
 }

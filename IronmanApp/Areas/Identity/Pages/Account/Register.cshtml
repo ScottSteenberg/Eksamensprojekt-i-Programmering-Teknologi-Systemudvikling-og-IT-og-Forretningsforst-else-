@@ -1,0 +1,77 @@
+﻿@page
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using Microsoft.Extensions.Localization
+@model IronmanApp.Areas.Identity.Pages.Account.RegisterModel
+@inject IStringLocalizer<IronmanApp.SharedResource> Localizer
+@{
+    ViewData["Title"] = Localizer["Login_Register"].Value;
+
+    // Full width: the photo header runs edge to edge and the navbar floats over it
+    ViewData["FullWidth"] = true;
+}
+
+<!-- Full-width photo header, the form overlaps its bottom edge on a dark band -->
+<header class="photo-hero photo-hero-compact photo-hero-overlap">
+    <img class="photo-hero-img account-hero-img" src="~/img/coach/offers-tt.jpg" alt="" />
+    <div class="container photo-hero-inner">
+        <div class="photo-hero-text">
+            <h1 class="photo-hero-title">@ViewData["Title"]</h1>
+            <p class="photo-hero-subtitle">@Localizer["Account_RegisterSubtitle"]</p>
+        </div>
+    </div>
+</header>
+
+<div class="dark-band">
+<div class="container page-body page-body-overlap">
+<div class="panel form-panel form-panel-full form-panel-floating">
+    <form id="registerForm" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+        <div class="form-group form-field">
+            <label asp-for="Input.Email" class="control-label">Email</label>
+            <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-sm-6">
+                <div class="form-group form-field">
+                    <label asp-for="Input.Password" class="control-label">Password</label>
+                    <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" />
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group form-field">
+                    <label asp-for="Input.ConfirmPassword" class="control-label">Confirm Password</label>
+                    <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" />
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group form-field">
+            <label asp-for="Input.AccountType" class="control-label">@Localizer["Register_ProfileType"]</label>
+            <select asp-for="Input.AccountType" class="form-select" required>
+                <option value="">@Localizer["Register_SelectProfile"]</option>
+                <option value="@IronmanApp.Areas.Identity.Pages.Account.RegisterModel.ProfileType.Athlete">@Localizer["Register_AthleteProfile"]</option>
+                <option value="@IronmanApp.Areas.Identity.Pages.Account.RegisterModel.ProfileType.Coach">@Localizer["Register_CoachProfile"]</option>
+            </select>
+            <span asp-validation-for="Input.AccountType" class="text-danger"></span>
+        </div>
+
+        <div class="form-actions">
+            <button id="registerSubmit" type="submit" class="btn btn-lg btn-primary">@Localizer["Login_Register"]</button>
+        </div>
+
+        <div class="form-links">
+            <a asp-page="./Login">@Localizer["Account_HaveAccount"]</a>
+        </div>
+    </form>
+</div>
+</div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

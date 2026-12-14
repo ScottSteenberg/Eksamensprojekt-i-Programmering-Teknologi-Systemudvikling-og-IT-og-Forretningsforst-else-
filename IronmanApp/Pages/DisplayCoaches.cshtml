@@ -2,19 +2,167 @@
 @model DisplayCoachesModel
 @{
     ViewData["Title"] = Localizer["DisplayCoaches_Title"].Value;
+
+    // Full width: the photo header runs edge to edge and the navbar floats over it
+    ViewData["FullWidth"] = true;
 }
 
-<header class="page-header">
-    <h1 class="page-title">@Localizer["DisplayCoaches_Heading"]</h1>
-    @if (Model.Profiles.Count > 0)
-    {
-        <p class="page-subtitle">
-            @(Model.Profiles.Count == 1
-                ? Localizer["DisplayCoaches_CountOne", Model.Profiles.Count]
-                : Localizer["DisplayCoaches_CountMany", Model.Profiles.Count])
-        </p>
-    }
-</header>
+@if (Model.SelectedProfile is { } selectedProfile)
+{
+    <partial name="_CoachProfileDetails" model="@(new CoachProfileDetailsViewModel
+             {
+                 Profile = selectedProfile,
+                 ShowProfileActions = false
+             })" />
+}
+else
+{
+    <header class="photo-hero photo-hero-compact photo-hero-has-filter">
+        <img class="photo-hero-img coaches-hero-img" src="~/img/coach/coaches-group.jpg" alt="" />
+        <div class="container photo-hero-inner">
+            <div class="photo-hero-text">
+                <h1 class="photo-hero-title">@Localizer["DisplayCoaches_Heading"]</h1>
+                <p class="photo-hero-subtitle">@Localizer["DisplayCoaches_HeroSubtitle"]</p>
+            </div>
+        </div>
+    </header>
+}
+
+<!-- Dark band behind the filter, reviews and coach cards, continuing the photo header -->
+<div class="coaches-section">
+<div class="container coaches-body">
+@if (Model.SelectedProfile is { } shownProfile)
+{
+    <section class="panel reviews-panel" aria-labelledby="reviews-heading">
+        <h2 id="reviews-heading" class="section-title">@Localizer["Reviews_Heading"]</h2>
+
+        @if (Model.ReviewSubmitted)
+        {
+            <div class="alert alert-success" role="status">@Localizer["Reviews_Submitted"]</div>
+        }
+
+        @if (Model.ReviewErrorKey is not null)
+        {
+            <div class="alert alert-danger" role="alert">@Localizer[Model.ReviewErrorKey]</div>
+        }
+
+        @if (Model.AverageRating is double averageRating)
+        {
+            <p class="review-average">
+                @Localizer["Reviews_AverageRating"]: @averageRating.ToString("0.0") / 5
+                (@Model.Reviews.Count)
+            </p>
+        }
+        else
+        {
+            <p class="text-body-secondary">@Localizer["Reviews_Empty"]</p>
+        }
+
+        @if (Model.CanSubmitReview)
+        {
+            @if (Model.ExistingReview is null)
+            {
+                <form method="post" asp-page-handler="SubmitReview"
+                      asp-route-coachProfileId="@shownProfile.Id"
+                      asp-route-search="@Model.Search" asp-route-location="@Model.Location"
+                      asp-route-category="@Model.Category" asp-route-price-sort="@Model.PriceSort"
+                      class="review-form">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="mb-3">
+                        <label asp-for="ReviewInput.Rating" class="form-label">@Localizer["Reviews_Rating"]</label>
+                        <select asp-for="ReviewInput.Rating" class="form-select">
+                            <option value="0">@Localizer["Reviews_SelectRating"]</option>
+                            @for (var rating = 1; rating <= 5; rating++)
+                            {
+                                <option value="@rating">@rating / 5</option>
+                            }
+                        </select>
+                        <span asp-validation-for="ReviewInput.Rating" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ReviewInput.Title" class="form-label">@Localizer["Reviews_Title"]</label>
+                        <input asp-for="ReviewInput.Title" class="form-control" maxlength="50" />
+                        <span asp-validation-for="ReviewInput.Title" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ReviewInput.Text" class="form-label">@Localizer["Reviews_Text"]</label>
+                        <textarea asp-for="ReviewInput.Text" class="form-control" rows="4"></textarea>
+                        <span asp-validation-for="ReviewInput.Text" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">@Localizer["Reviews_SubmitButton"]</button>
+                </form>
+            }
+            else
+            {
+                <p class="text-body-secondary">@Localizer["Reviews_AlreadySubmitted"]</p>
+            }
+        }
+        else if (Model.IsAthlete)
+        {
+            <p class="text-body-secondary">
+                @Localizer["Reviews_NameRequired1"]
+                <a asp-page="/CreateAthleteProfile">@Localizer["Layout_AthleteProfile"]</a>
+                @Localizer["Reviews_NameRequired2"]
+            </p>
+        }
+
+        @if (Model.Reviews.Count > 0)
+        {
+            <div class="review-list">
+                @foreach (var review in Model.Reviews)
+                {
+                    <article class="review-item">
+                        <div class="review-item-heading">
+                            <h3>@review.ReviewTitle</h3>
+                            <span class="review-rating" aria-label="@review.Rating / 5" title="@review.Rating / 5">@(new string('★', review.Rating))<span class="review-rating-empty">@(new string('★', 5 - review.Rating))</span></span>
+                        </div>
+                        <p class="review-author">
+                            @review.Athlete.Name · @review.CreatedAt.ToLocalTime().ToString("d")
+                        </p>
+                        <p class="mb-0">@review.ReviewText</p>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+
+    <h2 class="section-title list-heading">@Localizer["DisplayCoaches_Heading"]</h2>
+}
+
+<!-- Filter: the fields and their buttons share one region.
+     Without a coach shown on top, it overlaps the bottom of the photo header -->
+<form method="get" class="filter-bar @(Model.SelectedProfile is null ? "filter-bar-floating" : "")" role="search">
+    <div class="filter-field filter-field-search">
+        <label asp-for="Search" class="visually-hidden">@Localizer["DisplayCoaches_SearchPlaceholder"]</label>
+        <input asp-for="Search" class="form-control" placeholder="@Localizer["DisplayCoaches_SearchPlaceholder"]" />
+    </div>
+    <div class="filter-field">
+        <label asp-for="Location" class="visually-hidden">@Localizer["DisplayCoaches_LocationPlaceholder"]</label>
+        <input asp-for="Location" class="form-control" placeholder="@Localizer["DisplayCoaches_LocationPlaceholder"]" />
+    </div>
+    <div class="filter-field">
+        <label asp-for="Category" class="visually-hidden">@Localizer["DisplayCoaches_CategoryPlaceholder"]</label>
+        <select asp-for="Category" class="form-select">
+            <option value="">@Localizer["DisplayCoaches_AllCategories"]</option>
+            @foreach (var category in OfferCategories.All)
+            {
+                <option value="@category">@Localizer[$"OfferCategory_{category}"]</option>
+            }
+        </select>
+    </div>
+    <div class="filter-field">
+        <label asp-for="PriceSort" class="visually-hidden">@Localizer["DisplayCoaches_SortByPrice"]</label>
+        <select asp-for="PriceSort" class="form-select">
+            <option value="">@Localizer["DisplayCoaches_DefaultSort"]</option>
+            <option value="@CoachProfileSortOptions.PriceAscending">@Localizer["DisplayCoaches_PriceLowToHigh"]</option>
+            <option value="@CoachProfileSortOptions.PriceDescending">@Localizer["DisplayCoaches_PriceHighToLow"]</option>
+        </select>
+    </div>
+    <div class="filter-actions">
+        <button type="submit" class="btn btn-primary">@Localizer["DisplayCoaches_Filter"]</button>
+        <a asp-page="/DisplayCoaches" class="btn btn-outline-secondary">@Localizer["DisplayCoaches_Reset"]</a>
+    </div>
+</form>
 
 @if (Model.Profiles.Count == 0)
 {
@@ -24,53 +172,117 @@
 }
 else
 {
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+    <p class="result-count">
+        @if (Model.Profiles.Count == 1)
+        {
+            @Localizer["DisplayCoaches_CountOne", Model.Profiles.Count]
+        }
+        else
+        {
+            @Localizer["DisplayCoaches_CountMany", Model.Profiles.Count]
+        }
+    </p>
+
+    <div class="coach-grid">
         @foreach (var profile in Model.Profiles)
         {
             var name = profile.Coach?.Name ?? "";
             var initial = string.IsNullOrWhiteSpace(name) ? "?" : name.Trim()[..1].ToUpper();
 
-            <div class="col">
-                <article class="card coach-card h-100">
-                    <div class="coach-media">
-                        @if (!string.IsNullOrEmpty(profile.Image))
-                        {
-                            <img src="@profile.Image" class="coach-img" alt="@name" />
-                        }
-                        else
-                        {
-                            <span class="coach-initial" aria-hidden="true">@initial</span>
-                        }
-                    </div>
+            <article class="coach-card">
+                <div class="coach-media">
+                    @if (!string.IsNullOrEmpty(profile.Image))
+                    {
+                        <img src="@profile.Image" class="coach-img" alt="@name" />
+                    }
+                    else
+                    {
+                        <span class="coach-initial" aria-hidden="true">@initial</span>
+                    }
 
-                    <div class="card-body coach-body">
-                        <h2 class="coach-name">@name</h2>
+                    @if (Model.IsAthlete && profile.Coach is { } coach)
+                    {
+                        var isSaved = Model.SavedCoachIds.Contains(coach.Id);
+                        <form method="post" asp-page-handler="@(isSaved ? "RemoveSavedCoach" : "SaveCoach")"
+                              asp-route-coachId="@coach.Id" asp-route-search="@Model.Search" asp-route-location="@Model.Location"
+                              asp-route-category="@Model.Category" asp-route-price-sort="@Model.PriceSort"
+                              class="coach-save-form">
+                            <button type="submit" class="coach-save-button"
+                                    aria-label="@Localizer[isSaved ? "DisplayCoaches_RemoveSavedCoach" : "DisplayCoaches_SaveCoach"]"
+                                    title="@Localizer[isSaved ? "DisplayCoaches_RemoveSavedCoach" : "DisplayCoaches_SaveCoach"]">
+                                <svg class="coach-save-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                     focusable="false">
+                                    <path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4V4.75Z"
+                                          fill="@(isSaved ? "currentColor" : "none")" />
+                                </svg>
+                            </button>
+                        </form>
+                    }
+                </div>
 
-                        @if (!string.IsNullOrEmpty(profile.Coach?.LocationArea))
+                <div class="coach-body">
+                    <h2 class="coach-name">@name</h2>
+
+                    @if (!string.IsNullOrEmpty(profile.Coach?.LocationArea))
+                    {
+                        <p class="coach-location">
+                            <span class="chip">
+                                <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                    <path fill="currentColor"
+                                          d="M8 0a5.5 5.5 0 0 0-5.5 5.5C2.5 9.6 8 16 8 16s5.5-6.4 5.5-10.5A5.5 5.5 0 0 0 8 0Zm0 8a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                                </svg>
+                                <span>@profile.Coach.LocationArea</span>
+                            </span>
+                        </p>
+                    }
+
+                    @if (profile.Coach?.Offers.Count > 0)
+                    {
+                        var offerTypes = profile.Coach.Offers
+                            .OrderBy(offer => offer.Id)
+                            .Select(offer => OfferCategories.NormalizeExisting(offer.Type))
+                            .Distinct(StringComparer.Ordinal)
+                            .Take(3)
+                            .ToList();
+
+                        <ul class="coach-offer-types" aria-label="@Localizer["Offers_Heading"]">
+                            @foreach (var offerType in offerTypes)
+                            {
+                                <li class="chip">@Localizer[$"OfferCategory_{offerType}"]</li>
+                            }
+                        </ul>
+                    }
+
+                    @if (!string.IsNullOrEmpty(profile.InfoText))
+                    {
+                        <p class="coach-text">
+                            @(profile.InfoText.Length > 120 ? profile.InfoText[..120] + "…" : profile.InfoText)
+                        </p>
+                    }
+
+                    <!-- Bottom row: the coach's lowest price, and the link that makes the whole card clickable -->
+                    <div class="coach-card-footer">
+                        @if (profile.Coach?.Offers.OrderBy(offer => offer.Price).FirstOrDefault() is { } cheapestOffer)
                         {
-                            <p class="coach-location">
-                                <span class="chip">
-                                    <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                                        <path fill="currentColor" d="M8 0a5.5 5.5 0 0 0-5.5 5.5C2.5 9.6 8 16 8 16s5.5-6.4 5.5-10.5A5.5 5.5 0 0 0 8 0Zm0 8a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
-                                    </svg>
-                                    <span>@profile.Coach.LocationArea</span>
-                                </span>
+                            var durationLabel = OfferDurations.IsValid(cheapestOffer.Duration)
+                                ? Localizer[$"OfferDuration_{cheapestOffer.Duration}"]
+                                : cheapestOffer.Duration;
+
+                            <p class="coach-price">
+                                @cheapestOffer.Price <span class="coach-price-unit">@Localizer["Offers_CurrencyPerDuration", durationLabel]</span>
                             </p>
                         }
-
-                        @if (!string.IsNullOrEmpty(profile.InfoText))
-                        {
-                            <p class="coach-text">
-                                @(profile.InfoText.Length > 120 ? profile.InfoText[..120] + "…" : profile.InfoText)
-                            </p>
-                        }
-
-                        <a class="coach-link stretched-link" asp-page="/CoachProfile" asp-route-coachProfileId="@profile.Id">
+                        <a class="coach-link stretched-link" asp-page="/DisplayCoaches" asp-route-coachProfileId="@profile.Id"
+                           asp-route-search="@Model.Search" asp-route-location="@Model.Location"
+                           asp-route-category="@Model.Category" asp-route-price-sort="@Model.PriceSort">
                             @Localizer["DisplayCoaches_ReadMore"] <span class="coach-arrow" aria-hidden="true">→</span>
                         </a>
                     </div>
-                </article>
-            </div>
+                </div>
+            </article>
         }
     </div>
 }
+</div>
+</div>

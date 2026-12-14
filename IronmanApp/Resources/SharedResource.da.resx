@@ -6,6 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Layout_Home" xml:space="preserve"><value>Forside</value></data>
   <data name="Layout_CoachProfile" xml:space="preserve"><value>Trænerprofil</value></data>
+  <data name="Layout_AthleteProfile" xml:space="preserve"><value>Atletprofil</value></data>
   <data name="Layout_CreateCoachProfile" xml:space="preserve"><value>Opret trænerprofil</value></data>
   <data name="Language_English" xml:space="preserve"><value>Engelsk</value></data>
   <data name="Language_Danish" xml:space="preserve"><value>Dansk</value></data>
@@ -15,6 +16,13 @@
   <data name="Login_Logout" xml:space="preserve"><value>Log ud</value></data>
   <data name="Login_Register" xml:space="preserve"><value>Opret konto</value></data>
   <data name="Login_Login" xml:space="preserve"><value>Log ind</value></data>
+  <data name="Register_ProfileType" xml:space="preserve"><value>Vælg en profil, du vil oprette</value></data>
+  <data name="Register_SelectProfile" xml:space="preserve"><value>Vælg profiltype</value></data>
+  <data name="Register_AthleteProfile" xml:space="preserve"><value>Opret atletprofil</value></data>
+  <data name="Register_CoachProfile" xml:space="preserve"><value>Opret trænerprofil</value></data>
+  <data name="Register_ProfileTypeRequired" xml:space="preserve"><value>Vælg, om du opretter en atlet- eller trænerkonto.</value></data>
+  <data name="Register_ProfileCreationFailed" xml:space="preserve"><value>Din konto kunne ikke knyttes til en profil. Prøv at oprette kontoen igen.</value></data>
+  <data name="Register_ProfileCleanupFailed" xml:space="preserve"><value>Din konto blev oprettet, men profilen kunne ikke oprettes. Kontakt support.</value></data>
   <data name="Index_Title" xml:space="preserve"><value>Forside</value></data>
   <data name="Index_Heading" xml:space="preserve"><value>Forside</value></data>
   <data name="Privacy_Title" xml:space="preserve"><value>Privatlivspolitik</value></data>
@@ -33,9 +41,11 @@
   <data name="CreateCoachProfile_SubmitButton" xml:space="preserve"><value>Opret</value></data>
   <data name="CreateCoachProfile_ContactInfo" xml:space="preserve"><value>Kontakt</value></data>
   <data name="CreateCoachProfile_ContactInfoPlaceholder" xml:space="preserve"><value>E-mail eller telefon</value></data>
-  <data name="CreateCoachProfile_Testimonials" xml:space="preserve"><value>Atletudtalelser</value></data>
+  <data name="CreateCoachProfile_Website" xml:space="preserve"><value>Hjemmeside</value></data>
+  <data name="CreateCoachProfile_WebsiteInvalid" xml:space="preserve"><value>Indtast en gyldig webadresse, der begynder med http:// eller https://.</value></data>
   <data name="UpdateCoachProfile_Title" xml:space="preserve"><value>Rediger trænerprofil</value></data>
   <data name="UpdateCoachProfile_SubmitButton" xml:space="preserve"><value>Gem ændringer</value></data>
+  <data name="UpdateCoachProfile_HeroSubtitle" xml:space="preserve"><value>Hold din profil opdateret, så atleter kan finde den rette træner.</value></data>
   <data name="Error_Title" xml:space="preserve"><value>Fejl</value></data>
   <data name="Error_Heading" xml:space="preserve"><value>Fejl.</value></data>
   <data name="Error_Message" xml:space="preserve"><value>Der opstod en fejl under behandlingen af din anmodning.</value></data>
@@ -46,17 +56,111 @@
   <data name="Coach_DeleteButton" xml:space="preserve"><value>Slet profil</value></data>
   <data name="Coach_DeleteConfirm" xml:space="preserve"><value>Er du sikker på, at du vil slette din profil?</value></data>
   <data name="Layout_Coaches" xml:space="preserve"><value>Trænere</value></data>
+  <data name="Layout_ManageOffers" xml:space="preserve"><value>Administrer tilbud</value></data>
+  <data name="Offers_ManageTitle" xml:space="preserve"><value>Administrer tilbud</value></data>
+  <data name="Offers_ManageHeading" xml:space="preserve"><value>Dine træningstilbud</value></data>
+  <data name="Offers_CreateHeading" xml:space="preserve"><value>Opret et tilbud</value></data>
+  <data name="Offers_EditHeading" xml:space="preserve"><value>Rediger tilbud</value></data>
+  <data name="Offers_YourOffers" xml:space="preserve"><value>Dine tilbud</value></data>
+  <data name="Offers_Heading" xml:space="preserve"><value>Træningstilbud</value></data>
+  <data name="Offers_Empty" xml:space="preserve"><value>Du har ikke oprettet nogen tilbud endnu.</value></data>
+  <data name="Offers_Category" xml:space="preserve"><value>Træningskategori</value></data>
+  <data name="Offers_SelectCategory" xml:space="preserve"><value>Vælg en kategori</value></data>
+  <data name="Offers_CategoryInvalid" xml:space="preserve"><value>Vælg en af de viste træningskategorier.</value></data>
+  <data name="Offers_Price" xml:space="preserve"><value>Pris</value></data>
+  <data name="Offers_PricePerHour" xml:space="preserve"><value>Pris pr. time</value></data>
+  <data name="Offers_PricePeriod" xml:space="preserve"><value>Pris pr.</value></data>
+  <data name="Offers_SelectPricePeriod" xml:space="preserve"><value>Vælg prisperiode</value></data>
+  <data name="Offers_PricePeriodInvalid" xml:space="preserve"><value>Vælg en af de viste prisperioder.</value></data>
+  <data name="Offers_Currency" xml:space="preserve"><value>DKK</value></data>
+  <data name="Offers_CurrencyPerHour" xml:space="preserve"><value>DKK/time</value></data>
+  <data name="Offers_CurrencyPerDuration" xml:space="preserve"><value>DKK/{0}</value></data>
+  <data name="OfferDuration_Hour" xml:space="preserve"><value>time</value></data>
+  <data name="OfferDuration_Day" xml:space="preserve"><value>dag</value></data>
+  <data name="OfferDuration_Week" xml:space="preserve"><value>uge</value></data>
+  <data name="OfferDuration_Month" xml:space="preserve"><value>måned</value></data>
+  <data name="OfferCategory_Swimming" xml:space="preserve"><value>Svømning</value></data>
+  <data name="OfferCategory_Cycling" xml:space="preserve"><value>Cykling</value></data>
+  <data name="OfferCategory_Running" xml:space="preserve"><value>Løb</value></data>
+  <data name="OfferCategory_Triathlon" xml:space="preserve"><value>Triatlon</value></data>
+  <data name="OfferCategory_Ironman" xml:space="preserve"><value>Ironman</value></data>
+  <data name="OfferCategory_StrengthTraining" xml:space="preserve"><value>Styrketræning</value></data>
+  <data name="OfferCategory_Other" xml:space="preserve"><value>Andet</value></data>
+  <data name="Offers_Info" xml:space="preserve"><value>Beskrivelse</value></data>
+  <data name="Offers_CreateButton" xml:space="preserve"><value>Opret tilbud</value></data>
+  <data name="Offers_SaveButton" xml:space="preserve"><value>Gem ændringer</value></data>
+  <data name="Offers_CancelButton" xml:space="preserve"><value>Annuller</value></data>
+  <data name="Offers_EditButton" xml:space="preserve"><value>Rediger</value></data>
+  <data name="Offers_DeleteButton" xml:space="preserve"><value>Slet</value></data>
+  <data name="Layout_SavedCoaches" xml:space="preserve"><value>Gemte trænere</value></data>
   <data name="DisplayCoaches_Title" xml:space="preserve"><value>Trænere</value></data>
   <data name="DisplayCoaches_Heading" xml:space="preserve"><value>Find en træner</value></data>
   <data name="DisplayCoaches_CountOne" xml:space="preserve"><value>{0} træner</value></data>
   <data name="DisplayCoaches_CountMany" xml:space="preserve"><value>{0} trænere</value></data>
   <data name="DisplayCoaches_Empty" xml:space="preserve"><value>Ingen trænere fundet.</value></data>
   <data name="DisplayCoaches_ReadMore" xml:space="preserve"><value>Læs mere</value></data>
+  <data name="DisplayCoaches_SaveCoach" xml:space="preserve"><value>Gem træner</value></data>
+  <data name="DisplayCoaches_RemoveSavedCoach" xml:space="preserve"><value>Fjern gemt træner</value></data>
+  <data name="SavedCoaches_Title" xml:space="preserve"><value>Gemte trænere</value></data>
+  <data name="SavedCoaches_Heading" xml:space="preserve"><value>Dine gemte trænere</value></data>
+  <data name="SavedCoaches_Empty" xml:space="preserve"><value>Du har ikke gemt nogen trænere endnu.</value></data>
+  <data name="SavedCoaches_Remove" xml:space="preserve"><value>Fjern fra gemte</value></data>
+  <data name="Reviews_Heading" xml:space="preserve"><value>Anmeldelser</value></data>
+  <data name="Reviews_AverageRating" xml:space="preserve"><value>Gennemsnitlig bedømmelse</value></data>
+  <data name="Reviews_Empty" xml:space="preserve"><value>Ingen anmeldelser endnu.</value></data>
+  <data name="Reviews_Rating" xml:space="preserve"><value>Bedømmelse</value></data>
+  <data name="Reviews_SelectRating" xml:space="preserve"><value>Vælg en bedømmelse</value></data>
+  <data name="Reviews_Title" xml:space="preserve"><value>Anmeldelsens titel</value></data>
+  <data name="Reviews_Text" xml:space="preserve"><value>Din anmeldelse</value></data>
+  <data name="Reviews_SubmitButton" xml:space="preserve"><value>Indsend anmeldelse</value></data>
+  <data name="Reviews_Submitted" xml:space="preserve"><value>Din anmeldelse er indsendt.</value></data>
+  <data name="Reviews_AlreadySubmitted" xml:space="preserve"><value>Du har allerede anmeldt denne træner.</value></data>
+  <data name="Reviews_InvalidSubmission" xml:space="preserve"><value>Vælg en bedømmelse fra 1 til 5, en titel og skriv en anmeldelse.</value></data>
+  <data name="Reviews_NameRequired1" xml:space="preserve"><value>Tilføj dit navn på din </value></data>
+  <data name="Reviews_NameRequired2" xml:space="preserve"><value> før du indsender en anmeldelse.</value></data>
   <data name="Index_HeroTitle" xml:space="preserve"><value>Træn smartere. Kæmp stærkere.</value></data>
   <data name="Index_HeroSubtitle" xml:space="preserve"><value>Find en træner, der tager dig hele vejen til næste målstreg.</value></data>
   <data name="Index_DisciplinesTitle" xml:space="preserve"><value>Tre discipliner. Ét mål.</value></data>
   <data name="Index_Swim" xml:space="preserve"><value>Svøm</value></data>
   <data name="Index_Bike" xml:space="preserve"><value>Cykel</value></data>
   <data name="Index_Run" xml:space="preserve"><value>Løb</value></data>
+  <data name="Index_CoachCtaTitle" xml:space="preserve"><value>Er du træner?</value></data>
   <data name="Layout_Language" xml:space="preserve"><value>Sprog</value></data>
+  <data name="Layout_ThemeToggle" xml:space="preserve"><value>Skift mellem lyst og mørkt tema</value></data>
+  <data name="CreateCoachProfile_HeroSubtitle" xml:space="preserve"><value>Del din erfaring og hjælp atleter hele vejen til næste målstreg.</value></data>
+  <data name="CreateCoachProfile_SectionAbout" xml:space="preserve"><value>Om dig</value></data>
+  <data name="CreateCoachProfile_SectionProfile" xml:space="preserve"><value>Din profil</value></data>
+  <data name="CreateCoachProfile_SectionImages" xml:space="preserve"><value>Billeder</value></data>
+  <data name="CreateCoachProfile_ProfileImage" xml:space="preserve"><value>Profilbillede</value></data>
+  <data name="CreateCoachProfile_Logo" xml:space="preserve"><value>Logo</value></data>
+  <data name="CreateCoachProfile_ImageHint" xml:space="preserve"><value>JPG, PNG, GIF eller WEBP. Maks. 5 MB.</value></data>
+  <data name="DisplayCoaches_HeroSubtitle" xml:space="preserve"><value>Erfarne trænere, der er klar til at tage dig fra svømmestart til målstreg.</value></data>
+  <data name="DisplayCoaches_BecomeCoach" xml:space="preserve"><value>Bliv træner</value></data>
+  <data name="Index_JoinAsAthlete" xml:space="preserve"><value>Tilmeld dig som atlet</value></data>
+  <data name="CreateAthleteProfile_Title" xml:space="preserve"><value>Opret atletprofil</value></data>
+  <data name="CreateAthleteProfile_HeroSubtitle" xml:space="preserve"><value>Opret din profil og find træneren, der tager dig hele vejen til næste målstreg.</value></data>
+  <data name="CreateAthleteProfile_SectionAbout" xml:space="preserve"><value>Om dig</value></data>
+  <data name="CreateAthleteProfile_Name" xml:space="preserve"><value>Navn</value></data>
+  <data name="CreateAthleteProfile_SubmitButton" xml:space="preserve"><value>Opret</value></data>
+  <data name="CreateCoachProfile_ContactInfoInvalid" xml:space="preserve"><value>Skriv en gyldig e-mail eller et 8-cifret telefonnummer.</value></data>
+  <data name="ImageUpload_InvalidType" xml:space="preserve"><value>{0} skal være et JPG-, PNG-, GIF- eller WEBP-billede.</value></data>
+  <data name="ImageUpload_TooLarge" xml:space="preserve"><value>{0} må højst være {1} MB.</value></data>
+  <data name="Account_LoginSubtitle" xml:space="preserve"><value>Velkommen tilbage. Log ind for at finde, gemme og følge dine trænere.</value></data>
+  <data name="Account_RegisterSubtitle" xml:space="preserve"><value>Opret en konto som atlet eller træner og kom i gang.</value></data>
+  <data name="Account_NoAccount" xml:space="preserve"><value>Ny her? Opret en konto</value></data>
+  <data name="Account_HaveAccount" xml:space="preserve"><value>Har du allerede en konto? Log ind</value></data>
+  <data name="Account_ForgotPassword" xml:space="preserve"><value>Glemt din adgangskode?</value></data>
+  <data name="DisplayCoaches_SearchPlaceholder" xml:space="preserve"><value>Søg på navn…</value></data>
+  <data name="DisplayCoaches_LocationPlaceholder" xml:space="preserve"><value>Område…</value></data>
+  <data name="DisplayCoaches_Filter" xml:space="preserve"><value>Filtrer</value></data>
+  <data name="DisplayCoaches_Reset" xml:space="preserve"><value>Nulstil</value></data>
+  <data name="DisplayCoaches_CategoryPlaceholder" xml:space="preserve"><value>Filtrer efter træningskategori</value></data>
+  <data name="DisplayCoaches_AllCategories" xml:space="preserve"><value>Alle kategorier</value></data>
+  <data name="DisplayCoaches_SortByPrice" xml:space="preserve"><value>Sortér efter pris</value></data>
+  <data name="DisplayCoaches_DefaultSort" xml:space="preserve"><value>Rækkefølge</value></data>
+  <data name="DisplayCoaches_PriceLowToHigh" xml:space="preserve"><value>Pris: lav til høj</value></data>
+  <data name="DisplayCoaches_PriceHighToLow" xml:space="preserve"><value>Pris: høj til lav</value></data>
+  <data name="SavedCoaches_HeroSubtitle" xml:space="preserve"><value>De trænere, du har gemt, samlet ét sted.</value></data>
+  <data name="Coach_Contact" xml:space="preserve"><value>Kontakt</value></data>
+  <data name="Coach_Website" xml:space="preserve"><value>Hjemmeside</value></data>
 </root>

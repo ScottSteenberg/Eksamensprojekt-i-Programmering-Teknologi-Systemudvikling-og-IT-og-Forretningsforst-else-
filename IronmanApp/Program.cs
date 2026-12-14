@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using IronmanApp.Data;
+using IronmanApp.Services;
+using Ironmanclasslib.Interfaces;
 using Ironmanclasslib.Models;
 using Ironmanclasslib.Repositories;
 using Ironmanclasslib.Services;
@@ -23,11 +25,27 @@ builder.Services.AddDbContext<IronmanDBContext>(options =>
 options.UseSqlServer(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-builder.Services.AddScoped<CoachProfileRepository>();
-builder.Services.AddScoped<CoachProfileService>();
+builder.Services.AddScoped<ICoachProfileRepository, CoachProfileRepository>();
+builder.Services.AddScoped<IOfferRepository, OfferRepository>();
+builder.Services.AddScoped<IReviewRepository, ReviewRepository>();
+builder.Services.AddScoped<ICoachRepository, CoachRepository>();
+builder.Services.AddScoped<IAthleteRepository, AthleteRepository>();
+builder.Services.AddScoped<ICoachProfileService, CoachProfileService>();
+builder.Services.AddScoped<IOfferService, OfferService>();
+builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<IAthleteService, AthleteService>();
+builder.Services.AddScoped<IAccountDeletionService, AccountDeletionService>();
+builder.Services.AddScoped<IImageUploadService, ImageUploadService>();
 
 builder.Services.AddDefaultIdentity<IdentityUser>(options =>
-        options.SignIn.RequireConfirmedAccount = !builder.Environment.IsDevelopment())
+{
+    options.SignIn.RequireConfirmedAccount = false;
+    options.SignIn.RequireConfirmedEmail = false;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequireUppercase = false;
+    options.Password.RequireLowercase = false;
+    options.Password.RequireDigit = false;
+})
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 var supportedCultures = new[] { new CultureInfo("en"), new CultureInfo("da") };
@@ -68,6 +86,13 @@ app.Use(async (context, next) =>
             new CookieOptions { IsEssential = true, Expires = DateTimeOffset.UtcNow.AddYears(1) });
     }
 
+    await next();
+});
+
+// Gemmer lyst/mørkt tema i en cookie, når der klikkes på sol/måne-knappen (?theme=dark / ?theme=light)
+app.Use(async (context, next) =>
+{
+    ThemePreference.SaveRequestedThemeInCookie(context);
     await next();
 });
 

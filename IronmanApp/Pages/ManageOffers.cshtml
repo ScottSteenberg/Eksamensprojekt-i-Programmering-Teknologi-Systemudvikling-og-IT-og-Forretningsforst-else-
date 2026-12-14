@@ -1,0 +1,107 @@
+﻿@page
+@model ManageOffersModel
+@{
+    ViewData["Title"] = Localizer["Offers_ManageTitle"].Value;
+    var isEditing = Model.EditingOfferId.HasValue;
+
+    // Full width: the photo header runs edge to edge and the navbar floats over it
+    ViewData["FullWidth"] = true;
+}
+
+<header class="photo-hero photo-hero-compact">
+    <img class="photo-hero-img offers-hero-img" src="~/img/coach/offers-tt.jpg" alt="" />
+    <div class="container photo-hero-inner">
+        <div class="photo-hero-text">
+            <h1 class="photo-hero-title">@Localizer["Offers_ManageHeading"]</h1>
+        </div>
+    </div>
+</header>
+
+<!-- Form on the left (stays in view), the coach's offers as cards on the right -->
+<div class="container page-body offers-layout">
+<section class="panel offer-form-panel">
+    <h2 class="section-title">@(isEditing ? Localizer["Offers_EditHeading"] : Localizer["Offers_CreateHeading"])</h2>
+    <form method="post" asp-page-handler="@(isEditing ? "Update" : "Create")"
+          asp-route-offerId="@Model.EditingOfferId">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Input.Type" class="form-label">@Localizer["Offers_Category"]</label>
+            <select asp-for="Input.Type" class="form-select">
+                <option value="">@Localizer["Offers_SelectCategory"]</option>
+                @foreach (var category in OfferCategories.All)
+                {
+                    <option value="@category">@Localizer[$"OfferCategory_{category}"]</option>
+                }
+            </select>
+            <span asp-validation-for="Input.Type" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Price" class="form-label">@Localizer["Offers_Price"] (@Localizer["Offers_Currency"])</label>
+            <input asp-for="Input.Price" class="form-control" type="number" min="0" step="1" />
+            <span asp-validation-for="Input.Price" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Duration" class="form-label">@Localizer["Offers_PricePeriod"]</label>
+            <select asp-for="Input.Duration" class="form-select">
+                <option value="">@Localizer["Offers_SelectPricePeriod"]</option>
+                @foreach (var duration in OfferDurations.All)
+                {
+                    <option value="@duration">@Localizer[$"OfferDuration_{duration}"]</option>
+                }
+            </select>
+            <span asp-validation-for="Input.Duration" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Info" class="form-label">@Localizer["Offers_Info"]</label>
+            <textarea asp-for="Input.Info" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Input.Info" class="text-danger"></span>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                @(isEditing ? Localizer["Offers_SaveButton"] : Localizer["Offers_CreateButton"])
+            </button>
+            @if (isEditing)
+            {
+                <a class="btn btn-outline-secondary" asp-page="/ManageOffers">@Localizer["Offers_CancelButton"]</a>
+            }
+        </div>
+    </form>
+</section>
+
+<section class="offer-management-list" aria-labelledby="your-offers-heading">
+    <h2 id="your-offers-heading" class="section-title">@Localizer["Offers_YourOffers"]</h2>
+    @if (Model.Offers.Count == 0)
+    {
+        <div class="panel-muted text-center">
+            <p class="mb-0">@Localizer["Offers_Empty"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="offer-list offer-grid">
+            @foreach (var offer in Model.Offers)
+            {
+                var durationLabel = OfferDurations.IsValid(offer.Duration)
+                    ? Localizer[$"OfferDuration_{offer.Duration}"]
+                    : offer.Duration;
+
+                <article class="offer-card @(Model.EditingOfferId == offer.Id ? "offer-card-editing" : "")">
+                    <h3 class="offer-card-type">@Localizer[$"OfferCategory_{OfferCategories.NormalizeExisting(offer.Type)}"]</h3>
+                    <p class="offer-card-price">
+                        @offer.Price<span class="offer-card-unit">@Localizer["Offers_CurrencyPerDuration", durationLabel]</span>
+                    </p>
+                    <p class="offer-card-info">@offer.Info</p>
+                    <div class="offer-card-actions">
+                        <a class="btn btn-sm btn-outline-light" asp-page="/ManageOffers" asp-route-editOfferId="@offer.Id">
+                            @Localizer["Offers_EditButton"]
+                        </a>
+                        <form method="post" asp-page-handler="Delete" asp-route-offerId="@offer.Id">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">@Localizer["Offers_DeleteButton"]</button>
+                        </form>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>
+</div>

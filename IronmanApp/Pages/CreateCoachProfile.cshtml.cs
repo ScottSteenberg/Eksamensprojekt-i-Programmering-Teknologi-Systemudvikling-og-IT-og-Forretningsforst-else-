@@ -1,27 +1,24 @@
 using System.Security.Claims;
 using Ironmanclasslib.Models;
-using Ironmanclasslib.Repositories;
+using Ironmanclasslib.Interfaces;
+using IronmanApp.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 using System.Text.RegularExpressions;
 
 namespace IronmanApp.Pages
 {
     [Authorize]
     public class CreateCoachProfileModel(
-        CoachProfileRepository repository,
-        IWebHostEnvironment webHostEnvironment) : PageModel
+        ICoachProfileRepository coachProfileRepository,
+        ICoachRepository coachRepository,
+        IImageUploadService imageUploadService,
+        IStringLocalizer<SharedResource> localizer) : PageModel
     {
-        private const long MaximumImageFileSize = 5 * 1024 * 1024;
-        private static readonly string[] AllowedImageExtensions =
-        {
-            ".jpg",
-            ".jpeg",
-            ".png",
-            ".gif",
-            ".webp"
-        };
+        // Enten en e-mail (noget@noget) eller et dansk telefonnummer på 8 cifre
+        private const string ContactInfoPattern = @"^(\S+@\S+|\d{8})$";
 
         [BindProperty]
         public CoachProfile CoachProfile { get; set; } = new CoachProfile()
@@ -35,6 +32,19 @@ namespace IronmanApp.Pages
         [BindProperty]
         public IFormFile? LogoFile { get; set; }
 
+        public void OnGet()
+        {
+            var aspNetUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!string.IsNullOrEmpty(aspNetUserId))
+            {
+                Coach? existingCoach = coachRepository.GetByAspNetUserId(aspNetUserId);
+                if (existingCoach is not null)
+                {
+                    CoachProfile.Coach = existingCoach;
+                }
+            }
+        }
+
         public async Task<IActionResult> OnPostAsync()
         {
             var aspNetUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -46,68 +56,74 @@ namespace IronmanApp.Pages
             CoachProfile.Coach.AspNetUserId = aspNetUserId;
             ModelState.Remove("CoachProfile.Coach.AspNetUserId");
 
-            //Det her er regex til kontaktinfo
-
-            if (!string.IsNullOrEmpty(CoachProfile.ContactInfo) &&
-                !Regex.IsMatch(CoachProfile.ContactInfo, @"^(\S+@\S+|\d{8})$"))
+            if (!string.IsNullOrEmpty(CoachProfile.ContactInfo))
             {
-                ModelState.AddModelError("CoachProfile.ContactInfo", "Skriv en gyldig e-mail eller et 8-cifret telefonnummer.");
+                bool contactInfoIsValid = Regex.IsMatch(CoachProfile.ContactInfo, ContactInfoPattern);
+                if (!contactInfoIsValid)
+                {
+                    string contactInfoErrorMessage = localizer["CreateCoachProfile_ContactInfoInvalid"];
+                    ModelState.AddModelError("CoachProfile.ContactInfo", contactInfoErrorMessage);
+                }
             }
 
-            ValidateImageFile(ProfileImageFile, nameof(ProfileImageFile), "Profile image");
-            ValidateImageFile(LogoFile, nameof(LogoFile), "Logo");
+            if (!WebsiteUrlValidator.IsValid(CoachProfile.Website))
+            {
+                string websiteErrorMessage = localizer["CreateCoachProfile_WebsiteInvalid"];
+                ModelState.AddModelError("CoachProfile.Website", websiteErrorMessage);
+            }
+
+            string profileImageDescription = localizer["CreateCoachProfile_ProfileImage"];
+            string logoDescription = localizer["CreateCoachProfile_Logo"];
+            AddImageValidationErrors(ProfileImageFile, nameof(ProfileImageFile), profileImageDescription);
+            AddImageValidationErrors(LogoFile, nameof(LogoFile), logoDescription);
 
             if (!ModelState.IsValid)
             {
                 return Page();
             }
 
-            CoachProfile.Image = await SaveImageAsync(ProfileImageFile, "images");
-            CoachProfile.Logo = await SaveImageAsync(LogoFile, "logos");
+            Coach submittedCoach = CoachProfile.Coach;
+            Coach? coach = coachRepository.GetByAspNetUserId(aspNetUserId);
+            if (coach is null)
+            {
+                coach = new Coach
+                {
+                    AspNetUserId = aspNetUserId,
+                    Name = submittedCoach.Name,
+                    Age = submittedCoach.Age,
+                    LocationArea = submittedCoach.LocationArea
+                };
+                coachRepository.Create(coach);
+            }
+            else
+            {
+                coach.Name = submittedCoach.Name;
+                coach.Age = submittedCoach.Age;
+                coach.LocationArea = submittedCoach.LocationArea;
+                coachRepository.Update(coach);
+            }
 
-            repository.Create(CoachProfile);
+            CoachProfile.Id = 0;
+            CoachProfile.CoachId = coach.Id;
+            CoachProfile.Coach = coach;
+            CoachProfile.Website = string.IsNullOrWhiteSpace(CoachProfile.Website)
+                ? null
+                : CoachProfile.Website.Trim();
+            CoachProfile.Image = await imageUploadService.SaveImageAsync(ProfileImageFile, "images");
+            CoachProfile.Logo = await imageUploadService.SaveImageAsync(LogoFile, "logos");
+
+            coachProfileRepository.Create(CoachProfile);
             return RedirectToPage("CoachProfile", new { coachProfileId = CoachProfile.Id });
 
         }
 
-        private void ValidateImageFile(IFormFile? uploadedFile, string modelStateKey, string fileDescription)
+        private void AddImageValidationErrors(IFormFile? uploadedFile, string modelStateKey, string fileDescription)
         {
-            if (uploadedFile == null || uploadedFile.Length == 0)
+            List<string> validationErrors = imageUploadService.ValidateImageFile(uploadedFile, fileDescription);
+            foreach (string validationError in validationErrors)
             {
-                return;
+                ModelState.AddModelError(modelStateKey, validationError);
             }
-
-            var fileExtension = Path.GetExtension(uploadedFile.FileName).ToLowerInvariant();
-            if (!Array.Exists(AllowedImageExtensions, extension => extension == fileExtension))
-            {
-                ModelState.AddModelError(modelStateKey, $"{fileDescription} must be a JPG, PNG, GIF, or WEBP image.");
-            }
-
-            if (uploadedFile.Length > MaximumImageFileSize)
-            {
-                ModelState.AddModelError(modelStateKey, $"{fileDescription} must be 5 MB or smaller.");
-            }
-        }
-
-        private async Task<string?> SaveImageAsync(IFormFile? uploadedFile, string folderName)
-        {
-            if (uploadedFile == null || uploadedFile.Length == 0)
-            {
-                return null;
-            }
-
-            var fileExtension = Path.GetExtension(uploadedFile.FileName).ToLowerInvariant();
-            var uniqueFileName = $"{Guid.NewGuid()}{fileExtension}";
-            var uploadDirectory = Path.Combine(webHostEnvironment.WebRootPath, folderName);
-            Directory.CreateDirectory(uploadDirectory);
-
-            var filePath = Path.Combine(uploadDirectory, uniqueFileName);
-            using (var fileStream = new FileStream(filePath, FileMode.Create))
-            {
-                await uploadedFile.CopyToAsync(fileStream);
-            }
-
-            return $"/{folderName}/{uniqueFileName}";
         }
     }
 }

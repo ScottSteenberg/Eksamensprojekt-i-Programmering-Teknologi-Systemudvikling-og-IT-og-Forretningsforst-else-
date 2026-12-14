@@ -6,6 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Layout_Home" xml:space="preserve"><value>Home</value></data>
   <data name="Layout_CoachProfile" xml:space="preserve"><value>Coach profile</value></data>
+  <data name="Layout_AthleteProfile" xml:space="preserve"><value>Athlete profile</value></data>
   <data name="Layout_CreateCoachProfile" xml:space="preserve"><value>Create coach profile</value></data>
   <data name="Language_English" xml:space="preserve"><value>English</value></data>
   <data name="Language_Danish" xml:space="preserve"><value>Danish</value></data>
@@ -15,6 +16,13 @@
   <data name="Login_Logout" xml:space="preserve"><value>Logout</value></data>
   <data name="Login_Register" xml:space="preserve"><value>Register</value></data>
   <data name="Login_Login" xml:space="preserve"><value>Login</value></data>
+  <data name="Register_ProfileType" xml:space="preserve"><value>Choose a profile to create</value></data>
+  <data name="Register_SelectProfile" xml:space="preserve"><value>Select a profile type</value></data>
+  <data name="Register_AthleteProfile" xml:space="preserve"><value>Create athlete profile</value></data>
+  <data name="Register_CoachProfile" xml:space="preserve"><value>Create coach profile</value></data>
+  <data name="Register_ProfileTypeRequired" xml:space="preserve"><value>Select whether you are creating an athlete or coach account.</value></data>
+  <data name="Register_ProfileCreationFailed" xml:space="preserve"><value>Your account could not be linked to a profile. Please try registering again.</value></data>
+  <data name="Register_ProfileCleanupFailed" xml:space="preserve"><value>Your account was created, but its profile could not be set up. Please contact support.</value></data>
   <data name="Index_Title" xml:space="preserve"><value>Home page</value></data>
   <data name="Index_Heading" xml:space="preserve"><value>Home page</value></data>
   <data name="Privacy_Title" xml:space="preserve"><value>Privacy policy</value></data>
@@ -33,9 +41,11 @@
   <data name="CreateCoachProfile_SubmitButton" xml:space="preserve"><value>Create</value></data>
   <data name="CreateCoachProfile_ContactInfo" xml:space="preserve"><value>Contact information</value></data>
   <data name="CreateCoachProfile_ContactInfoPlaceholder" xml:space="preserve"><value>Email or phone</value></data>
-  <data name="CreateCoachProfile_Testimonials" xml:space="preserve"><value>Athlete testimonials</value></data>
+  <data name="CreateCoachProfile_Website" xml:space="preserve"><value>Website</value></data>
+  <data name="CreateCoachProfile_WebsiteInvalid" xml:space="preserve"><value>Enter a valid website address beginning with http:// or https://.</value></data>
   <data name="UpdateCoachProfile_Title" xml:space="preserve"><value>Update coach profile</value></data>
   <data name="UpdateCoachProfile_SubmitButton" xml:space="preserve"><value>Save changes</value></data>
+  <data name="UpdateCoachProfile_HeroSubtitle" xml:space="preserve"><value>Keep your profile up to date so athletes can find the right coach.</value></data>
   <data name="Error_Title" xml:space="preserve"><value>Error</value></data>
   <data name="Error_Heading" xml:space="preserve"><value>Error.</value></data>
   <data name="Error_Message" xml:space="preserve"><value>An error occurred while processing your request.</value></data>
@@ -46,17 +56,111 @@
   <data name="Coach_DeleteButton" xml:space="preserve"><value>Delete profile</value></data>
   <data name="Coach_DeleteConfirm" xml:space="preserve"><value>Are you sure you want to delete your profile?</value></data>
   <data name="Layout_Coaches" xml:space="preserve"><value>Coaches</value></data>
+  <data name="Layout_ManageOffers" xml:space="preserve"><value>Manage offers</value></data>
+  <data name="Offers_ManageTitle" xml:space="preserve"><value>Manage offers</value></data>
+  <data name="Offers_ManageHeading" xml:space="preserve"><value>Your coaching offers</value></data>
+  <data name="Offers_CreateHeading" xml:space="preserve"><value>Create an offer</value></data>
+  <data name="Offers_EditHeading" xml:space="preserve"><value>Edit offer</value></data>
+  <data name="Offers_YourOffers" xml:space="preserve"><value>Your offers</value></data>
+  <data name="Offers_Heading" xml:space="preserve"><value>Coaching offers</value></data>
+  <data name="Offers_Empty" xml:space="preserve"><value>You haven't created any offers yet.</value></data>
+  <data name="Offers_Category" xml:space="preserve"><value>Coaching category</value></data>
+  <data name="Offers_SelectCategory" xml:space="preserve"><value>Select a category</value></data>
+  <data name="Offers_CategoryInvalid" xml:space="preserve"><value>Select one of the listed coaching categories.</value></data>
+  <data name="Offers_Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Offers_PricePerHour" xml:space="preserve"><value>Price per hour</value></data>
+  <data name="Offers_PricePeriod" xml:space="preserve"><value>Price period</value></data>
+  <data name="Offers_SelectPricePeriod" xml:space="preserve"><value>Select a price period</value></data>
+  <data name="Offers_PricePeriodInvalid" xml:space="preserve"><value>Select one of the listed price periods.</value></data>
+  <data name="Offers_Currency" xml:space="preserve"><value>DKK</value></data>
+  <data name="Offers_CurrencyPerHour" xml:space="preserve"><value>DKK/hour</value></data>
+  <data name="Offers_CurrencyPerDuration" xml:space="preserve"><value>DKK/{0}</value></data>
+  <data name="OfferDuration_Hour" xml:space="preserve"><value>hour</value></data>
+  <data name="OfferDuration_Day" xml:space="preserve"><value>day</value></data>
+  <data name="OfferDuration_Week" xml:space="preserve"><value>week</value></data>
+  <data name="OfferDuration_Month" xml:space="preserve"><value>month</value></data>
+  <data name="OfferCategory_Swimming" xml:space="preserve"><value>Swimming</value></data>
+  <data name="OfferCategory_Cycling" xml:space="preserve"><value>Cycling</value></data>
+  <data name="OfferCategory_Running" xml:space="preserve"><value>Running</value></data>
+  <data name="OfferCategory_Triathlon" xml:space="preserve"><value>Triathlon</value></data>
+  <data name="OfferCategory_Ironman" xml:space="preserve"><value>Ironman</value></data>
+  <data name="OfferCategory_StrengthTraining" xml:space="preserve"><value>Strength training</value></data>
+  <data name="OfferCategory_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Offers_Info" xml:space="preserve"><value>Description</value></data>
+  <data name="Offers_CreateButton" xml:space="preserve"><value>Create offer</value></data>
+  <data name="Offers_SaveButton" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Offers_CancelButton" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Offers_EditButton" xml:space="preserve"><value>Edit</value></data>
+  <data name="Offers_DeleteButton" xml:space="preserve"><value>Delete</value></data>
+  <data name="Layout_SavedCoaches" xml:space="preserve"><value>Saved coaches</value></data>
   <data name="DisplayCoaches_Title" xml:space="preserve"><value>Coaches</value></data>
   <data name="DisplayCoaches_Heading" xml:space="preserve"><value>Find a coach</value></data>
   <data name="DisplayCoaches_CountOne" xml:space="preserve"><value>{0} coach</value></data>
   <data name="DisplayCoaches_CountMany" xml:space="preserve"><value>{0} coaches</value></data>
   <data name="DisplayCoaches_Empty" xml:space="preserve"><value>No coaches found.</value></data>
   <data name="DisplayCoaches_ReadMore" xml:space="preserve"><value>Read more</value></data>
+  <data name="DisplayCoaches_SaveCoach" xml:space="preserve"><value>Save coach</value></data>
+  <data name="DisplayCoaches_RemoveSavedCoach" xml:space="preserve"><value>Remove saved coach</value></data>
+  <data name="SavedCoaches_Title" xml:space="preserve"><value>Saved coaches</value></data>
+  <data name="SavedCoaches_Heading" xml:space="preserve"><value>Your saved coaches</value></data>
+  <data name="SavedCoaches_Empty" xml:space="preserve"><value>You haven't saved any coaches yet.</value></data>
+  <data name="SavedCoaches_Remove" xml:space="preserve"><value>Remove from saved</value></data>
+  <data name="Reviews_Heading" xml:space="preserve"><value>Reviews</value></data>
+  <data name="Reviews_AverageRating" xml:space="preserve"><value>Average rating</value></data>
+  <data name="Reviews_Empty" xml:space="preserve"><value>No reviews yet.</value></data>
+  <data name="Reviews_Rating" xml:space="preserve"><value>Rating</value></data>
+  <data name="Reviews_SelectRating" xml:space="preserve"><value>Select a rating</value></data>
+  <data name="Reviews_Title" xml:space="preserve"><value>Review title</value></data>
+  <data name="Reviews_Text" xml:space="preserve"><value>Your review</value></data>
+  <data name="Reviews_SubmitButton" xml:space="preserve"><value>Submit review</value></data>
+  <data name="Reviews_Submitted" xml:space="preserve"><value>Your review has been submitted.</value></data>
+  <data name="Reviews_AlreadySubmitted" xml:space="preserve"><value>You have already reviewed this coach.</value></data>
+  <data name="Reviews_InvalidSubmission" xml:space="preserve"><value>Enter a rating from 1 to 5, a title, and review text.</value></data>
+  <data name="Reviews_NameRequired1" xml:space="preserve"><value>Add your name to your </value></data>
+  <data name="Reviews_NameRequired2" xml:space="preserve"><value> before submitting a review.</value></data>
   <data name="Index_HeroTitle" xml:space="preserve"><value>Train smarter. Race stronger.</value></data>
   <data name="Index_HeroSubtitle" xml:space="preserve"><value>Find a coach who takes you all the way to your next finish line.</value></data>
   <data name="Index_DisciplinesTitle" xml:space="preserve"><value>Three disciplines. One goal.</value></data>
   <data name="Index_Swim" xml:space="preserve"><value>Swim</value></data>
   <data name="Index_Bike" xml:space="preserve"><value>Bike</value></data>
   <data name="Index_Run" xml:space="preserve"><value>Run</value></data>
+  <data name="Index_CoachCtaTitle" xml:space="preserve"><value>Are you a coach?</value></data>
   <data name="Layout_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Layout_ThemeToggle" xml:space="preserve"><value>Switch between light and dark mode</value></data>
+  <data name="CreateCoachProfile_HeroSubtitle" xml:space="preserve"><value>Share your experience and help athletes all the way to their next finish line.</value></data>
+  <data name="CreateCoachProfile_SectionAbout" xml:space="preserve"><value>About you</value></data>
+  <data name="CreateCoachProfile_SectionProfile" xml:space="preserve"><value>Your profile</value></data>
+  <data name="CreateCoachProfile_SectionImages" xml:space="preserve"><value>Images</value></data>
+  <data name="CreateCoachProfile_ProfileImage" xml:space="preserve"><value>Profile image</value></data>
+  <data name="CreateCoachProfile_Logo" xml:space="preserve"><value>Logo</value></data>
+  <data name="CreateCoachProfile_ImageHint" xml:space="preserve"><value>JPG, PNG, GIF or WEBP. Max 5 MB.</value></data>
+  <data name="DisplayCoaches_HeroSubtitle" xml:space="preserve"><value>Experienced coaches ready to take you from the swim start to the finish line.</value></data>
+  <data name="DisplayCoaches_BecomeCoach" xml:space="preserve"><value>Become a coach</value></data>
+  <data name="Index_JoinAsAthlete" xml:space="preserve"><value>Join as an athlete</value></data>
+  <data name="CreateAthleteProfile_Title" xml:space="preserve"><value>Create athlete profile</value></data>
+  <data name="CreateAthleteProfile_HeroSubtitle" xml:space="preserve"><value>Create your profile and find the coach who takes you all the way to your next finish line.</value></data>
+  <data name="CreateAthleteProfile_SectionAbout" xml:space="preserve"><value>About you</value></data>
+  <data name="CreateAthleteProfile_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="CreateAthleteProfile_SubmitButton" xml:space="preserve"><value>Create</value></data>
+  <data name="CreateCoachProfile_ContactInfoInvalid" xml:space="preserve"><value>Enter a valid email or an 8-digit phone number.</value></data>
+  <data name="ImageUpload_InvalidType" xml:space="preserve"><value>{0} must be a JPG, PNG, GIF or WEBP image.</value></data>
+  <data name="ImageUpload_TooLarge" xml:space="preserve"><value>{0} must be {1} MB or smaller.</value></data>
+  <data name="Account_LoginSubtitle" xml:space="preserve"><value>Welcome back. Log in to find, save and follow your coaches.</value></data>
+  <data name="Account_RegisterSubtitle" xml:space="preserve"><value>Create an account as an athlete or a coach and get started.</value></data>
+  <data name="Account_NoAccount" xml:space="preserve"><value>New here? Create an account</value></data>
+  <data name="Account_HaveAccount" xml:space="preserve"><value>Already have an account? Log in</value></data>
+  <data name="Account_ForgotPassword" xml:space="preserve"><value>Forgot your password?</value></data>
+  <data name="DisplayCoaches_SearchPlaceholder" xml:space="preserve"><value>Search by name…</value></data>
+  <data name="DisplayCoaches_LocationPlaceholder" xml:space="preserve"><value>Area…</value></data>
+  <data name="DisplayCoaches_Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="DisplayCoaches_Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="DisplayCoaches_CategoryPlaceholder" xml:space="preserve"><value>Filter by coaching category</value></data>
+  <data name="DisplayCoaches_AllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="DisplayCoaches_SortByPrice" xml:space="preserve"><value>Sort by price</value></data>
+  <data name="DisplayCoaches_DefaultSort" xml:space="preserve"><value>Order</value></data>
+  <data name="DisplayCoaches_PriceLowToHigh" xml:space="preserve"><value>Price: low to high</value></data>
+  <data name="DisplayCoaches_PriceHighToLow" xml:space="preserve"><value>Price: high to low</value></data>
+  <data name="SavedCoaches_HeroSubtitle" xml:space="preserve"><value>The coaches you have bookmarked, all in one place.</value></data>
+  <data name="Coach_Contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="Coach_Website" xml:space="preserve"><value>Website</value></data>
 </root>

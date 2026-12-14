@@ -426,3 +426,5 @@ FodyWeavers.xsd
 #*.lscache
 
 appsettings.Production.json
+IronmanApp/wwwroot/images
+IronmanApp/wwwroot/logos

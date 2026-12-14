@@ -1,0 +1,87 @@
+/* Scoped styles: only apply to _CoachProfileDetails.cshtml
+   (the shared profile view used by CoachProfile and DisplayCoaches).
+   Photo header, chips, offer cards and colors come from wwwroot/css/site.css. */
+
+/* Forest road photo, cropped around the rider coming towards us.
+   The image uses ~/ (a tag helper), so it is reached with ::deep */
+.photo-hero ::deep .profile-hero-img {
+    object-position: 50% 72%;
+}
+
+/* Text on the left, offers on the right */
+.profile-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 64px;
+    align-items: start;
+}
+
+/* No offers yet: the text gets the full width, but not too long lines */
+.profile-layout-single {
+    grid-template-columns: minmax(0, 760px);
+}
+
+/* Offers stay in view while the text scrolls past */
+.profile-aside {
+    position: sticky;
+    top: 24px;
+}
+
+.profile-aside .section-title {
+    margin-bottom: 16px;
+}
+
+.profile-logo {
+    display: block;
+    max-width: 160px;
+    max-height: 80px;
+    margin-bottom: 32px;
+    object-fit: contain;
+}
+
+/* Sections separated by a thin divider, not boxes */
+.profile-section + .profile-section {
+    padding-top: 32px;
+    margin-top: 32px;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.profile-section .section-title {
+    margin-bottom: 12px;
+}
+
+.profile-section p {
+    margin: 0;
+}
+
+/* The "about me" text is the main content: larger and easy to read */
+.profile-about {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: var(--ink);
+}
+
+.profile-website {
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.profile-website:hover {
+    text-decoration: underline;
+}
+
+.profile-actions ::deep form {
+    margin: 0;
+}
+
+@media (max-width: 991.98px) {
+    .profile-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 48px;
+    }
+
+    .profile-aside {
+        position: static;
+    }
+}

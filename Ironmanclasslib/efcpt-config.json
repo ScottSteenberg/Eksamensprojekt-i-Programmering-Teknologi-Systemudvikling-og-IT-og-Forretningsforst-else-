@@ -75,6 +75,15 @@
     },
     {
       "name": "[dbo].[Offer]"
+    },
+    {
+      "name": "[dbo].[Athlete]"
+    },
+    {
+      "name": "[dbo].[Review]"
+    },
+    {
+      "name": "[dbo].[SavedCoaches]"
     }
   ],
   "type-mappings": {

@@ -11,11 +11,17 @@ public partial class Coach
 
     public string AspNetUserId { get; set; } = null!;
 
-    public string Name { get; set; } = null!;
+    public string? Name { get; set; }
 
     public int? Age { get; set; }
 
     public string? LocationArea { get; set; }
 
     public virtual ICollection<CoachProfile> CoachProfiles { get; set; } = new List<CoachProfile>();
+
+    public virtual ICollection<Offer> Offers { get; set; } = new List<Offer>();
+
+    public virtual ICollection<Review> Reviews { get; set; } = new List<Review>();
+
+    public virtual ICollection<Athlete> Athletes { get; set; } = new List<Athlete>();
 }
