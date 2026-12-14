@@ -47,7 +47,16 @@ BEGIN TRY
                            (N'mock-coach-ida', N'mock.coach.ida', N'ida@example.test'),
                            (N'mock-coach-mikkel', N'mock.coach.mikkel', N'mikkel@example.test'),
                            (N'mock-coach-clara', N'mock.coach.clara', N'clara@example.test'),
-                           (N'mock-coach-victor', N'mock.coach.victor', N'victor@example.test');
+                           (N'mock-coach-victor', N'mock.coach.victor', N'victor@example.test'),
+                           (N'mock-coach-lucas', N'mock.coach.lucas', N'lucas@example.test'),
+                           (N'mock-coach-oliver', N'mock.coach.oliver', N'oliver@example.test'),
+                           (N'mock-coach-magnus', N'mock.coach.magnus', N'magnus@example.test'),
+                           (N'mock-coach-frederik', N'mock.coach.frederik', N'frederik@example.test'),
+                           (N'mock-coach-mathias', N'mock.coach.mathias', N'mathias@example.test'),
+                           (N'mock-coach-william', N'mock.coach.william', N'william@example.test'),
+                           (N'mock-coach-sebastian', N'mock.coach.sebastian', N'sebastian@example.test'),
+                           (N'mock-coach-rasmus', N'mock.coach.rasmus', N'rasmus@example.test'),
+                           (N'mock-coach-christian', N'mock.coach.christian', N'christian@example.test');
     ;WITH CoachNumbers AS (
         SELECT 1 AS [Number]
         UNION ALL
@@ -220,7 +229,16 @@ BEGIN TRY
                             (N'mock-coach-ida', N'Ida Sørensen', 27, N'Esbjerg'),
                             (N'mock-coach-mikkel', N'Mikkel Thomsen', 45, N'Randers'),
                             (N'mock-coach-clara', N'Clara Pedersen', 35, N'Helsingør'),
-                            (N'mock-coach-victor', N'Victor Madsen', 30, N'Herning');
+                            (N'mock-coach-victor', N'Victor Madsen', 30, N'Herning'),
+                            (N'mock-coach-lucas', N'Lucas Dahl', 31, N'Esbjerg'),
+                            (N'mock-coach-oliver', N'Oliver Krogh', 33, N'Vejle'),
+                            (N'mock-coach-magnus', N'Magnus Friis', 28, N'Roskilde'),
+                            (N'mock-coach-frederik', N'Frederik Holt', 35, N'Horsens'),
+                            (N'mock-coach-mathias', N'Mathias Brandt', 24, N'Silkeborg'),
+                            (N'mock-coach-william', N'William Skov', 27, N'Herning'),
+                            (N'mock-coach-sebastian', N'Sebastian Lind', 22, N'Kolding'),
+                            (N'mock-coach-rasmus', N'Rasmus Rask', 30, N'Randers'),
+                            (N'mock-coach-christian', N'Christian Bach', 39, N'Helsingør');
     INSERT INTO @CoachSeed ([UserId], [Name], [Age], [LocationArea])
     SELECT [UserId], [Name], [Age], [LocationArea]
     FROM   @GeneratedCoachSeed;
@@ -267,7 +285,16 @@ BEGIN TRY
                             (N'mock-coach-clara', N'StrengthTraining', 550, N'Hour', N'One-hour strength coaching session focused on safe lifting and athletic conditioning.'),
                             (N'mock-coach-clara', N'Cycling', 2800, N'Week', N'Weekly cycling schedule balancing endurance, intervals, and recovery.'),
                             (N'mock-coach-victor', N'Triathlon', 520, N'Hour', N'One-hour triathlon coaching session with practical race preparation and pacing advice.'),
-                            (N'mock-coach-victor', N'Running', 1100, N'Month', N'Monthly running plan that builds speed and endurance through manageable sessions.');
+                            (N'mock-coach-victor', N'Running', 1100, N'Month', N'Monthly running plan that builds speed and endurance through manageable sessions.'),
+                            (N'mock-coach-lucas', N'Cycling', 520, N'Hour', N'One-hour bike session with power-based pacing and position tips.'),
+                            (N'mock-coach-oliver', N'Ironman', 2400, N'Month', N'Full monthly Ironman plan with weekly check-ins and race-day strategy.'),
+                            (N'mock-coach-magnus', N'Cycling', 900, N'Week', N'A week of structured time trial training with an aero position check.'),
+                            (N'mock-coach-frederik', N'Triathlon', 650, N'Hour', N'One-hour triathlon session covering transitions, pacing and nutrition.'),
+                            (N'mock-coach-mathias', N'Swimming', 400, N'Hour', N'One-hour open water session focused on sighting, drafting and calm starts.'),
+                            (N'mock-coach-william', N'Running', 450, N'Hour', N'One-hour run session with technique drills and race-pace intervals.'),
+                            (N'mock-coach-sebastian', N'Triathlon', 1500, N'Month', N'Monthly sprint and Olympic distance plan for young and ambitious athletes.'),
+                            (N'mock-coach-rasmus', N'StrengthTraining', 600, N'Hour', N'One-hour strength session built to prevent injuries and add power.'),
+                            (N'mock-coach-christian', N'Running', 1200, N'Month', N'Monthly marathon and half-marathon plan with weekly feedback.');
     INSERT INTO @OfferSeed ([CoachUserId], [Type], [Price], [Duration], [Info])
     SELECT [UserId], [Type], [Price], [Duration], [OfferInfo]
     FROM   @GeneratedCoachSeed;
@@ -310,39 +337,98 @@ BEGIN TRY
         [CoachUserId]  NVARCHAR (450) NOT NULL PRIMARY KEY,
         [InfoText]     NVARCHAR (MAX) NOT NULL,
         [ContactInfo]  NVARCHAR (500) NOT NULL,
-        [Website]      NVARCHAR (MAX) NOT NULL);
+        [Website]      NVARCHAR (MAX) NOT NULL,
+        [Image]        NVARCHAR (MAX) NULL,
+        [Logo]         NVARCHAR (MAX) NULL);
+    -- Photos and logos are files in IronmanApp/wwwroot/mockdata.
+    -- Most coaches have both, some only one of them, and a few have neither.
     INSERT  INTO @ProfileSeed (
         [CoachUserId],
         [InfoText],
         [ContactInfo],
-        [Website]
+        [Website],
+        [Image],
+        [Logo]
     )
-    VALUES                    (N'mock-coach-maja', N'I help athletes build balanced training habits across all three disciplines, with a plan that fits around everyday life.', N'maja@example.test', N'https://www.ironman.com'),
-                              (N'mock-coach-emil', N'Long-course coach specializing in steady progress, thoughtful pacing, and confident race-day execution.', N'emil@example.test', N'https://www.trainingpeaks.com'),
-                              (N'mock-coach-sofie', N'Swim coach helping triathletes improve technique and feel more relaxed in open water.', N'sofie@example.test', N'https://www.triathlon.org'),
-                              (N'mock-coach-jonas', N'Cycling-focused coaching for athletes who want to get stronger while keeping training sustainable.', N'jonas@example.test', N'https://www.strava.com'),
-                              (N'mock-coach-anna', N'Running coach helping new and experienced runners build consistency, improve form, and prepare for their next goal.', N'anna@example.test', N'https://www.runnersworld.com'),
-                              (N'mock-coach-kasper', N'Cycling and triathlon coach focused on practical training, sustainable progression, and confident race execution.', N'kasper@example.test', N'https://www.trainingpeaks.com'),
-                              (N'mock-coach-ida', N'Swim and triathlon coach specializing in relaxed open-water technique and balanced training plans.', N'ida@example.test', N'https://www.triathlon.org'),
-                              (N'mock-coach-mikkel', N'Endurance coach supporting runners and long-course athletes with structured plans and clear race strategies.', N'mikkel@example.test', N'https://www.ironman.com'),
-                              (N'mock-coach-clara', N'Strength and cycling coach helping athletes develop durable fitness with effective sessions and recovery.', N'clara@example.test', N'https://www.strava.com'),
-                              (N'mock-coach-victor', N'Triathlon coach helping busy athletes improve speed and endurance with focused, flexible training.', N'victor@example.test', N'https://www.trainingpeaks.com');
-    INSERT INTO @ProfileSeed ([CoachUserId], [InfoText], [ContactInfo], [Website])
-    SELECT [UserId],
-           [ProfileInfo],
-           [Email],
-           [Website]
-    FROM   @GeneratedCoachSeed;
+    VALUES                    (N'mock-coach-maja', N'I help athletes build balanced training habits across all three disciplines, with a plan that fits around everyday life.', N'maja@example.test', N'https://www.ironman.com', NULL, N'/mockdata/logos/holm-triathlon.svg'),
+                              (N'mock-coach-emil', N'Long-course coach specializing in steady progress, thoughtful pacing, and confident race-day execution.', N'emil@example.test', N'https://www.trainingpeaks.com', N'/mockdata/coaches/emil-vester.jpg', N'/mockdata/logos/vester-endurance.svg'),
+                              (N'mock-coach-sofie', N'Swim coach helping triathletes improve technique and feel more relaxed in open water.', N'sofie@example.test', N'https://www.triathlon.org', NULL, NULL),
+                              (N'mock-coach-jonas', N'Cycling-focused coaching for athletes who want to get stronger while keeping training sustainable.', N'jonas@example.test', N'https://www.strava.com', N'/mockdata/coaches/jonas-berg.jpg', N'/mockdata/logos/berg-cycling.svg'),
+                              (N'mock-coach-anna', N'Running coach helping new and experienced runners build consistency, improve form, and prepare for their next goal.', N'anna@example.test', N'https://www.runnersworld.com', N'/mockdata/coaches/rasmus-rask.jpg', N'/mockdata/logos/brandt-swim.svg'),
+                              (N'mock-coach-kasper', N'Cycling and triathlon coach focused on practical training, sustainable progression, and confident race execution.', N'kasper@example.test', N'https://www.trainingpeaks.com', N'/mockdata/coaches/oliver-krogh.jpg', N'/mockdata/logos/friis-aero.svg'),
+                              (N'mock-coach-ida', N'Swim and triathlon coach specializing in relaxed open-water technique and balanced training plans.', N'ida@example.test', N'https://www.triathlon.org', NULL, NULL),
+                              (N'mock-coach-mikkel', N'Endurance coach supporting runners and long-course athletes with structured plans and clear race strategies.', N'mikkel@example.test', N'https://www.ironman.com', N'/mockdata/coaches/william-skov.jpg', N'/mockdata/logos/krogh-performance.svg'),
+                              (N'mock-coach-clara', N'Strength and cycling coach helping athletes develop durable fitness with effective sessions and recovery.', N'clara@example.test', N'https://www.strava.com', N'/mockdata/coaches/mathias-brandt.jpg', NULL),
+                              (N'mock-coach-victor', N'Triathlon coach helping busy athletes improve speed and endurance with focused, flexible training.', N'victor@example.test', N'https://www.trainingpeaks.com', N'/mockdata/coaches/sebastian-lind.jpg', N'/mockdata/logos/dahl-tri.svg'),
+                              (N'mock-coach-lucas', N'Former elite cyclist who helps triathletes ride stronger and save their legs for the run.', N'lucas@example.test', N'https://www.zwift.com', N'/mockdata/coaches/lucas-dahl.jpg', N'/mockdata/logos/dahl-tri.svg'),
+                              (N'mock-coach-oliver', N'Ironman finisher many times over. I build long-distance plans that get you to the finish line strong.', N'oliver@example.test', N'https://www.ironman.com', N'/mockdata/coaches/oliver-krogh.jpg', N'/mockdata/logos/krogh-performance.svg'),
+                              (N'mock-coach-magnus', N'Time trial specialist focused on aerodynamics, pacing and getting the most out of every watt.', N'magnus@example.test', N'https://www.trainingpeaks.com', N'/mockdata/coaches/magnus-friis.jpg', N'/mockdata/logos/friis-aero.svg'),
+                              (N'mock-coach-frederik', N'Endurance coach for busy athletes who want a sustainable plan around work and family.', N'frederik@example.test', N'https://www.triathlon.org', N'/mockdata/coaches/frederik-holt.jpg', N'/mockdata/logos/holt-endurance.svg'),
+                              (N'mock-coach-mathias', N'Open water swim coach who helps triathletes feel confident from the very first stroke.', N'mathias@example.test', N'https://www.swimsmooth.com', N'/mockdata/coaches/mathias-brandt.jpg', N'/mockdata/logos/brandt-swim.svg'),
+                              (N'mock-coach-william', N'Run coach who helps triathletes hold their pace off the bike.', N'william@example.test', N'https://www.strava.com', N'/mockdata/coaches/william-skov.jpg', NULL),
+                              (N'mock-coach-sebastian', N'Young triathlete and coach specializing in short-distance racing and fast transitions.', N'sebastian@example.test', N'https://www.triathlon.org', N'/mockdata/coaches/sebastian-lind.jpg', NULL),
+                              (N'mock-coach-rasmus', N'Strength and conditioning coach for endurance athletes. Stronger body, fewer injuries.', N'rasmus@example.test', N'https://www.trainingpeaks.com', N'/mockdata/coaches/rasmus-rask.jpg', NULL),
+                              (N'mock-coach-christian', N'Marathon runner and coach. I help triathletes build a run that lasts the whole race.', N'christian@example.test', N'https://www.strava.com', N'/mockdata/coaches/frederik-holt.jpg', N'/mockdata/logos/bach-run-club.svg');
+    -- The generated coaches reuse the same photos and logos, taking turns through them.
+    -- Every fifth coach has a photo but no logo, and every 22nd has neither.
+    DECLARE @MockPhoto TABLE (
+        [Slot] INT            NOT NULL PRIMARY KEY,
+        [Path] NVARCHAR (200) NOT NULL);
+    INSERT INTO @MockPhoto ([Slot], [Path])
+    VALUES (0, N'/mockdata/coaches/emil-vester.jpg'),
+           (1, N'/mockdata/coaches/jonas-berg.jpg'),
+           (2, N'/mockdata/coaches/lucas-dahl.jpg'),
+           (3, N'/mockdata/coaches/oliver-krogh.jpg'),
+           (4, N'/mockdata/coaches/magnus-friis.jpg'),
+           (5, N'/mockdata/coaches/frederik-holt.jpg'),
+           (6, N'/mockdata/coaches/mathias-brandt.jpg'),
+           (7, N'/mockdata/coaches/william-skov.jpg'),
+           (8, N'/mockdata/coaches/sebastian-lind.jpg'),
+           (9, N'/mockdata/coaches/rasmus-rask.jpg');
+    DECLARE @MockLogo TABLE (
+        [Slot] INT            NOT NULL PRIMARY KEY,
+        [Path] NVARCHAR (200) NOT NULL);
+    INSERT INTO @MockLogo ([Slot], [Path])
+    VALUES (0, N'/mockdata/logos/vester-endurance.svg'),
+           (1, N'/mockdata/logos/berg-cycling.svg'),
+           (2, N'/mockdata/logos/dahl-tri.svg'),
+           (3, N'/mockdata/logos/krogh-performance.svg'),
+           (4, N'/mockdata/logos/friis-aero.svg'),
+           (5, N'/mockdata/logos/holt-endurance.svg'),
+           (6, N'/mockdata/logos/brandt-swim.svg'),
+           (7, N'/mockdata/logos/holm-triathlon.svg'),
+           (8, N'/mockdata/logos/bach-run-club.svg');
+    INSERT INTO @ProfileSeed ([CoachUserId], [InfoText], [ContactInfo], [Website], [Image], [Logo])
+    SELECT generated.[UserId],
+           generated.[ProfileInfo],
+           generated.[Email],
+           generated.[Website],
+           photo.[Path],
+           logo.[Path]
+    FROM   @GeneratedCoachSeed AS generated
+           -- The coach's number (1-90) is the last part of the user id (011-100)
+           CROSS APPLY (SELECT CONVERT (INT, RIGHT(generated.[UserId], 3)) - 10 AS [Number]) AS coachNumber
+           LEFT OUTER JOIN @MockPhoto AS photo
+           ON photo.[Slot] = coachNumber.[Number] % 10
+              AND coachNumber.[Number] % 22 <> 0
+           LEFT OUTER JOIN @MockLogo AS logo
+           ON logo.[Slot] = coachNumber.[Number] % 9
+              AND coachNumber.[Number] % 22 <> 0
+              AND coachNumber.[Number] % 5 <> 3;
     INSERT INTO dbo.CoachProfile (
         [CoachId],
         [InfoText],
         [ContactInfo],
-        [Website]
+        [Website],
+        [Image],
+        [Logo]
     )
     SELECT coach.[Id],
            seed.[InfoText],
            seed.[ContactInfo],
-           seed.[Website]
+           seed.[Website],
+           seed.[Image],
+           seed.[Logo]
     FROM   @ProfileSeed AS seed
            INNER JOIN
            dbo.Coach AS coach
@@ -351,7 +437,9 @@ BEGIN TRY
                        FROM   dbo.CoachProfile AS existing
                        WHERE  existing.[CoachId] = coach.[Id]);
     UPDATE profile
-    SET    profile.[Website] = seed.[Website]
+    SET    profile.[Website] = seed.[Website],
+           profile.[Image] = seed.[Image],
+           profile.[Logo] = seed.[Logo]
     FROM   dbo.CoachProfile AS profile
            INNER JOIN dbo.Coach AS coach
            ON coach.[Id] = profile.[CoachId]
