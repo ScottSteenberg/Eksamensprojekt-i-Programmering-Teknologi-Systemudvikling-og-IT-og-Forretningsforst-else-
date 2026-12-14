@@ -154,9 +154,19 @@ main .btn {
 }
 
 .site-nav .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--ink);
   font-weight: 800;
   letter-spacing: -0.01em;
+}
+
+/* The falcon badge in front of the name */
+.site-nav .brand-icon {
+  display: block;
+  width: 32px;
+  height: 32px;
 }
 
 .site-nav .navbar-brand:hover {
