@@ -6,7 +6,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - TriMatch</title>
+    <title>@ViewData["Title"] - TriSmarter</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -18,6 +18,7 @@
     // The navbar then floats over the page's first section (used by the front page hero).
     bool isFullWidth = ViewData["FullWidth"] is true;
 }
+
 <body class="@(isFullWidth ? "page-full-width" : null)">
     @{
         // Highlights the current page in the menu (server-side, no JavaScript)
@@ -28,13 +29,16 @@
         // The profile menu depends on who is logged in (same pattern as _LoginPartial):
         // coach -> Coach profile, athlete -> Athlete profile, otherwise no button.
         var signedInUserId = User.Identity?.IsAuthenticated == true ? UserManager.GetUserId(User) : null;
-        var isCoach = !string.IsNullOrEmpty(signedInUserId) && IronmanDb.Coaches.Any(coach => coach.AspNetUserId == signedInUserId);
-        var isAthlete = !isCoach && !string.IsNullOrEmpty(signedInUserId) && IronmanDb.Athletes.Any(athlete => athlete.AspNetUserId == signedInUserId);
+        var isCoach = !string.IsNullOrEmpty(signedInUserId) && IronmanDb.Coaches.Any(coach => coach.AspNetUserId ==
+    signedInUserId);
+        var isAthlete = !isCoach && !string.IsNullOrEmpty(signedInUserId) && IronmanDb.Athletes.Any(athlete =>
+    athlete.AspNetUserId == signedInUserId);
     }
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light site-nav @(isFullWidth ? "site-nav-overlay" : "mb-3")">
+        <nav
+            class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light site-nav @(isFullWidth ? "site-nav-overlay" : "mb-3")">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">Tri<span class="brand-accent">Match</span></a>
+                <a class="navbar-brand" asp-area="" asp-page="/Index">Tri<span class="brand-accent">Smarter</span></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
                         aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -42,34 +46,40 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between align-items-sm-center">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link @(IsCurrent("/Index") ? "active" : "")" aria-current="@(IsCurrent("/Index") ? "page" : null)"
+                            <a class="nav-link @(IsCurrent("/Index") ? "active" : "")"
+                               aria-current="@(IsCurrent("/Index") ? "page" : null)"
                                asp-area="" asp-page="/Index">@Localizer["Layout_Home"]</a>
                         </li>
                         @if (isCoach)
                         {
                             <li class="nav-item">
-                                <a class="nav-link @(IsCurrent("/CoachProfile") ? "active" : "")" aria-current="@(IsCurrent("/CoachProfile") ? "page" : null)"
+                                <a class="nav-link @(IsCurrent("/CoachProfile") ? "active" : "")"
+                                   aria-current="@(IsCurrent("/CoachProfile") ? "page" : null)"
                                    asp-area="" asp-page="/CoachProfile">@Localizer["Layout_CoachProfile"]</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link @(IsCurrent("/ManageOffers") ? "active" : "")" aria-current="@(IsCurrent("/ManageOffers") ? "page" : null)"
+                                <a class="nav-link @(IsCurrent("/ManageOffers") ? "active" : "")"
+                                   aria-current="@(IsCurrent("/ManageOffers") ? "page" : null)"
                                    asp-area="" asp-page="/ManageOffers">@Localizer["Layout_ManageOffers"]</a>
                             </li>
                         }
                         else if (isAthlete)
                         {
                             <li class="nav-item">
-                                <a class="nav-link @(IsCurrent("/CreateAthleteProfile") ? "active" : "")" aria-current="@(IsCurrent("/CreateAthleteProfile") ? "page" : null)"
+                                <a class="nav-link @(IsCurrent("/CreateAthleteProfile") ? "active" : "")"
+                                   aria-current="@(IsCurrent("/CreateAthleteProfile") ? "page" : null)"
                                    asp-area="" asp-page="/CreateAthleteProfile">@Localizer["Layout_AthleteProfile"]</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link @(IsCurrent("/SavedCoaches") ? "active" : "")" aria-current="@(IsCurrent("/SavedCoaches") ? "page" : null)"
+                                <a class="nav-link @(IsCurrent("/SavedCoaches") ? "active" : "")"
+                                   aria-current="@(IsCurrent("/SavedCoaches") ? "page" : null)"
                                    asp-area="" asp-page="/SavedCoaches">@Localizer["Layout_SavedCoaches"]</a>
                             </li>
                         }
                         <li class="nav-item">
-                            <a class="nav-link @(IsCurrent("/DisplayCoaches") ? "active" : "")" aria-current="@(IsCurrent("/DisplayCoaches") ? "page" : null)"
-                               asp-area="" asp-page="/DisplayCoaches">@Localizer[name:"Layout_Coaches"]</a>
+                            <a class="nav-link @(IsCurrent("/DisplayCoaches") ? "active" : "")"
+                               aria-current="@(IsCurrent("/DisplayCoaches") ? "page" : null)"
+                               asp-area="" asp-page="/DisplayCoaches">@Localizer[name: "Layout_Coaches"]</a>
                         </li>
                     </ul>
                     <div class="nav-right">
@@ -82,49 +92,58 @@
                             var currentLanguage = System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
                         }
                         <div class="nav-settings">
-                        <!-- Light/dark theme (sun/moon): a link to the same page with ?theme=..., no JavaScript -->
-                        <a class="theme-toggle" href="@ThemePreference.BuildThemeToggleUrl(Context.Request)"
-                           aria-label="@Localizer["Layout_ThemeToggle"]" title="@Localizer["Layout_ThemeToggle"]">
-                            <svg class="nav-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
-                            </svg>
-                            <svg class="nav-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                                <circle cx="12" cy="12" r="4" />
-                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-                            </svg>
-                        </a>
-
-                        <div class="dropdown lang-switch">
-                            <button class="lang-toggle dropdown-toggle" type="button" id="languageDropdown"
-                                    data-bs-toggle="dropdown" aria-expanded="false" title="@Localizer["Layout_Language"]">
-                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                            <!-- Light/dark theme (sun/moon): a link to the same page with ?theme=..., no JavaScript -->
+                            <a class="theme-toggle" href="@ThemePreference.BuildThemeToggleUrl(Context.Request)"
+                               aria-label="@Localizer["Layout_ThemeToggle"]" title="@Localizer["Layout_ThemeToggle"]">
+                                <svg class="nav-icon theme-icon-moon" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="1.75"
                                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                                    <circle cx="12" cy="12" r="9" />
-                                    <path d="M3 12h18" />
-                                    <path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+                                    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
                                 </svg>
-                                <span class="visually-hidden">@Localizer["Layout_Language"]:</span>
-                                <span class="lang-code">@currentLanguage.ToUpper()</span>
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-end lang-menu" aria-labelledby="languageDropdown">
-                                <li>
-                                    <a class="dropdown-item @(currentLanguage == "en" ? "active" : "")" aria-current="@(currentLanguage == "en" ? "true" : null)"
-                                       asp-page="/Index" asp-route-culture="en">
-                                        <span>@Localizer["Language_English"]</span>
-                                        <span class="lang-check" aria-hidden="true">@(currentLanguage == "en" ? "✓" : "")</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item @(currentLanguage == "da" ? "active" : "")" aria-current="@(currentLanguage == "da" ? "true" : null)"
-                                       asp-page="/Index" asp-route-culture="da">
-                                        <span>@Localizer["Language_Danish"]</span>
-                                        <span class="lang-check" aria-hidden="true">@(currentLanguage == "da" ? "✓" : "")</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
+                                <svg class="nav-icon theme-icon-sun" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="1.75"
+                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <circle cx="12" cy="12" r="4" />
+                                    <path
+                                    d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                                </svg>
+                            </a>
+
+                            <div class="dropdown lang-switch">
+                                <button class="lang-toggle dropdown-toggle" type="button" id="languageDropdown"
+                                        data-bs-toggle="dropdown" aria-expanded="false"
+                                        title="@Localizer["Layout_Language"]">
+                                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                         stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                                         aria-hidden="true" focusable="false">
+                                        <circle cx="12" cy="12" r="9" />
+                                        <path d="M3 12h18" />
+                                        <path
+                                        d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+                                    </svg>
+                                    <span class="visually-hidden">@Localizer["Layout_Language"]:</span>
+                                    <span class="lang-code">@currentLanguage.ToUpper()</span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end lang-menu"
+                                    aria-labelledby="languageDropdown">
+                                    <li>
+                                        <a class="dropdown-item @(currentLanguage == "en" ? "active" : "")"
+                                           aria-current="@(currentLanguage == "en" ? "true" : null)"
+                                           asp-page="/Index" asp-route-culture="en">
+                                            <span>@Localizer["Language_English"]</span>
+                                            <span class="lang-check" aria-hidden="true">@(currentLanguage == "en" ? "✓" : "")</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item @(currentLanguage == "da" ? "active" : "")"
+                                           aria-current="@(currentLanguage == "da" ? "true" : null)"
+                                           asp-page="/Index" asp-route-culture="da">
+                                            <span>@Localizer["Language_Danish"]</span>
+                                            <span class="lang-check" aria-hidden="true">@(currentLanguage == "da" ? "✓" : "")</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -148,7 +167,7 @@
 
     <footer class="footer site-footer">
         <div class="container">
-            2026 - TriMatch - <a asp-area="" asp-page="/Privacy">@Localizer["Layout_Privacy"]</a>
+            2026 - TriSmarter - <a asp-area="" asp-page="/Privacy">@Localizer["Layout_Privacy"]</a>
         </div>
     </footer>
 
