@@ -17,6 +17,7 @@ namespace IronmanApp.Pages
         [BindProperty(SupportsGet = true)] public string? Search { get; set; }
         [BindProperty(SupportsGet = true)] public string? Location { get; set; }
         [BindProperty(SupportsGet = true)] public string? Category { get; set; }
+        [BindProperty(SupportsGet = true)] public string? PriceSort { get; set; }
         [BindProperty] public ReviewInputModel ReviewInput { get; set; } = new();
 
         public List<CoachProfile> Profiles { get; set; } = new();
@@ -38,7 +39,7 @@ namespace IronmanApp.Pages
 
         private void LoadPageData(int? coachProfileId)
         {
-            Profiles = coachProfileService.FilterProfiles(Search, Location, Category);
+            Profiles = coachProfileService.FilterProfiles(Search, Location, Category, PriceSort);
 
             string? aspNetUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             IsAthlete = !string.IsNullOrEmpty(aspNetUserId) && athleteService.IsAthleteAccount(aspNetUserId);
@@ -78,7 +79,7 @@ namespace IronmanApp.Pages
                 return NotFound();
             }
 
-            return RedirectToPage(new { Search, Location, Category, coachProfileId = (int?)null });
+            return RedirectToPage(new { Search, Location, Category, PriceSort, coachProfileId = (int?)null });
         }
 
         public IActionResult OnPostRemoveSavedCoach(int coachId)
@@ -94,7 +95,7 @@ namespace IronmanApp.Pages
                 return NotFound();
             }
 
-            return RedirectToPage(new { Search, Location, Category, coachProfileId = (int?)null });
+            return RedirectToPage(new { Search, Location, Category, PriceSort, coachProfileId = (int?)null });
         }
 
         public IActionResult OnPostSubmitReview(int coachProfileId)
@@ -148,7 +149,7 @@ namespace IronmanApp.Pages
                 return Forbid();
             }
 
-            return RedirectToPage(new { Search, Location, Category, coachProfileId, reviewSubmitted = true });
+            return RedirectToPage(new { Search, Location, Category, PriceSort, coachProfileId, reviewSubmitted = true });
         }
     }
 

@@ -156,6 +156,10 @@
   <data name="DisplayCoaches_Reset" xml:space="preserve"><value>Reset</value></data>
   <data name="DisplayCoaches_CategoryPlaceholder" xml:space="preserve"><value>Filter by coaching category</value></data>
   <data name="DisplayCoaches_AllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="DisplayCoaches_SortByPrice" xml:space="preserve"><value>Sort by price</value></data>
+  <data name="DisplayCoaches_DefaultSort" xml:space="preserve"><value>Order</value></data>
+  <data name="DisplayCoaches_PriceLowToHigh" xml:space="preserve"><value>Price: low to high</value></data>
+  <data name="DisplayCoaches_PriceHighToLow" xml:space="preserve"><value>Price: high to low</value></data>
   <data name="SavedCoaches_HeroSubtitle" xml:space="preserve"><value>The coaches you have bookmarked, all in one place.</value></data>
   <data name="Coach_Contact" xml:space="preserve"><value>Contact</value></data>
   <data name="Coach_Website" xml:space="preserve"><value>Website</value></data>

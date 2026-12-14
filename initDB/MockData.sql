@@ -17,6 +17,19 @@ BEGIN TRY
         [Id]       NVARCHAR (450) NOT NULL PRIMARY KEY,
         [UserName] NVARCHAR (256) NOT NULL,
         [Email]    NVARCHAR (256) NOT NULL);
+    DECLARE @GeneratedCoachSeed TABLE (
+        [UserId]      NVARCHAR (450) NOT NULL PRIMARY KEY,
+        [UserName]    NVARCHAR (256) NOT NULL,
+        [Email]       NVARCHAR (256) NOT NULL,
+        [Name]        NVARCHAR (50)  NOT NULL,
+        [Age]         INT            NOT NULL,
+        [LocationArea] NVARCHAR (50) NOT NULL,
+        [Type]        NVARCHAR (50)  NOT NULL,
+        [Price]       INT            NOT NULL,
+        [Duration]    NVARCHAR (50)  NOT NULL,
+        [OfferInfo]   NVARCHAR (MAX) NOT NULL,
+        [ProfileInfo] NVARCHAR (MAX) NOT NULL,
+        [Website]     NVARCHAR (MAX) NOT NULL);
     INSERT  INTO @UserSeed (
         [Id],
         [UserName],
@@ -28,7 +41,118 @@ BEGIN TRY
                            (N'mock-coach-maja', N'mock.coach.maja', N'maja@example.test'),
                            (N'mock-coach-emil', N'mock.coach.emil', N'emil@example.test'),
                            (N'mock-coach-sofie', N'mock.coach.sofie', N'sofie@example.test'),
-                           (N'mock-coach-jonas', N'mock.coach.jonas', N'jonas@example.test');
+                           (N'mock-coach-jonas', N'mock.coach.jonas', N'jonas@example.test'),
+                           (N'mock-coach-anna', N'mock.coach.anna', N'anna@example.test'),
+                           (N'mock-coach-kasper', N'mock.coach.kasper', N'kasper@example.test'),
+                           (N'mock-coach-ida', N'mock.coach.ida', N'ida@example.test'),
+                           (N'mock-coach-mikkel', N'mock.coach.mikkel', N'mikkel@example.test'),
+                           (N'mock-coach-clara', N'mock.coach.clara', N'clara@example.test'),
+                           (N'mock-coach-victor', N'mock.coach.victor', N'victor@example.test');
+    ;WITH CoachNumbers AS (
+        SELECT 1 AS [Number]
+        UNION ALL
+        SELECT [Number] + 1
+        FROM   CoachNumbers
+        WHERE  [Number] < 90
+    ),
+    CoachDetails AS (
+        SELECT numbers.[Number],
+               CONCAT(N'mock-coach-extra-', RIGHT(N'000' + CONVERT(NVARCHAR (3), numbers.[Number] + 10), 3)) AS [UserId],
+               CONCAT(N'mock.coach.extra.', numbers.[Number] + 10) AS [UserName],
+               CONCAT(N'coach', numbers.[Number] + 10, N'@example.test') AS [Email],
+               CONCAT(names.[FirstName], N' ', names.[LastName]) AS [Name],
+               25 + numbers.[Number] % 26 AS [Age],
+               CASE numbers.[Number] % 12
+                   WHEN 0 THEN N'Copenhagen'
+                   WHEN 1 THEN N'Aarhus'
+                   WHEN 2 THEN N'Odense'
+                   WHEN 3 THEN N'Aalborg'
+                   WHEN 4 THEN N'Esbjerg'
+                   WHEN 5 THEN N'Randers'
+                   WHEN 6 THEN N'Kolding'
+                   WHEN 7 THEN N'Vejle'
+                   WHEN 8 THEN N'Roskilde'
+                   WHEN 9 THEN N'Herning'
+                   WHEN 10 THEN N'Horsens'
+                   ELSE N'Helsingør'
+               END AS [LocationArea],
+               CASE numbers.[Number] % 7
+                   WHEN 0 THEN N'Swimming'
+                   WHEN 1 THEN N'Cycling'
+                   WHEN 2 THEN N'Running'
+                   WHEN 3 THEN N'Triathlon'
+                   WHEN 4 THEN N'Ironman'
+                   WHEN 5 THEN N'StrengthTraining'
+                   ELSE N'Other'
+               END AS [Type],
+               350 + numbers.[Number] % 8 * 50 AS [Price],
+               CASE numbers.[Number] % 4
+                   WHEN 0 THEN N'Hour'
+                   WHEN 1 THEN N'Day'
+                   WHEN 2 THEN N'Week'
+                   ELSE N'Month'
+               END AS [Duration],
+               CASE numbers.[Number] % 4
+                   WHEN 0 THEN N'hourly'
+                   WHEN 1 THEN N'daily'
+                   WHEN 2 THEN N'weekly'
+                   ELSE N'monthly'
+               END AS [DurationLabel],
+               CASE numbers.[Number] % 5
+                   WHEN 0 THEN N'https://www.ironman.com'
+                   WHEN 1 THEN N'https://www.trainingpeaks.com'
+                   WHEN 2 THEN N'https://www.triathlon.org'
+                   WHEN 3 THEN N'https://www.strava.com'
+                   ELSE N'https://www.runnersworld.com'
+               END AS [Website]
+        FROM   CoachNumbers AS numbers
+               CROSS APPLY (
+                   SELECT CASE (numbers.[Number] - 1) % 10
+                              WHEN 0 THEN N'Emma'
+                              WHEN 1 THEN N'Oliver'
+                              WHEN 2 THEN N'William'
+                              WHEN 3 THEN N'Oscar'
+                              WHEN 4 THEN N'Elias'
+                              WHEN 5 THEN N'Mathilde'
+                              WHEN 6 THEN N'Tobias'
+                              WHEN 7 THEN N'Benjamin'
+                              WHEN 8 THEN N'Julie'
+                              ELSE N'Simon'
+                          END AS [FirstName],
+                          CASE (numbers.[Number] - 1) / 10
+                              WHEN 0 THEN N'Lund'
+                              WHEN 1 THEN N'Holm'
+                              WHEN 2 THEN N'Jensen'
+                              WHEN 3 THEN N'Nielsen'
+                              WHEN 4 THEN N'Andersen'
+                              WHEN 5 THEN N'Kristensen'
+                              WHEN 6 THEN N'Madsen'
+                              WHEN 7 THEN N'Pedersen'
+                              ELSE N'Sørensen'
+                          END AS [LastName]
+               ) AS names
+    )
+    INSERT INTO @GeneratedCoachSeed (
+        [UserId], [UserName], [Email], [Name], [Age], [LocationArea],
+        [Type], [Price], [Duration], [OfferInfo], [ProfileInfo], [Website]
+    )
+    SELECT [UserId],
+           [UserName],
+           [Email],
+           [Name],
+           [Age],
+           [LocationArea],
+           [Type],
+           [Price],
+           [Duration],
+           CONCAT(N'A ', [DurationLabel], N' coaching offer with personalized guidance, practical training, and a plan tailored to your goals.'),
+           CONCAT([Name], N' helps athletes improve with a structured ', LOWER([Type]), N' program tailored to their experience, schedule, and goals.'),
+           [Website]
+    FROM   CoachDetails
+    OPTION (MAXRECURSION 100);
+    INSERT INTO @UserSeed ([Id], [UserName], [Email])
+    SELECT [UserId], [UserName], [Email]
+    FROM   @GeneratedCoachSeed;
     INSERT INTO dbo.AspNetUsers (
         [Id],
         [UserName],
@@ -90,7 +214,16 @@ BEGIN TRY
     VALUES                  (N'mock-coach-maja', N'Maja Holm', 34, N'Copenhagen'),
                             (N'mock-coach-emil', N'Emil Vester', 41, N'Aarhus'),
                             (N'mock-coach-sofie', N'Sofie Lund', 29, N'Odense'),
-                            (N'mock-coach-jonas', N'Jonas Berg', 37, N'Aalborg');
+                            (N'mock-coach-jonas', N'Jonas Berg', 37, N'Aalborg'),
+                            (N'mock-coach-anna', N'Anna Nielsen', 32, N'Roskilde'),
+                            (N'mock-coach-kasper', N'Kasper Dahl', 39, N'Vejle'),
+                            (N'mock-coach-ida', N'Ida Sørensen', 27, N'Esbjerg'),
+                            (N'mock-coach-mikkel', N'Mikkel Thomsen', 45, N'Randers'),
+                            (N'mock-coach-clara', N'Clara Pedersen', 35, N'Helsingør'),
+                            (N'mock-coach-victor', N'Victor Madsen', 30, N'Herning');
+    INSERT INTO @CoachSeed ([UserId], [Name], [Age], [LocationArea])
+    SELECT [UserId], [Name], [Age], [LocationArea]
+    FROM   @GeneratedCoachSeed;
     INSERT INTO dbo.Coach (
         [AspNetUserId],
         [Name],
@@ -122,7 +255,22 @@ BEGIN TRY
     VALUES                  (N'mock-coach-maja', N'Ironman', 600, N'Hour', N'One-hour swim, bike, and run coaching session with race-specific guidance.'),
                             (N'mock-coach-emil', N'Triathlon', 500, N'Hour', N'One-hour triathlon coaching session focused on pacing and race preparation.'),
                             (N'mock-coach-sofie', N'Swimming', 450, N'Hour', N'One-hour swim technique session focused on form and efficiency.'),
-                            (N'mock-coach-jonas', N'Cycling', 550, N'Hour', N'One-hour cycling coaching session with structured training guidance.');
+                            (N'mock-coach-jonas', N'Cycling', 550, N'Hour', N'One-hour cycling coaching session with structured training guidance.'),
+                            (N'mock-coach-anna', N'Running', 400, N'Hour', N'One-hour running session focused on efficient form, pacing, and injury-aware progress.'),
+                            (N'mock-coach-anna', N'StrengthTraining', 900, N'Month', N'Monthly strength plan for runners, including progressive sessions and recovery guidance.'),
+                            (N'mock-coach-kasper', N'Cycling', 700, N'Hour', N'One-hour cycling session covering training zones, climbing, and race tactics.'),
+                            (N'mock-coach-kasper', N'Triathlon', 3200, N'Week', N'Weekly triathlon plan with coordinated swim, bike, and run sessions.'),
+                            (N'mock-coach-ida', N'Swimming', 500, N'Hour', N'One-hour swim coaching for open-water confidence, breathing, and technique.'),
+                            (N'mock-coach-ida', N'Triathlon', 2200, N'Week', N'Weekly sprint and Olympic-distance triathlon plan tailored to your schedule.'),
+                            (N'mock-coach-mikkel', N'Running', 1500, N'Month', N'Monthly running plan for building endurance and preparing for race day.'),
+                            (N'mock-coach-mikkel', N'Ironman', 750, N'Hour', N'One-hour long-course race strategy session for Ironman athletes.'),
+                            (N'mock-coach-clara', N'StrengthTraining', 550, N'Hour', N'One-hour strength coaching session focused on safe lifting and athletic conditioning.'),
+                            (N'mock-coach-clara', N'Cycling', 2800, N'Week', N'Weekly cycling schedule balancing endurance, intervals, and recovery.'),
+                            (N'mock-coach-victor', N'Triathlon', 520, N'Hour', N'One-hour triathlon coaching session with practical race preparation and pacing advice.'),
+                            (N'mock-coach-victor', N'Running', 1100, N'Month', N'Monthly running plan that builds speed and endurance through manageable sessions.');
+    INSERT INTO @OfferSeed ([CoachUserId], [Type], [Price], [Duration], [Info])
+    SELECT [UserId], [Type], [Price], [Duration], [OfferInfo]
+    FROM   @GeneratedCoachSeed;
     UPDATE offer
     SET    offer.[Type] = seed.[Type],
            offer.[Price] = seed.[Price],
@@ -133,8 +281,11 @@ BEGIN TRY
            ON coach.[Id] = offer.[CoachId]
            INNER JOIN @OfferSeed AS seed
            ON seed.[CoachUserId] = coach.[AspNetUserId]
-    WHERE  offer.[Type] IN (N'Ironman coaching', N'Race preparation', N'Swim technique', N'Cycling coaching',
-                            N'Ironman', N'Triathlon', N'Swimming', N'Cycling');
+    WHERE  offer.[Type] = seed.[Type]
+           OR (offer.[Type] = N'Ironman coaching' AND seed.[Type] = N'Ironman')
+           OR (offer.[Type] = N'Race preparation' AND seed.[Type] = N'Triathlon')
+           OR (offer.[Type] = N'Swim technique' AND seed.[Type] = N'Swimming')
+           OR (offer.[Type] = N'Cycling coaching' AND seed.[Type] = N'Cycling');
     INSERT INTO dbo.Offer (
         [CoachId],
         [Type],
@@ -169,7 +320,19 @@ BEGIN TRY
     VALUES                    (N'mock-coach-maja', N'I help athletes build balanced training habits across all three disciplines, with a plan that fits around everyday life.', N'maja@example.test', N'https://www.ironman.com'),
                               (N'mock-coach-emil', N'Long-course coach specializing in steady progress, thoughtful pacing, and confident race-day execution.', N'emil@example.test', N'https://www.trainingpeaks.com'),
                               (N'mock-coach-sofie', N'Swim coach helping triathletes improve technique and feel more relaxed in open water.', N'sofie@example.test', N'https://www.triathlon.org'),
-                              (N'mock-coach-jonas', N'Cycling-focused coaching for athletes who want to get stronger while keeping training sustainable.', N'jonas@example.test', N'https://www.strava.com');
+                              (N'mock-coach-jonas', N'Cycling-focused coaching for athletes who want to get stronger while keeping training sustainable.', N'jonas@example.test', N'https://www.strava.com'),
+                              (N'mock-coach-anna', N'Running coach helping new and experienced runners build consistency, improve form, and prepare for their next goal.', N'anna@example.test', N'https://www.runnersworld.com'),
+                              (N'mock-coach-kasper', N'Cycling and triathlon coach focused on practical training, sustainable progression, and confident race execution.', N'kasper@example.test', N'https://www.trainingpeaks.com'),
+                              (N'mock-coach-ida', N'Swim and triathlon coach specializing in relaxed open-water technique and balanced training plans.', N'ida@example.test', N'https://www.triathlon.org'),
+                              (N'mock-coach-mikkel', N'Endurance coach supporting runners and long-course athletes with structured plans and clear race strategies.', N'mikkel@example.test', N'https://www.ironman.com'),
+                              (N'mock-coach-clara', N'Strength and cycling coach helping athletes develop durable fitness with effective sessions and recovery.', N'clara@example.test', N'https://www.strava.com'),
+                              (N'mock-coach-victor', N'Triathlon coach helping busy athletes improve speed and endurance with focused, flexible training.', N'victor@example.test', N'https://www.trainingpeaks.com');
+    INSERT INTO @ProfileSeed ([CoachUserId], [InfoText], [ContactInfo], [Website])
+    SELECT [UserId],
+           [ProfileInfo],
+           [Email],
+           [Website]
+    FROM   @GeneratedCoachSeed;
     INSERT INTO dbo.CoachProfile (
         [CoachId],
         [InfoText],

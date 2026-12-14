@@ -156,6 +156,10 @@
   <data name="DisplayCoaches_Reset" xml:space="preserve"><value>Nulstil</value></data>
   <data name="DisplayCoaches_CategoryPlaceholder" xml:space="preserve"><value>Filtrer efter træningskategori</value></data>
   <data name="DisplayCoaches_AllCategories" xml:space="preserve"><value>Alle kategorier</value></data>
+  <data name="DisplayCoaches_SortByPrice" xml:space="preserve"><value>Sortér efter pris</value></data>
+  <data name="DisplayCoaches_DefaultSort" xml:space="preserve"><value>Rækkefølge</value></data>
+  <data name="DisplayCoaches_PriceLowToHigh" xml:space="preserve"><value>Pris: lav til høj</value></data>
+  <data name="DisplayCoaches_PriceHighToLow" xml:space="preserve"><value>Pris: høj til lav</value></data>
   <data name="SavedCoaches_HeroSubtitle" xml:space="preserve"><value>De trænere, du har gemt, samlet ét sted.</value></data>
   <data name="Coach_Contact" xml:space="preserve"><value>Kontakt</value></data>
   <data name="Coach_Website" xml:space="preserve"><value>Hjemmeside</value></data>
